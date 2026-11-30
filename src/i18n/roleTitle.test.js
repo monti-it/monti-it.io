@@ -19,10 +19,26 @@ const collectStrings = (value, path = []) => {
 
 describe('role title', () => {
   it.each([
-    ['fr', 'header.eyebrow', 'Développeur .Net senior · IA · AppSec'],
-    ['en', 'header.eyebrow', 'Senior .Net developer · AI · AppSec'],
-    ['fr', 'seo.home.title', 'Développeur .Net senior freelance · IA & AppSec'],
-    ['en', 'seo.home.title', 'Senior .Net freelance developer · AI & AppSec'],
+    [
+      'fr',
+      'header.eyebrow',
+      'Développeur .Net senior · Software Craftsmanship · IA · AppSec'
+    ],
+    [
+      'en',
+      'header.eyebrow',
+      'Senior .Net developer · Software Craftsmanship · AI · AppSec'
+    ],
+    [
+      'fr',
+      'seo.home.title',
+      'Développeur .Net senior freelance · Software Craftsmanship, IA & AppSec'
+    ],
+    [
+      'en',
+      'seo.home.title',
+      'Senior .Net freelance developer · Software Craftsmanship, AI & AppSec'
+    ],
     [
       'fr',
       'legalNotice.bannerAlt',
@@ -46,7 +62,9 @@ describe('role title', () => {
   })
 
   it('résumé title reads the role title', () => {
-    expect(resume.title).toBe('Senior .Net Developer · AI · AppSec | Freelance')
+    expect(resume.title).toBe(
+      'Senior .Net Developer · Software Craftsmanship · AI · AppSec | Freelance'
+    )
   })
 
   it('index.html static titles read the French home title', () => {
@@ -55,8 +73,10 @@ describe('role title', () => {
       'utf8'
     )
     const expected =
-      'Développeur .Net senior freelance · IA &amp; AppSec | Monti IT'
-    expect(html.match(/<title>\s*([^<]*?)\s*<\/title>/)[1]).toBe(expected)
+      'Développeur .Net senior freelance · Software Craftsmanship, IA &amp; AppSec | Monti IT'
+    expect(
+      html.match(/<title>\s*([^<]*?)\s*<\/title>/)[1].replace(/\s+/g, ' ')
+    ).toBe(expected)
     for (const property of ['og:title', 'twitter:title']) {
       const meta = html.match(
         new RegExp(`(?:property|name)="${property}"\\s+content="([^"]*)"`)
