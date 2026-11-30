@@ -151,8 +151,8 @@
           "YAML",
           "Docker",
           "Kubernetes",
-          "Trivy",
-          "Dependabot"
+          "Dependabot",
+          "OpenID Connect"
         ],
         "fr": {
           "title": "DevSecOps & Cloud"
@@ -162,7 +162,14 @@
         }
       },
       "architecture": {
-        "items": ["SOLID", "KISS", "Clean Code", "REST", "Microservices"],
+        "items": [
+          "SOLID",
+          "KISS",
+          "Clean Code",
+          "REST",
+          "Microservices",
+          "Event Sourcing"
+        ],
         "fr": {
           "title": "Architecture"
         },
@@ -246,7 +253,7 @@
           "tasks": [
             "API .Net 10 modulaire (DDD, 7 modules) et front React/TypeScript, codés par des agents IA sous ma direction",
             "Tests d'architecture (NetArchTest), TDD, CQRS-lite, tests d'intégration (Testcontainers)",
-            "CI/CD DevSecOps : scans des secrets, des images (Trivy), des manifestes Kubernetes (kube-score) et de l'API",
+            "CI/CD DevSecOps : scans des secrets, des images, des manifestes Kubernetes (kube-score) et de l'API",
             "Déploiement durci sur k3s : NetworkPolicies, base de données durcie, journal d'audit",
             "Sauvegardes chiffrées avec test de restauration automatisé dans le CI",
             "Garde-fous sur les risques IA posés avant toute fonctionnalité IA",
@@ -270,7 +277,7 @@
             "Docker",
             "k3s durci (NetworkPolicies, journal d'audit)",
             "Terraform",
-            "CI/CD DevSecOps (GitHub Actions, Trivy, kube-score)",
+            "CI/CD DevSecOps (GitHub Actions, kube-score)",
             "sauvegardes chiffrées avec test de restauration automatisé",
             "agents IA (Claude Code)"
           ]
@@ -284,7 +291,7 @@
           "tasks": [
             "Modular .Net 10 API (DDD, 7 modules) and React/TypeScript front end, coded by AI agents under my direction",
             "Architecture tests (NetArchTest), TDD, CQRS-lite, integration tests (Testcontainers)",
-            "DevSecOps CI/CD: secret, image (Trivy), Kubernetes manifest (kube-score) and API scans",
+            "DevSecOps CI/CD: secret, image, Kubernetes manifest (kube-score) and API scans",
             "Hardened k3s deployment: NetworkPolicies, database hardening, audit log",
             "Encrypted backups with an automated restore test in CI",
             "AI risk guardrails set before any AI feature",
@@ -308,8 +315,89 @@
             "Docker",
             "hardened k3s (NetworkPolicies, audit log)",
             "Terraform",
-            "DevSecOps CI/CD (GitHub Actions, Trivy, kube-score)",
+            "DevSecOps CI/CD (GitHub Actions, kube-score)",
             "encrypted backups with an automated restore test",
+            "AI agents (Claude Code)"
+          ]
+        }
+      },
+      {
+        "company": "Monti IT",
+        "fr": {
+          "period": "2026",
+          "sector": "expertise comptable",
+          "role": "Indépendant",
+          "projects": "Tallyway, portail d'automatisation pour un cabinet comptable",
+          "objectives": "Outiller un cabinet d'expertise comptable pour traiter plus de dossiers : fiches clients, lettres de mission générées depuis ses modèles, puis lettrage, rapprochement bancaire et imputation assistés par IA. La confidentialité des données clients est le premier critère : aucune donnée chez Claude ou ChatGPT, lecture des pièces par Mistral (UE) seulement, toute proposition de l'IA validée par une personne, comptes sur invitation avec MFA.",
+          "tasks": [
+            "API .Net 10 modulaire (DDD, 6 modules, event sourcing, outbox) et front React/TypeScript, codés par des agents IA sous ma direction",
+            "TDD, tests d'architecture (NetArchTest), tests d'intégration (Testcontainers)",
+            "Génération des lettres de mission depuis les modèles Word du cabinet (OpenXml), modèles versionnés",
+            "Lecture des pièces par Mistral (API UE) : un document par appel, réponse vérifiée par le code, test d'injection de prompt",
+            "Identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire, rôles, gestion des utilisateurs depuis le portail par un compte de service au moindre privilège",
+            "Déploiement durci sur k3s (NetworkPolicies, HSTS, limitation de débit), CI/CD sur runner auto-hébergé éphémère, détection des secrets (gitleaks) dans le CI",
+            "Sauvegardes PostgreSQL chiffrées (pgBackRest, age, S3) avec test de restauration scripté"
+          ],
+          "environment": [
+            ".Net 10 (API modulaire, DDD, TDD, event sourcing, outbox)",
+            "C#",
+            "ASP.Net Core",
+            "Entity Framework Core",
+            "PostgreSQL",
+            "OpenXml",
+            "React 19",
+            "TypeScript",
+            "Vite",
+            "xUnit",
+            "NetArchTest (tests d'architecture)",
+            "Testcontainers",
+            "Vitest",
+            "Authentik (OpenID Connect, MFA TOTP)",
+            "Mistral (API UE)",
+            "Docker",
+            "k3s durci (NetworkPolicies, HSTS, limitation de débit)",
+            "CI/CD (GitHub Actions, runner éphémère, gitleaks)",
+            "pgBackRest",
+            "sauvegardes chiffrées avec test de restauration",
+            "agents IA (Claude Code)"
+          ]
+        },
+        "en": {
+          "period": "2026",
+          "sector": "accounting",
+          "role": "Freelance",
+          "projects": "Tallyway, an automation portal for an accounting firm",
+          "objectives": "Equip an accounting firm to handle more client files: client records, engagement agreements generated from its own templates, then AI-assisted lettering, bank reconciliation and account allocation. Client data confidentiality comes first: no data sent to Claude or ChatGPT, documents read only by Mistral (EU), every AI proposal validated by a person, invitation-only accounts with MFA.",
+          "tasks": [
+            "Modular .Net 10 API (DDD, 6 modules, event sourcing, outbox) and React/TypeScript front end, coded by AI agents under my direction",
+            "TDD, architecture tests (NetArchTest), integration tests (Testcontainers)",
+            "Engagement agreement generation from the firm's Word templates (OpenXml), with versioned templates",
+            "Document reading with Mistral (EU API): one document per call, answer checked by code, prompt-injection test",
+            "Self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP, roles, user management from the portal through a least-privilege service account",
+            "Hardened k3s deployment (NetworkPolicies, HSTS, rate limiting), CI/CD on an ephemeral self-hosted runner, secret scanning (gitleaks) in CI",
+            "Encrypted PostgreSQL backups (pgBackRest, age, S3) with a scripted restore test"
+          ],
+          "environment": [
+            ".Net 10 (modular API, DDD, TDD, event sourcing, outbox)",
+            "C#",
+            "ASP.Net Core",
+            "Entity Framework Core",
+            "PostgreSQL",
+            "OpenXml",
+            "React 19",
+            "TypeScript",
+            "Vite",
+            "xUnit",
+            "NetArchTest (architecture tests)",
+            "Testcontainers",
+            "Vitest",
+            "Authentik (OpenID Connect, TOTP MFA)",
+            "Mistral (EU API)",
+            "Docker",
+            "hardened k3s (NetworkPolicies, HSTS, rate limiting)",
+            "CI/CD (GitHub Actions, ephemeral runner, gitleaks)",
+            "pgBackRest",
+            "encrypted backups with a restore test",
             "AI agents (Claude Code)"
           ]
         }
@@ -348,7 +436,7 @@
         "fr": {
           "period": "03/2022 - 12/2026",
           "sector": "froid industriel",
-          "role": "Indépendant",
+          "role": "Indépendant - ~5 ans",
           "projects": "MyClauger3E - 20 pers.",
           "objectives": "Faire évoluer MyClauger3E et son architecture (logs, cache, IoC, OpenID Connect) tout en industrialisant sa livraison par l'intégration et le déploiement continus. Porter une démarche DevSecOps (quality gates SonarQube, OWASP, durcissement de l'authentification) et harmoniser les process d'une équipe de 20 personnes, dont une partie à piloter.",
           "tasks": [
@@ -363,7 +451,7 @@
         "en": {
           "period": "03/2022 - 12/2026",
           "sector": "industrial refrigeration",
-          "role": "Freelance",
+          "role": "Freelance - ~5 years",
           "projects": "MyClauger3E - 20 people",
           "objectives": "Evolve MyClauger3E and its architecture (logging, cache, IoC, OpenID Connect) while industrializing its delivery through continuous integration and deployment. Drive a DevSecOps approach (SonarQube quality gates, OWASP, authentication hardening) and harmonize the processes of a 20-person team, part of which to lead.",
           "tasks": [
@@ -643,7 +731,7 @@
         "fr": {
           "period": "10/2012 - 08/2013",
           "sector": "logistique industrielle",
-          "role": "Intégrateur de solutions CELAD - 11 mois",
+          "role": "Intégrateur de solutions CELAD - ~1 an",
           "projects": "MACtac Belgique - 3 pers. ; Krones JFA Allemagne (anglophone) - 2 pers. ; Système U France - 2 pers. ; Lactalis Espagne - 3 pers.",
           "objectives": "Mettre en service des projets de logistique industrielle chez des clients en Belgique, Allemagne, France et Espagne : spécifier leurs besoins, monter la plate-forme d'intégration, développer les algorithmes de stratégie (SQL) et les outils d'analyse des données (.Net), jusqu'à la mise en exploitation sur site.",
           "tasks": [
@@ -657,7 +745,7 @@
         "en": {
           "period": "10/2012 - 08/2013",
           "sector": "industrial logistics",
-          "role": "Solutions integrator, CELAD - 11 months",
+          "role": "Solutions integrator, CELAD - ~1 year",
           "projects": "MACtac Belgium - 3 people; Krones JFA Germany (English-speaking) - 2 people; Système U France - 2 people; Lactalis Spain - 3 people",
           "objectives": "Bring industrial logistics projects into service for clients in Belgium, Germany, France and Spain: specify their requirements, set up the integration platform, develop the strategy algorithms (SQL) and data analysis tools (.Net), through to go-live on site.",
           "tasks": [
@@ -687,7 +775,7 @@
         "fr": {
           "period": "09/2011 - 06/2012",
           "sector": "éditeur de logiciels",
-          "role": "Ingénieur d'études - 10 mois",
+          "role": "Ingénieur d'études - ~1 an",
           "projects": "PushManager - 7 pers.",
           "objectives": "Concevoir et développer les fonctionnalités du serveur PushManager, en étudiant la faisabilité technique des nouvelles, et faire évoluer la plateforme TFS vers une véritable intégration continue et un meilleur suivi des développements.",
           "tasks": [
@@ -699,7 +787,7 @@
         "en": {
           "period": "09/2011 - 06/2012",
           "sector": "software publisher",
-          "role": "Software engineer - 10 months",
+          "role": "Software engineer - ~1 year",
           "projects": "PushManager - 7 people",
           "objectives": "Design and develop PushManager server features, studying the technical feasibility of new ones, and move the TFS platform to true continuous integration and better tracking of development work.",
           "tasks": [
@@ -727,7 +815,7 @@
         "fr": {
           "period": "10/2010 - 08/2011",
           "sector": "trafic ferroviaire",
-          "role": "Chef d'équipe / Architecte / Concepteur / Développeur SOGETI - 11 mois",
+          "role": "Chef d'équipe / Architecte / Concepteur / Développeur SOGETI - ~1 an",
           "projects": "SIERRA - 10 pers.",
           "objectives": "Encadrer une équipe de 5 développeurs, en répartissant et suivant leurs tâches, sur la maintenance et l'évolution de l'application SIERRA en architecture n-tiers (procédures stockées, services métier, IHM).",
           "tasks": [
@@ -741,7 +829,7 @@
         "en": {
           "period": "10/2010 - 08/2011",
           "sector": "rail traffic",
-          "role": "Team lead / Architect / Designer / Developer, SOGETI - 11 months",
+          "role": "Team lead / Architect / Designer / Developer, SOGETI - ~1 year",
           "projects": "SIERRA - 10 people",
           "objectives": "Lead a team of 5 developers, distributing and tracking their tasks, on the maintenance and evolution of the SIERRA application on an n-tier architecture (stored procedures, business services, UIs).",
           "tasks": [
