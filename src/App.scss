@@ -552,8 +552,14 @@
   box-shadow: 0 10px 30px var(--shadow-md);
 }
 
+// Fixed columns, not auto-fit: the wide cards' `1 / -1` span keeps every
+// auto-fit track alive, which left an empty column after the 3 top cards.
 .legal-grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .legal-card-wide {
