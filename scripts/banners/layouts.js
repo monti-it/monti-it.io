@@ -66,7 +66,7 @@ export const githubSocialPreview = ({ tagline, title }) => {
 ${mark(110, 170, 180)}
 ${pixelText('MONTI IT', x, 180, px, GOLD)}
 <rect x="${x}" y="298" width="${pixelWidth('MONTI IT', px)}" height="3" fill="${GOLD}" opacity="0.6"/>
-<text x="${x}" y="352" ${FONT} font-size="30" font-weight="700" fill="${TEXT}">${escapeXml(tagline)}</text>
+<text x="${x}" y="352" ${FONT} font-size="27" font-weight="700" fill="${TEXT}">${escapeXml(tagline)}</text>
 <text x="${x}" y="398" ${FONT} font-size="24" fill="${MUTED}">${escapeXml(title)}</text>
 ${pixelText('MONTI-IT.IO', x, 440, 5, TEXT)}`
   )

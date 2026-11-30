@@ -98,6 +98,8 @@ The pasted text is input only: this still prints, never writes.
 
 - Keep **"Développeur .Net senior"** (EN: "Senior .Net developer") visible, in the headline field and
   early in the long-form field, so recruiter and client searches on .Net find the profile.
+- Follow it with **"Software Craftsmanship"** in the headline field, as `header.eyebrow` does, in
+  English in both languages (it's the term French clients search for too).
 - Say **"FullStack"** once in the long-form field, as a search keyword ("Développeur .Net FullStack
   senior" / "Senior .Net FullStack developer"), and nowhere else: not in the headline field,
   Experience entries or skill lists.
