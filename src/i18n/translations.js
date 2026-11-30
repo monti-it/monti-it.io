@@ -24,7 +24,7 @@ export const translations = {
       rights: 'Tous droits réservés.'
     },
     header: {
-      eyebrow: 'Développeur .Net senior · IA · AppSec',
+      eyebrow: 'Développeur .Net senior · Software Craftsmanship · IA · AppSec',
       title: 'Du logiciel .Net solide et sûr, fait pour durer',
       lead: 'Votre application .Net modernisée, sans rien céder sur la qualité : architecture robuste, code testé, failles fermées avant la prod. Des agents IA écrivent le code sous ma direction, et 21 ans de .Net me permettent de le juger avec un œil de sécurité.',
       ctaMore: 'En savoir plus',
@@ -636,7 +636,8 @@ export const translations = {
     },
     seo: {
       home: {
-        title: 'Développeur .Net senior freelance · IA & AppSec',
+        title:
+          'Développeur .Net senior freelance · Software Craftsmanship, IA & AppSec',
         description:
           '21 ans de .Net : des agents IA écrivent le code sous ma direction, je le relis avec un œil de sécurité. Missions ou forfait.'
       },
@@ -769,7 +770,7 @@ export const translations = {
       rights: 'All rights reserved.'
     },
     header: {
-      eyebrow: 'Senior .Net developer · AI · AppSec',
+      eyebrow: 'Senior .Net developer · Software Craftsmanship · AI · AppSec',
       title: 'Solid, secure .Net software, built to last',
       lead: 'Your .Net application modernized with no compromise on quality: robust architecture, tested code, vulnerabilities closed before production. AI agents write the code under my direction, and 21 years of .Net let me judge it with a security mindset.',
       ctaMore: 'Learn more',
@@ -1377,7 +1378,8 @@ export const translations = {
     },
     seo: {
       home: {
-        title: 'Senior .Net freelance developer · AI & AppSec',
+        title:
+          'Senior .Net freelance developer · Software Craftsmanship, AI & AppSec',
         description:
           '21 years of .Net: AI agents write the code under my direction, and I review it with a security mindset. Engagements or fixed-price.'
       },
