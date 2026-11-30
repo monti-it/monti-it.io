@@ -21,7 +21,7 @@ function SecurityCaseStudy() {
         <p className="muted">{t('securite.subtitle')}</p>
       </div>
       <p className="lead">{t('securite.intro')}</p>
-      <div className="grid">
+      <div className="grid grid-wide">
         {Object.entries(items).map(([key, item]) => (
           <article key={key} className="card card-gradient">
             <div className="card-icon" aria-hidden="true">
