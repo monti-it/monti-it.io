@@ -13,7 +13,9 @@ const experienceMeta = [
       'Azure DevOps',
       'OWASP',
       'OpenID Connect',
-      'JWT'
+      'JWT',
+      'TDD',
+      'CQRS'
     ]
   },
   {
@@ -21,14 +23,30 @@ const experienceMeta = [
     company: 'HOSPICES CIVILS DE LYON',
     location: 'Lyon (69)',
     project: 'ViaPatient / Mocas',
-    tech: ['.Net 4.7', 'ASP.Net MVC', 'Web API', 'Angular JS', 'Azure DevOps']
+    tech: [
+      '.Net 4.7',
+      'ASP.Net MVC',
+      'Web API',
+      'Angular JS',
+      'Azure DevOps',
+      'TDD',
+      'CQRS'
+    ]
   },
   {
     key: 'deeplink',
     company: 'DEEPLINK MEDICAL',
     location: 'Lyon (69)',
     project: 'ITIS/MIRIO',
-    tech: ['.Net 4.7', 'ASP.Net MVC', 'SQL Server', 'Git', 'OWASP']
+    tech: [
+      '.Net 4.7',
+      'ASP.Net MVC',
+      'SQL Server',
+      'Git',
+      'OWASP',
+      'TDD',
+      'CQRS'
+    ]
   },
   {
     key: 'acsXerox',
