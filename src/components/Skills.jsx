@@ -205,6 +205,26 @@ const skillCategories = [
         name: 'SOLID',
         logo: csharpLogo,
         url: 'https://en.wikipedia.org/wiki/SOLID'
+      },
+      {
+        name: 'TDD',
+        logo: nunitLogo,
+        url: 'https://martinfowler.com/bliki/TestDrivenDevelopment.html'
+      },
+      {
+        name: 'DDD',
+        logo: csharpLogo,
+        url: 'https://martinfowler.com/bliki/DomainDrivenDesign.html'
+      },
+      {
+        name: 'CQRS',
+        logo: csharpLogo,
+        url: 'https://martinfowler.com/bliki/CQRS.html'
+      },
+      {
+        name: 'Event-Driven',
+        logo: kubernetesLogo,
+        url: 'https://martinfowler.com/articles/201701-event-driven.html'
       }
     ]
   },
