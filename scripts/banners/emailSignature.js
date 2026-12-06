@@ -4,7 +4,7 @@
 // background: navy text, and the darker amber the résumé PDF uses for text
 // on white (#fecb57 is unreadable on white).
 import { escapeXml } from './layouts.js'
-import { EMAIL, LINKEDIN, NAME, SITE } from './identity.js'
+import { EMAIL, LINKEDIN, NAME, PHONE, PHONE_LINK, SITE } from './identity.js'
 
 const NAVY = '#1b244f'
 const MUTED = '#4a5578'
@@ -27,7 +27,7 @@ export const emailSignature = ({ lang, tagline, title, siteUrl }) => {
       <div style="font-size:16px;font-weight:700;color:${NAVY};">${escapeXml(NAME)}</div>
       <div style="color:${MUTED};">${escapeXml(tagline)}</div>
       <div style="color:${NAVY};font-style:italic;padding-bottom:4px;">${escapeXml(title)}</div>
-      <div>${link(`mailto:${EMAIL}`, EMAIL)}${sep}${link(siteUrl, SITE)}${sep}${link(`https://www.${LINKEDIN}/`, 'LinkedIn')}</div>
+      <div>${link(PHONE_LINK, PHONE)}${sep}${link(`mailto:${EMAIL}`, EMAIL)}${sep}${link(siteUrl, SITE)}${sep}${link(`https://www.${LINKEDIN}/`, 'LinkedIn')}</div>
     </td>
   </tr>
 </table>

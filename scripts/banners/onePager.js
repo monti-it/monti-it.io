@@ -13,7 +13,7 @@ import {
   Text,
   View
 } from '@react-pdf/renderer'
-import { EMAIL, LINKEDIN, NAME, SITE } from './identity.js'
+import { EMAIL, LINKEDIN, NAME, PHONE, PHONE_LINK, SITE } from './identity.js'
 
 const e = React.createElement
 
@@ -142,6 +142,7 @@ export const buildOnePager = ({ t, logo, siteUrl }) =>
           e(
             View,
             { style: styles.contactRow },
+            contactLink(PHONE_LINK, PHONE),
             contactLink(`mailto:${EMAIL}`, EMAIL),
             contactLink(siteUrl, SITE),
             contactLink(`https://www.${LINKEDIN}/`, LINKEDIN)

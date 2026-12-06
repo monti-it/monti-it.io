@@ -13,7 +13,7 @@ import {
   pixelText,
   pixelWidth
 } from './layouts.js'
-import { CONTACTS, EMAIL, NAME, SITE } from './identity.js'
+import { CONTACTS, EMAIL, NAME, PHONE, SITE } from './identity.js'
 
 const BLEED = 3
 const DPI = 300
@@ -187,7 +187,8 @@ const footer = (measure, note) => {
   return `<rect x="${COL_X}" y="${y - 6}" width="${COL_W}" height="0.35" fill="${GOLD}" opacity="0.6"/>
 ${text(COL_X, y, 3.2, MUTED, note)}
 ${text(COL_X, y + 6, 4.4, TEXT, SITE, { weight: 700 })}
-${text(COL_X + measure(SITE, 4.4, 700) + 4, y + 6, 4.4, GOLD, EMAIL)}`
+${text(COL_X + measure(SITE, 4.4, 700) + 4, y + 6, 4.4, GOLD, EMAIL)}
+${text(COL_X + COL_W, y + 6, 4.4, TEXT, PHONE, { weight: 700, anchor: 'end' })}`
 }
 
 export const flyerFront = (
@@ -424,10 +425,11 @@ ${text(X + pad + 10, y + pad + 34, 38, TEXT, offer.title, { weight: 700 })}
 ${d.svg}`
     y += h + 28
   }
-  const bottom = H - 150 - 60
-  checkFits(y + 60, bottom - 150, 'roll-up')
-  svg += `<rect x="${X}" y="${bottom - 150}" width="${CW}" height="3" fill="${GOLD}" opacity="0.6"/>
-${text(W / 2, bottom - 80, 28, MUTED, note, { anchor: 'middle' })}
-${text(W / 2, bottom, 64, TEXT, SITE, { weight: 700, anchor: 'middle' })}`
+  const bottom = H - 150 - 40
+  checkFits(y + 20, bottom - 210, 'roll-up')
+  svg += `<rect x="${X}" y="${bottom - 210}" width="${CW}" height="3" fill="${GOLD}" opacity="0.6"/>
+${text(W / 2, bottom - 140, 28, MUTED, note, { anchor: 'middle' })}
+${text(W / 2, bottom - 60, 64, TEXT, SITE, { weight: 700, anchor: 'middle' })}
+${text(W / 2, bottom, 44, GOLD, PHONE, { weight: 700, anchor: 'middle' })}`
   return page(W, H, svg, { bleed: 5, dpi: 100 })
 }
