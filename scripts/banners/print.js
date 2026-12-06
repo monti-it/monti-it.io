@@ -13,41 +13,37 @@ import {
   pixelText,
   pixelWidth
 } from './layouts.js'
+import { CONTACTS, EMAIL, NAME, SITE } from './identity.js'
 
-export const BLEED = 3
-export const DPI = 300
+const BLEED = 3
+const DPI = 300
 
 const CARD_BG = '#2a3563' // --bg-contrast
 
 // Rounded card with a gold accent strip clipped to its corners
 let clipId = 0
-const cardBox = (x, y, w, h, strip) => {
+// (k scales the corner radius and strip width for larger formats)
+const cardBox = (x, y, w, h, strip, k = 1) => {
   const id = `card${clipId++}`
-  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/></clipPath>
+  const size =
+    strip === 'left'
+      ? `width="${1.6 * k}" height="${h}"`
+      : `width="${w}" height="${1.2 * k}"`
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${3 * k}"/></clipPath>
 <g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${CARD_BG}"/>
-<rect x="${x}" y="${y}" ${strip === 'left' ? `width="1.6" height="${h}"` : `width="${w}" height="1.2"`} fill="${GOLD}"/></g>`
+<rect x="${x}" y="${y}" ${size} fill="${GOLD}"/></g>`
 }
 const FONT = 'font-family="Inter"'
 
-// Public contact details only (the phone number stays out of the repo's
-// generated images, as it stays out of the site).
-const NAME = 'Christophe Monti'
-const CONTACTS = [
-  ['MAIL', 'hello@monti-it.io'],
-  ['WEB', 'monti-it.io'],
-  ['IN', 'linkedin.com/in/christophe-monti'],
-  ['GIT', 'github.com/monti-it']
-]
-
 // Document of `trimW` x `trimH` mm plus bleed; content coordinates are given
 // relative to the trim box (0,0 = top-left corner of the cut).
-const page = (trimW, trimH, content) => {
-  const w = trimW + 2 * BLEED
-  const h = trimH + 2 * BLEED
-  const px = (mm) => Math.round((mm / 25.4) * DPI)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px(w)}" height="${px(h)}" viewBox="${-BLEED} ${-BLEED} ${w} ${h}">
+const page = (trimW, trimH, content, { bleed = BLEED, dpi = DPI } = {}) => {
+  const w = trimW + 2 * bleed
+  const h = trimH + 2 * bleed
+  const px = (mm) => Math.round((mm / 25.4) * dpi)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px(w)}" height="${px(h)}" viewBox="${-bleed} ${-bleed} ${w} ${h}">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY}"/><stop offset="1" stop-color="${NAVY_DARK}"/></linearGradient></defs>
-<rect x="${-BLEED}" y="${-BLEED}" width="${w}" height="${h}" fill="url(#bg)"/>
+<rect x="${-bleed}" y="${-bleed}" width="${w}" height="${h}" fill="url(#bg)"/>
 ${content}
 </svg>`
 }
@@ -190,8 +186,8 @@ const footer = (measure, note) => {
   const y = A5_H - A5_SAFE - 9
   return `<rect x="${COL_X}" y="${y - 6}" width="${COL_W}" height="0.35" fill="${GOLD}" opacity="0.6"/>
 ${text(COL_X, y, 3.2, MUTED, note)}
-${text(COL_X, y + 6, 4.4, TEXT, 'monti-it.io', { weight: 700 })}
-${text(COL_X + measure('monti-it.io', 4.4, 700) + 4, y + 6, 4.4, GOLD, 'hello@monti-it.io')}`
+${text(COL_X, y + 6, 4.4, TEXT, SITE, { weight: 700 })}
+${text(COL_X + measure(SITE, 4.4, 700) + 4, y + 6, 4.4, GOLD, EMAIL)}`
 }
 
 export const flyerFront = (
@@ -304,4 +300,134 @@ ${c.svg}`
   svg += mark(A5_W - COL_X - 24, y + 4, 24)
   checkFits(y + 17 + 3 * 6, A5_H - A5_SAFE, 'flyer back')
   return page(A5_W, A5_H, svg)
+}
+
+// --- A5 field-services flyer (one side), for local businesses --------------
+
+const bullets = (measure, x, y, items, size, maxWidth) => {
+  let svg = ''
+  let bottom = y - size * 1.5
+  for (const item of items) {
+    const p = paragraph(
+      measure,
+      x + 4,
+      bottom + size * 1.5,
+      item,
+      size,
+      TEXT,
+      maxWidth - 4
+    )
+    svg += `<rect x="${x}" y="${bottom + size * 1.5 - size * 0.45}" width="1.4" height="1.4" fill="${GOLD}"/>${p.svg}`
+    bottom = p.bottom
+  }
+  return { svg, bottom }
+}
+
+export const fieldFlyer = ({ fieldServices, note }, measure) => {
+  let svg = `${peaks(70, 12, 0.6, 0.06)}
+${lockup(COL_X, A5_SAFE + 2, 13, 1.35)}`
+  let y = A5_SAFE + 25
+  for (const s of fieldServices) {
+    const pad = 5
+    const tx = COL_X + pad + 2
+    const w = COL_W - 2 * pad - 2
+    let inner = text(tx, y + pad + 3, 2.9, GOLD, s.eyebrow.toUpperCase(), {
+      weight: 700
+    })
+    const t = paragraph(measure, tx, y + pad + 10, s.title, 4.6, TEXT, w, {
+      weight: 700
+    })
+    const sub = paragraph(
+      measure,
+      tx,
+      t.bottom + 5.5,
+      s.subtitle,
+      3.2,
+      MUTED,
+      w
+    )
+    const b = bullets(measure, tx, sub.bottom + 6.5, s.details, 3.2, w)
+    inner += t.svg + sub.svg + b.svg
+    const h = b.bottom - y + pad
+    svg += `${cardBox(COL_X, y, COL_W, h, 'left')}\n${inner}`
+    y += h + 3.5
+  }
+  checkFits(y - 3.5, A5_H - A5_SAFE - 17, 'field flyer')
+  return page(A5_W, A5_H, `${svg}\n${footer(measure, note)}`)
+}
+
+// --- Stickers (no text to translate), 2 mm bleed ---------------------------
+
+const STICKER_BLEED = { bleed: 2 }
+
+// 50 x 50 mm, die-cut along the mark's rounded square
+export const stickerMark = () =>
+  page(
+    50,
+    50,
+    `<path transform="scale(${50 / 64})" d="M14 47 L23 20 L32 35 L41 20 L50 47 Z" fill="${GOLD}"/>`,
+    STICKER_BLEED
+  )
+
+// 90 x 30 mm rectangle: logo lockup and the domain
+export const stickerLockup = () => {
+  const markSize = 14
+  const px = 1.45
+  const x = (90 - lockupWidth(markSize, px)) / 2
+  return page(
+    90,
+    30,
+    `${lockup(x, 5, markSize, px)}
+${pixelText(SITE.toUpperCase(), 90 / 2 - pixelWidth(SITE, 0.55) / 2, 23, 0.55, TEXT)}`,
+    STICKER_BLEED
+  )
+}
+
+// --- Roll-up banner, 850 x 2000 mm, 100 dpi (seen from a distance) --------
+// Few words, big type: no lead paragraph. The bottom 150 mm usually
+// disappears into the stand: nothing goes there.
+
+export const rollUp = (
+  { tagline, title, offersEyebrow, offers, note },
+  measure
+) => {
+  const W = 850
+  const H = 2000
+  const X = 70
+  const CW = W - 2 * X
+  let svg = `${peaks(330, 560, 4.8, 0.05)}
+${lockup(X + (CW - lockupWidth(100, 11)) / 2, 120, 100, 11)}
+<rect x="${X}" y="300" width="${CW}" height="3" fill="${GOLD}" opacity="0.6"/>`
+  const eb = paragraph(measure, X, 380, tagline, 30, GOLD, CW, { weight: 700 })
+  const t = paragraph(measure, X, eb.bottom + 105, title, 76, TEXT, CW, {
+    weight: 700,
+    leading: 1.12
+  })
+  svg += eb.svg + t.svg
+  let y = t.bottom + 130
+  svg += text(X, y, 28, GOLD, offersEyebrow.toUpperCase(), { weight: 700 })
+  y += 35
+  for (const offer of offers) {
+    const pad = 32
+    const d = paragraph(
+      measure,
+      X + pad + 10,
+      y + pad + 82,
+      offer.description,
+      26,
+      MUTED,
+      CW - 2 * pad - 10
+    )
+    const h = d.bottom - y + pad + 6
+    svg += `${cardBox(X, y, CW, h, 'left', 7)}
+${text(X + pad + 10, y + pad + 34, 38, TEXT, offer.title, { weight: 700 })}
+${d.svg}`
+    y += h + 28
+  }
+  const bottom = H - 150 - 60
+  checkFits(y + 60, bottom - 150, 'roll-up')
+  svg += `<rect x="${X}" y="${bottom - 150}" width="${CW}" height="3" fill="${GOLD}" opacity="0.6"/>
+${text(W / 2, bottom - 80, 28, MUTED, note, { anchor: 'middle' })}
+${text(W / 2, bottom, 64, TEXT, SITE, { weight: 700, anchor: 'middle' })}`
+  return page(W, H, svg, { bleed: 5, dpi: 100 })
 }
