@@ -107,7 +107,9 @@ const copyFor = (lang) => {
       // the first offer's checklist of each field-service page
       details: Object.values(t[k].items)[0].details.slice(0, 3)
     })),
-    quote: t.quote
+    quote: t.quote,
+    // target of the QR codes on the print files
+    url: siteUrl(lang)
   }
 }
 

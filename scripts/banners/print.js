@@ -13,6 +13,7 @@ import {
   pixelText,
   pixelWidth
 } from './layouts.js'
+import QRCode from 'qrcode'
 import { CONTACTS, EMAIL, NAME, PHONE, SITE } from './identity.js'
 
 const BLEED = 3
@@ -98,6 +99,29 @@ const contactLines = (x, y, size, gap) =>
 ${text(x + size * 3.4, y + i * gap, size, TEXT, value)}`
   ).join('\n')
 
+// QR code of `size` mm (quiet zone included): dark navy modules on a white
+// tile, since a light-on-dark code scans badly. Each row's dark runs are
+// merged into one rect, and crispEdges keeps adjacent modules seamless.
+const QR_QUIET = 4
+const qrCode = (url, x, y, size) => {
+  const { modules } = QRCode.create(url, { errorCorrectionLevel: 'M' })
+  const n = modules.size
+  const m = size / (n + 2 * QR_QUIET)
+  const rects = []
+  for (let row = 0; row < n; row++) {
+    for (let col = 0; col < n; col++) {
+      if (!modules.get(row, col)) continue
+      const start = col
+      while (col + 1 < n && modules.get(row, col + 1)) col++
+      rects.push(
+        `<rect x="${(start + QR_QUIET) * m}" y="${(row + QR_QUIET) * m}" width="${(col - start + 1) * m}" height="${m}"/>`
+      )
+    }
+  }
+  return `<g transform="translate(${x} ${y})"><rect width="${size}" height="${size}" rx="${m * 1.5}" fill="#ffffff"/>
+<g fill="${NAVY_DARK}" shape-rendering="crispEdges">${rects.join('')}</g></g>`
+}
+
 // Fails loudly rather than printing text over the cut line
 const checkFits = (bottom, limit, what) => {
   if (bottom > limit) {
@@ -106,6 +130,17 @@ const checkFits = (bottom, limit, what) => {
     )
   }
 }
+
+const checkClear = (right, limit, what) => {
+  if (right > limit) {
+    throw new Error(
+      `${what}: text ends at ${right.toFixed(1)} mm, over the QR code (${limit.toFixed(1)} mm)`
+    )
+  }
+}
+
+const contactsWidth = (measure, size) =>
+  size * 3.4 + Math.max(...CONTACTS.map(([, v]) => measure(v, size, 400)))
 
 // --- Business card, 85 x 55 mm, 4 mm safe zone ---------------------------
 
@@ -134,7 +169,7 @@ ${lockup(x, y, markSize, px)}
   )
 }
 
-export const businessCardBack = ({ tagline }, measure) => {
+export const businessCardBack = ({ tagline, url }, measure) => {
   const x = CARD_SAFE + 1.5
   const maxW = CARD_W - 2 * x - 12
   const role = paragraph(measure, x, 15.5, tagline, 2.5, MUTED, maxW)
@@ -142,10 +177,15 @@ export const businessCardBack = ({ tagline }, measure) => {
   const contactY = ruleY + 6.5
   const gap = 4.4
   checkFits(contactY + 3 * gap, CARD_H - CARD_SAFE, 'business card back')
+  // QR code bottom-right, its white tile on the safe-zone corner
+  const qr = 19
+  const qrX = CARD_W - CARD_SAFE - qr
+  const qrY = CARD_H - CARD_SAFE - qr
+  checkClear(x + contactsWidth(measure, 2.6), qrX - 2, 'business card back')
   return page(
     CARD_W,
     CARD_H,
-    `${mark(CARD_W - x - 9, CARD_SAFE + 2, 9)}
+    `${qrCode(url, qrX, qrY, qr)}
 ${text(x, 10.5, 4.6, TEXT, NAME, { weight: 700 })}
 ${role.svg}
 <rect x="${x}" y="${ruleY}" width="14" height="0.35" fill="${GOLD}"/>
@@ -182,6 +222,7 @@ ${desc.svg}`,
   }
 }
 
+// Contact footer: note, then site, email and phone on one row
 const footer = (measure, note) => {
   const y = A5_H - A5_SAFE - 9
   return `<rect x="${COL_X}" y="${y - 6}" width="${COL_W}" height="0.35" fill="${GOLD}" opacity="0.6"/>
@@ -189,6 +230,23 @@ ${text(COL_X, y, 3.2, MUTED, note)}
 ${text(COL_X, y + 6, 4.4, TEXT, SITE, { weight: 700 })}
 ${text(COL_X + measure(SITE, 4.4, 700) + 4, y + 6, 4.4, GOLD, EMAIL)}
 ${text(COL_X + COL_W, y + 6, 4.4, TEXT, PHONE, { weight: 700, anchor: 'end' })}`
+}
+
+// Same footer with a QR code at its right, the text stacked on three lines
+// beside it (the one-row version is too wide once the QR code takes 23 mm)
+const FOOTER_QR = 18
+const qrFooter = (measure, note, url) => {
+  const top = A5_H - A5_SAFE - FOOTER_QR
+  const qrX = COL_X + COL_W - FOOTER_QR
+  const emailX = COL_X + measure(SITE, 4.4, 700) + 4
+  checkClear(emailX + measure(EMAIL, 4.4, 400), qrX - 5, 'footer')
+  checkClear(COL_X + measure(note, 3.2, 400), qrX - 5, 'footer')
+  return `<rect x="${COL_X}" y="${top}" width="${qrX - 5 - COL_X}" height="0.35" fill="${GOLD}" opacity="0.6"/>
+${text(COL_X, top + 5.5, 3.2, MUTED, note)}
+${text(COL_X, top + 11.5, 4.4, TEXT, SITE, { weight: 700 })}
+${text(emailX, top + 11.5, 4.4, GOLD, EMAIL)}
+${text(COL_X, top + 17.2, 4.4, TEXT, PHONE, { weight: 700 })}
+${qrCode(url, qrX, top, FOOTER_QR)}`
 }
 
 export const flyerFront = (
@@ -232,7 +290,7 @@ ${lockup(COL_X, A5_SAFE + 2, 13, 1.35)}`
   return page(A5_W, A5_H, `${svg}\n${footer(measure, note)}`)
 }
 
-export const flyerBack = ({ quote, fieldTitle, fieldItems }, measure) => {
+export const flyerBack = ({ quote, fieldTitle, fieldItems, url }, measure) => {
   let svg = peaks(-20, 120, 1.4, 0.05)
   let y = A5_SAFE + 12
   svg += text(COL_X, y, 3.2, GOLD, quote.eyebrow.toUpperCase(), { weight: 700 })
@@ -298,8 +356,12 @@ ${c.svg}`
   svg += text(COL_X, y, 3.2, GOLD, 'CONTACT', { weight: 700 })
   svg += text(COL_X, y + 9, 5.4, TEXT, NAME, { weight: 700 })
   svg += contactLines(COL_X, y + 17, 3.5, 6)
-  svg += mark(A5_W - COL_X - 24, y + 4, 24)
+  const qr = 30
+  const qrX = A5_W - COL_X - qr
+  svg += qrCode(url, qrX, y + 4, qr)
+  checkClear(COL_X + contactsWidth(measure, 3.5), qrX - 4, 'flyer back')
   checkFits(y + 17 + 3 * 6, A5_H - A5_SAFE, 'flyer back')
+  checkFits(y + 4 + qr, A5_H - A5_SAFE, 'flyer back QR code')
   return page(A5_W, A5_H, svg)
 }
 
@@ -324,10 +386,10 @@ const bullets = (measure, x, y, items, size, maxWidth) => {
   return { svg, bottom }
 }
 
-export const fieldFlyer = ({ fieldServices, note }, measure) => {
+export const fieldFlyer = ({ fieldServices, note, url }, measure) => {
   let svg = `${peaks(70, 12, 0.6, 0.06)}
 ${lockup(COL_X, A5_SAFE + 2, 13, 1.35)}`
-  let y = A5_SAFE + 25
+  let y = A5_SAFE + 23
   for (const s of fieldServices) {
     const pad = 5
     const tx = COL_X + pad + 2
@@ -353,8 +415,8 @@ ${lockup(COL_X, A5_SAFE + 2, 13, 1.35)}`
     svg += `${cardBox(COL_X, y, COL_W, h, 'left')}\n${inner}`
     y += h + 3.5
   }
-  checkFits(y - 3.5, A5_H - A5_SAFE - 17, 'field flyer')
-  return page(A5_W, A5_H, `${svg}\n${footer(measure, note)}`)
+  checkFits(y - 3.5, A5_H - A5_SAFE - FOOTER_QR - 3, 'field flyer')
+  return page(A5_W, A5_H, `${svg}\n${qrFooter(measure, note, url)}`)
 }
 
 // --- Stickers (no text to translate), 2 mm bleed ---------------------------
