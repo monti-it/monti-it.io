@@ -32,17 +32,11 @@ import {
   stickerLockup,
   stickerMark
 } from './banners/print.js'
-import {
-  linkedinOfferPost,
-  linkedinQuotePost,
-  maltCover
-} from './banners/social.js'
 import { woffToTtf } from './banners/woffToTtf.js'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const outputDir = path.join(scriptDir, '../branding')
 const printDir = path.join(outputDir, 'print')
-const socialDir = path.join(outputDir, 'social')
 const SCALE = 2 // render at 2x so the images stay crisp on high-DPI screens
 
 // Pin the text font to the bundled Inter (same as the site) instead of
@@ -86,8 +80,7 @@ const measure = (text, size, weight) => {
   return box ? ((box.x + box.width) * size) / 100 : 0
 }
 
-const siteUrl = (lang, pagePath = '/') =>
-  `https://${SITE}${withLangPrefix(pagePath, lang)}`
+const siteUrl = (lang) => `https://${SITE}${withLangPrefix('/', lang)}`
 
 // Copy for every layout, all from the site's dictionary
 const copyFor = (lang) => {
@@ -128,13 +121,7 @@ const printItems = {
   'roll-up-85x200': rollUp
 }
 
-const OFFER_PAGES = {
-  expertise: '/expertise',
-  competences: '/competences',
-  securite: '/securite'
-}
-
-for (const dir of [outputDir, printDir, socialDir]) {
+for (const dir of [outputDir, printDir]) {
   mkdirSync(dir, { recursive: true })
 }
 
@@ -176,32 +163,6 @@ try {
         path.join(printDir, `${name}-${lang}.png`),
         render(layout(copy, measure)),
         'Print file'
-      )
-    }
-
-    write(
-      path.join(socialDir, `malt-cover-${lang}.png`),
-      render(maltCover(copy, measure)),
-      'Social image'
-    )
-    write(
-      path.join(socialDir, `linkedin-post-quote-${lang}.png`),
-      render(linkedinQuotePost({ quote: copy.quote, siteUrl: SITE }, measure)),
-      'Social image'
-    )
-    for (const [key, pagePath] of Object.entries(OFFER_PAGES)) {
-      const svg = linkedinOfferPost(
-        {
-          eyebrow: copy.tagline.split(' · ')[0],
-          offer: translations[lang].themes.items[key],
-          url: siteUrl(lang, pagePath).replace('https://', '')
-        },
-        measure
-      )
-      write(
-        path.join(socialDir, `linkedin-post-${key}-${lang}.png`),
-        render(svg),
-        'Social image'
       )
     }
 
