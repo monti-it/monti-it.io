@@ -1,10 +1,10 @@
 // SVG layouts for the social banners. Colors mirror the --brand-* / --text-*
 // tokens in src/index.scss; the mark mirrors public/mark.svg.
-const NAVY = '#1b244f'
-const NAVY_DARK = '#0f1829'
-const GOLD = '#fecb57'
-const TEXT = '#f1f5f9'
-const MUTED = '#94a3b8'
+export const NAVY = '#1b244f'
+export const NAVY_DARK = '#0f1829'
+export const GOLD = '#fecb57'
+export const TEXT = '#f1f5f9'
+export const MUTED = '#94a3b8'
 const FONT = 'font-family="Inter"'
 
 // 5x7 pixel font for the wordmark, matching public/og-image.png
@@ -19,9 +19,9 @@ const GLYPHS = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000']
 }
 
-const pixelWidth = (text, px) => text.length * 6 * px - px
+export const pixelWidth = (text, px) => text.length * 6 * px - px
 
-const pixelText = (text, x, y, px, fill) => {
+export const pixelText = (text, x, y, px, fill) => {
   const rects = [...text].flatMap((ch, i) =>
     GLYPHS[ch].flatMap((row, r) =>
       [...row].flatMap((bit, c) =>
@@ -34,10 +34,10 @@ const pixelText = (text, x, y, px, fill) => {
   return `<g fill="${fill}" shape-rendering="crispEdges">${rects.join('')}</g>`
 }
 
-const escapeXml = (s) =>
+export const escapeXml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-const mark = (x, y, size) =>
+export const mark = (x, y, size) =>
   `<g transform="translate(${x} ${y}) scale(${size / 64})">` +
   `<rect x="2" y="2" width="60" height="60" rx="14" fill="${NAVY}"/>` +
   `<path d="M14 47 L23 20 L32 35 L41 20 L50 47 Z" fill="${GOLD}"/></g>`
