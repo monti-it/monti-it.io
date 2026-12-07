@@ -22,16 +22,7 @@ import {
   mark
 } from './banners/layouts.js'
 import { buildOnePager } from './banners/onePager.js'
-import {
-  businessCardBack,
-  businessCardFront,
-  fieldFlyer,
-  flyerBack,
-  flyerFront,
-  rollUp,
-  stickerLockup,
-  stickerMark
-} from './banners/print.js'
+import { businessCardBack, businessCardFront } from './banners/print.js'
 import { woffToTtf } from './banners/woffToTtf.js'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
@@ -85,23 +76,10 @@ const siteUrl = (lang) => `https://${SITE}${withLangPrefix('/', lang)}`
 // Copy for every layout, all from the site's dictionary
 const copyFor = (lang) => {
   const t = translations[lang]
-  const pick = (keys) => keys.map((k) => t.themes.items[k])
   return {
     tagline: t.header.eyebrow,
     title: t.header.title,
-    lead: t.header.lead,
-    note: t.header.panelAuthor,
-    offersEyebrow: t.themes.eyebrow,
-    offers: pick(['expertise', 'competences', 'securite']),
-    fieldTitle: t.themes.secondaryTitle,
-    fieldItems: pick(['reseau', 'domotique', 'maintenance']),
-    fieldServices: ['reseau', 'domotique', 'maintenance'].map((k) => ({
-      ...t[k],
-      // the first offer's checklist of each field-service page
-      details: Object.values(t[k].items)[0].details.slice(0, 3)
-    })),
-    quote: t.quote,
-    // target of the QR codes on the print files
+    // target of the business card's QR code
     url: siteUrl(lang)
   }
 }
@@ -111,14 +89,10 @@ const banners = {
   'linkedin-banner': linkedinBanner
 }
 
-// 300 dpi PNGs with bleed (the roll-up is 100 dpi), see banners/print.js
+// Business card, 300 dpi PNGs with bleed, see banners/print.js
 const printItems = {
   'business-card-front': businessCardFront,
-  'business-card-back': businessCardBack,
-  'flyer-a5-front': flyerFront,
-  'flyer-a5-back': flyerBack,
-  'flyer-a5-field-services': fieldFlyer,
-  'roll-up-85x200': rollUp
+  'business-card-back': businessCardBack
 }
 
 for (const dir of [outputDir, printDir]) {
@@ -127,18 +101,8 @@ for (const dir of [outputDir, printDir]) {
 
 write(path.join(outputDir, 'logo-lockup.svg'), logoLockup(), 'Logo')
 
-// Language-neutral files: stickers, and the email signature's logo, which
-// email clients load from the live site (hence public/)
-write(
-  path.join(printDir, 'sticker-mark-50mm.png'),
-  render(stickerMark()),
-  'Print file'
-)
-write(
-  path.join(printDir, 'sticker-lockup-90x30mm.png'),
-  render(stickerLockup()),
-  'Print file'
-)
+// The email signature's logo, which email clients load from the live site
+// (hence public/)
 const markSvg = (size) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${mark(0, 0, size)}</svg>`
 write(

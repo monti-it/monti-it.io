@@ -1,8 +1,8 @@
 // Name and contact details shared by the print files, the email signature
 // and the one-pager. The phone number is read from resume.json (the source
 // of truth the résumé PDF already publishes) rather than copied here, so it
-// can't drift. It goes only on documents handed to people (cards, flyers,
-// roll-up, one-pager, email signature), not on the banners.
+// can't drift. It goes only on documents handed to people (business card,
+// one-pager, email signature), not on the banners.
 import { readFileSync } from 'node:fs'
 
 const resume = JSON.parse(
