@@ -46,7 +46,7 @@ This repo includes `.github/workflows/deploy.yml` to build the Vite + React app 
 ### What it does
 
 - **`build` job** (runs on every push and PR against `main`): Node `20`, `npm ci`, `npm audit --audit-level=high`, `npm run lint`, `npm run test`, `npm run build`, uploads `dist/` as a workflow artifact.
-- **`deploy` job** (runs only on a push to `main`, never on PRs): downloads the `dist` artifact and uploads it over SFTP to the OVH server's `www/monti-it.io` folder, using [`wlixcc/SFTP-Deploy-Action`](https://github.com/wlixcc/SFTP-Deploy-Action) pinned to an exact commit SHA, with `sftp_only: true`. The OVH hosting account is SFTP-only (no shell/SSH exec access), so this uses the SFTP file-transfer protocol directly rather than rsync-over-SSH — the same account FileZilla already uses to manage the served files.
+- **`deploy` job** (runs only on a push to `main`, never on PRs): downloads the `dist` artifact and uploads its contents, dotfiles such as `.htaccess` included, to the OVH server's `www/monti-it.io` folder with the runner's own `sftp` client (no third-party action). It authenticates with a deploy-only ed25519 key and runs with `StrictHostKeyChecking=yes` against a pinned host key, so a server posing as OVH makes the deploy fail instead of receiving a credential. Nothing is deleted remotely. The OVH hosting account is SFTP-only (no shell/SSH exec access), so this uses the SFTP file-transfer protocol directly rather than rsync-over-SSH.
 
 ### Required repository secrets
 
@@ -54,7 +54,8 @@ Set these under **Settings → Secrets and variables → Actions** (or `gh secre
 
 - `OVH_SFTP_HOST` — the OVH server's hostname or IP
 - `OVH_SFTP_USER` — the SFTP account username
-- `OVH_SFTP_PASSWORD` — the SFTP account password (same credentials used in FileZilla; never committed, add via secret only)
+- `OVH_SFTP_KEY` — the deploy key's ed25519 private key, in OpenSSH format; its public half is authorized on the OVH account
+- `OVH_KNOWN_HOSTS` — the OVH host's `known_hosts` line (`ssh-keyscan -p <port> <host>`), checked against the fingerprint shown in the OVH control panel before saving it. On a port other than 22 the host is written `[host]:port`
 - `OVH_SFTP_PORT` — optional, defaults to `22` if unset
 
 ### Triggers
