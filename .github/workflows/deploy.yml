@@ -38,13 +38,26 @@ jobs:
         with:
           name: dist
           path: dist
-      - uses: wlixcc/SFTP-Deploy-Action@a5ccb9c6211a94cc59404f0fdb2a9936a6dfee64 # v1.2.6
-        with:
-          username: ${{ secrets.OVH_SFTP_USER }}
-          server: ${{ secrets.OVH_SFTP_HOST }}
-          port: ${{ secrets.OVH_SFTP_PORT || 22 }}
-          password: ${{ secrets.OVH_SFTP_PASSWORD }}
-          # dist/. rather than dist/*: sftp's glob skips dotfiles like .htaccess
-          local_path: dist/.
-          remote_path: www/monti-it.io
-          sftp_only: true
+      - name: Upload dist/ over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.OVH_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.OVH_SFTP_USER }}
+          SFTP_PORT: ${{ secrets.OVH_SFTP_PORT || 22 }}
+          SFTP_KEY: ${{ secrets.OVH_SFTP_KEY }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.OVH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SFTP_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          # lcd dist + put -r . rather than dist/*: sftp's glob skips dotfiles
+          # like .htaccess, and "." uploads the contents, not a nested dist/.
+          # No rm: nothing is deleted remotely.
+          printf '%s\n' 'lcd dist' 'cd www/monti-it.io' 'put -r .' |
+            sftp -b - \
+              -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=yes -o BatchMode=yes \
+              -P "$SFTP_PORT" "$SFTP_USER@$SFTP_HOST"
