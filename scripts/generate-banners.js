@@ -100,6 +100,13 @@ for (const dir of [outputDir, printDir]) {
 }
 
 write(path.join(outputDir, 'logo-lockup.svg'), logoLockup(), 'Logo')
+// The same lockup at a stable URL, https://monti-it.io/logo-lockup.svg: the
+// sign-in page at auth.m3i.io links it as its logo (hence public/)
+write(
+  path.join(scriptDir, '../public/logo-lockup.svg'),
+  logoLockup(),
+  'Public logo'
+)
 
 // The email signature's logo, which email clients load from the live site
 // (hence public/)
