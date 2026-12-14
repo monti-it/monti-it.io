@@ -338,7 +338,6 @@
             "J'ai déployé l'application sur un cluster k3s durci : NetworkPolicies, base de données durcie et journal d'audit.",
             "J'ai mis en place des sauvegardes chiffrées, dont la restauration est testée automatiquement dans le CI.",
             "J'ai posé des garde-fous sur les risques IA avant d'ajouter toute fonctionnalité IA.",
-            "J'ai décrit les règles de l'organisation GitHub en code (Terraform).",
             "J'ai instrumenté l'application avec OpenTelemetry pour l'observabilité."
           ],
           "environment": [
@@ -357,7 +356,6 @@
             "OpenTelemetry",
             "Docker",
             "k3s durci (NetworkPolicies, journal d'audit)",
-            "Terraform",
             "CI/CD DevSecOps (GitHub Actions, kube-score)",
             "sauvegardes chiffrées avec test de restauration automatisé",
             "agents IA (Claude Code)"
@@ -376,7 +374,6 @@
             "Deployed the application on a hardened k3s cluster: NetworkPolicies, database hardening and an audit log.",
             "Set up encrypted backups whose restore is tested automatically in CI.",
             "Set guardrails on AI risks before adding any AI feature.",
-            "Described the GitHub organization rules as code (Terraform).",
             "Instrumented the application with OpenTelemetry for observability."
           ],
           "environment": [
@@ -395,7 +392,6 @@
             "OpenTelemetry",
             "Docker",
             "hardened k3s (NetworkPolicies, audit log)",
-            "Terraform",
             "DevSecOps CI/CD (GitHub Actions, kube-score)",
             "encrypted backups with an automated restore test",
             "AI agents (Claude Code)"
@@ -825,6 +821,7 @@
           "sector": "trafic ferroviaire",
           "role": "Chef d'équipe / Architecte / Concepteur / Développeur SOGETI - ~1 an",
           "projects": "SIERRA - 10 pers.",
+          "context": "SIERRA est l'application de la SNCF qui permet de concevoir les roulements des trains TER. L'équipe compte 10 personnes.",
           "objectives": "Encadrer une équipe de 5 développeurs, en répartissant et suivant leurs tâches, sur la maintenance et l'évolution de l'application SIERRA en architecture n-tiers (procédures stockées, services métier, IHM).",
           "tasks": [
             "J'ai encadré une équipe de 5 développeurs : répartition, affectation et suivi des tâches.",
@@ -838,6 +835,7 @@
           "sector": "rail traffic",
           "role": "Team lead / Architect / Designer / Developer, SOGETI - ~1 year",
           "projects": "SIERRA - 10 people",
+          "context": "SIERRA is the SNCF application used to design the rolling-stock rotations of TER regional trains. The team has 10 people.",
           "objectives": "Lead a team of 5 developers, distributing and tracking their tasks, on the maintenance and evolution of the SIERRA application on an n-tier architecture (stored procedures, business services, UIs).",
           "tasks": [
             "Led a team of 5 developers: distributing, assigning and tracking tasks.",
@@ -870,6 +868,7 @@
           "sector": "trafic ferroviaire",
           "role": "Concepteur / Développeur SOGETI - 6 mois",
           "projects": "CONCERTO - 32 pers.",
+          "context": "CONCERTO est l'application de la SNCF qui permet de concevoir les roulements des TGV. L'équipe compte 32 personnes.",
           "objectives": "Développer l'application CONCERTO sur une architecture n-tiers (procédures stockées, services métier, IHM) et concevoir l'un de ses flux d'entrée, avec transformations algorithmiques et synchronisation partielle des données.",
           "tasks": [
             "J'ai développé des procédures stockées, des services métier et des IHM sur une architecture n-tiers.",
@@ -881,6 +880,7 @@
           "sector": "rail traffic",
           "role": "Designer / Developer, SOGETI - 6 months",
           "projects": "CONCERTO - 32 people",
+          "context": "CONCERTO is the SNCF application used to design the rolling-stock rotations of TGV high-speed trains. The team has 32 people.",
           "objectives": "Develop the CONCERTO application on an n-tier architecture (stored procedures, business services, UIs) and design one of its input feeds, involving algorithmic transformations and partial data synchronization.",
           "tasks": [
             "Developed stored procedures, business services and UIs on an n-tier architecture.",
@@ -915,6 +915,7 @@
           "sector": "trafic ferroviaire",
           "role": "Concepteur / Développeur SOGETI - ~3 ans",
           "projects": "SIERRA - 30 pers.",
+          "context": "SIERRA est l'application de la SNCF qui permet de concevoir les roulements des trains TER. L'équipe compte 30 personnes.",
           "objectives": "Développer et faire évoluer l'application SIERRA sur une architecture n-tiers, dont l'un de ses flux d'entrée (transformations algorithmiques, synchronisation partielle des données) et le câblage d'un outil de calcul de trajet.",
           "tasks": [
             "J'ai développé des procédures stockées, des services métier et des IHM sur une architecture n-tiers.",
@@ -929,6 +930,7 @@
           "sector": "rail traffic",
           "role": "Designer / Developer, SOGETI - ~3 years",
           "projects": "SIERRA - 30 people",
+          "context": "SIERRA is the SNCF application used to design the rolling-stock rotations of TER regional trains. The team has 30 people.",
           "objectives": "Develop and evolve the SIERRA application on an n-tier architecture, including one of its input feeds (algorithmic transformations, partial data synchronization) and the integration of a route calculation tool.",
           "tasks": [
             "Developed stored procedures, business services and UIs on an n-tier architecture.",
