@@ -599,22 +599,16 @@
           "sector": "SSII",
           "role": "Ingénieur d'études - 1 mois",
           "projects": "Project Customization Tool - 1 pers.",
-          "tasks": [
-            "Référent technique du projet",
-            "Développement d'un plug-in Visual Studio de mise en conformité des projets et de ses règles",
-            "Intégration continue sur TFS Azure"
-          ]
+          "context": "Plug-in Visual Studio qui met les projets en conformité à l'aide de différentes règles.",
+          "tasks": []
         },
         "en": {
           "period": "09/2013 – 09/2013",
           "sector": "IT services company",
           "role": "Software engineer - 1 month",
           "projects": "Project Customization Tool - 1 person",
-          "tasks": [
-            "Served as the project's technical lead",
-            "Built a Visual Studio plug-in, with its rules, that brings projects into compliance",
-            "Rolled out continuous integration on TFS Azure"
-          ]
+          "context": "Visual Studio plug-in that brings projects into compliance through a set of rules.",
+          "tasks": []
         }
       },
       {
