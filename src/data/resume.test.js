@@ -101,21 +101,47 @@ describe('resume.json career history', () => {
     }
   )
 
-  // FR in the first person ("J'ai ...", "J'étais ..."), EN verb-first past tense.
-  const sentence = {
-    fr: /^(J'|Je )\S.*[.]$/,
-    en: /^(?!I )[A-Z][a-z]+ \S.*[.]$/
-  }
-  const tasks = resume.additional.careerHistory.flatMap(({ company, fr, en }) =>
-    Object.entries({ fr, en }).flatMap(([lang, block]) =>
-      (block.tasks ?? []).map((task) => ({ lang, company, task }))
-    )
+  // Short lines a recruiter can scan: no objectives, at most 5
+  // responsibilities that each fit on one printed line (about 95 characters at
+  // the PDF's font size), no trailing period, no "J'ai" / "I"; at most 10
+  // tools; a one-sentence context.
+  const entries = resume.additional.careerHistory.flatMap((entry) =>
+    ['fr', 'en'].map((lang) => ({
+      lang,
+      company: entry.company,
+      block: entry[lang],
+      environment: entry[lang].environment ?? entry.environment
+    }))
+  )
+  const cases = entries.map((e) => [e.lang, e.company, e])
+
+  it.each(cases)(
+    '%s %s: no objectives, at most 5 short responsibility lines',
+    (_lang, _company, { block }) => {
+      expect(block).not.toHaveProperty('objectives')
+      const lines = block.tasks ?? []
+      expect(lines.length).toBeLessThanOrEqual(5)
+      for (const line of lines) {
+        expect(line.length).toBeLessThanOrEqual(95)
+        expect(line).not.toMatch(/[.]$/)
+        expect(line).not.toMatch(/^(J'|Je |I )/)
+      }
+    }
   )
 
-  it.each(tasks.map((t) => [t.lang, t.company, t.task]))(
-    '%s %s: task is a complete sentence ending with a period: %s',
-    (lang, _company, task) => {
-      expect(task).toMatch(sentence[lang])
+  it.each(cases)(
+    '%s %s: at most 10 tools in the environment',
+    (_lang, _company, { environment }) => {
+      expect(environment.length).toBeLessThanOrEqual(10)
+    }
+  )
+
+  it.each(cases)(
+    '%s %s: the context is one sentence',
+    (_lang, _company, { block }) => {
+      if (!block.context) return
+      expect(block.context).toMatch(/[.]$/)
+      expect(block.context.slice(0, -1)).not.toMatch(/[.!?] /)
     }
   )
 

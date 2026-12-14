@@ -106,7 +106,7 @@ describe('résumé PDF career history', () => {
     }
   }
 
-  it('lists the responsibilities when the entry has no objectives', () => {
+  it('lists the responsibilities', () => {
     const text = renderedText(buildResumeDocument(withEntry(entry), 'fr')).join(
       '\n'
     )
@@ -115,22 +115,32 @@ describe('résumé PDF career history', () => {
     expect(text).toContain('Une tâche')
   })
 
-  it('renders the context, the objectives and the responsibilities, in that order', () => {
-    const context = 'Acme est un outil de suivi du temps.'
-    const objectives = 'Livrer une API pour suivre le temps passé.'
+  it.each([
+    ['Acme', 'Projet : Acme'],
+    ['Acme ; Globex', 'Projets : Acme ; Globex']
+  ])('labels "%s" as %s', (projects, expected) => {
     const text = renderedText(
       buildResumeDocument(
-        withEntry({ ...entry, fr: { ...entry.fr, context, objectives } }),
+        withEntry({ ...entry, fr: { ...entry.fr, projects } }),
         'fr'
       )
     ).join('\n')
 
-    const positions = [
-      context,
-      `Objectifs : ${objectives}`,
-      'Responsabilités',
-      'Une tâche'
-    ].map((part) => text.indexOf(part))
+    expect(text).toContain(expected)
+  })
+
+  it('renders the context, then the responsibilities', () => {
+    const context = 'Acme est un outil de suivi du temps.'
+    const text = renderedText(
+      buildResumeDocument(
+        withEntry({ ...entry, fr: { ...entry.fr, context } }),
+        'fr'
+      )
+    ).join('\n')
+
+    const positions = [context, 'Responsabilités', 'Une tâche'].map((part) =>
+      text.indexOf(part)
+    )
     expect(positions).not.toContain(-1)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
   })

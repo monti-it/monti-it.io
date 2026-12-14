@@ -39,7 +39,7 @@ const LABELS = {
     results: 'Résultats',
     environment: 'Environnement',
     project: 'Projet',
-    objectives: 'Objectifs',
+    projects: 'Projets',
     tasks: 'Responsabilités',
     colon: ' : '
   },
@@ -55,7 +55,7 @@ const LABELS = {
     results: 'Results',
     environment: 'Environment',
     project: 'Project',
-    objectives: 'Objectives',
+    projects: 'Projects',
     tasks: 'Responsibilities',
     colon: ': '
   }
@@ -230,10 +230,11 @@ function CareerHistory(items, lang, labels) {
             ? e(
                 Text,
                 { style: styles.careerLine },
-                `${labels.project}${labels.colon}${item.projects}`
+                // Several projects are separated by ";".
+                `${item.projects.includes(';') ? labels.projects : labels.project}${labels.colon}${item.projects}`
               )
             : null,
-          // What the project is, then what was expected, then what I did.
+          // What the project is, then what I did.
           item.context
             ? e(
                 Text,
@@ -241,15 +242,6 @@ function CareerHistory(items, lang, labels) {
                   style: [styles.careerLine, { marginTop: 2, marginBottom: 2 }]
                 },
                 item.context
-              )
-            : null,
-          item.objectives
-            ? e(
-                Text,
-                {
-                  style: [styles.careerLine, { marginTop: 2, marginBottom: 2 }]
-                },
-                `${labels.objectives}${labels.colon}${item.objectives}`
               )
             : null,
           item.tasks && item.tasks.length > 0
