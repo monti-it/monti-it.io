@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Update the résumé/CV from a conversational request (e.g. "I got a new certification, add it", "tighten the Clauger description", "bump my years of experience"). Edits src/data/resume.json (both languages where relevant), updates any site component/translation that mirrors the same fact, and regenerates public/resume-fr.pdf and public/resume-en.pdf. Leaves everything unstaged for review — never commits. With `from <owner/repo>` (read through gh, issues included) or `from <path>` it first reads an application repo (read-only) and proposes an objectives paragraph (what was expected, deduced from the issues) and résumé facts, each with its evidence, displayed by default even for a private repo (with a warning), applied only once confirmed. Use when asked to "update my résumé from this repo", "add Ledgy to my CV", or when asked to "update/add to my résumé", "add a certification/role/skill to my CV", "regenerate the resume PDF", or "sync a résumé change to the site".
+description: Update the résumé/CV from a conversational request (e.g. "I got a new certification, add it", "tighten the Clauger description", "bump my years of experience"). Edits src/data/resume.json (both languages where relevant), updates any site component/translation that mirrors the same fact, and regenerates public/resume-fr.pdf and public/resume-en.pdf. Leaves everything unstaged for review — never commits. With `from <owner/repo>` (read through gh, issues included) or `from <path>` it first reads an application repo (read-only) and proposes the project context and résumé facts, each with its evidence, displayed by default even for a private repo (with a warning), applied only once confirmed. Use when asked to "update my résumé from this repo", "add Ledgy to my CV", or when asked to "update/add to my résumé", "add a certification/role/skill to my CV", "regenerate the resume PDF", or "sync a résumé change to the site".
 ---
 
 # Résumé (CV) update
@@ -25,7 +25,7 @@ new skill), not as an instruction to touch a specific file. One conversational r
 or several of the areas below.
 
 When the request is `from <owner/repo>` or `from <path>` (an application repo) or `from <file.md>` (a brief), follow
-[from-repo.md](from-repo.md) first. The objectives and rows of the brief the user confirms are the request.
+[from-repo.md](from-repo.md) first. The context and rows of the brief the user confirms are the request.
 
 ## 2. Edit `src/data/resume.json`
 
@@ -42,36 +42,45 @@ Structure (see the file for full examples):
   lists), `education[]` (neutral `year`/`institution`, per-language `title`) and `careerHistory[]`
   (neutral `company`/`location`/`environment`, per-language `period`, `sector`, `role`, `projects`,
   `tasks`; a language block may also carry its own `environment` when the entry's isn't just proper
-  nouns, an optional `context` and an optional `objectives`). The PDF renders each entry as: the
-  _Projet_ line, the `context` paragraph (what the project is), the _Objectifs_ paragraph (what was
-  expected), the _Responsabilités_ list (`tasks`, what I did), then the environment. Translate both
+  nouns, and an optional `context`). The PDF renders each entry as: the _Projet_ line, the `context`
+  paragraph (what the project is), the _Responsabilités_ list (`tasks`, what I did), then the
+  environment. There is no objectives field: a constraint that shaped the project goes in the
+  `context` or in the responsibility that met it. Translate both
   languages. Nothing here has a site counterpart — never touch site files for these.
 
 ### Writing rules (career history)
 
-Recruiters and account managers read the career history to see what I was responsible for and what
-the project was. A list of nouns ("Conception/développement des besoins", "Harmonisation des process")
-doesn't tell them. So:
+Recruiters and account managers skim the career history in seconds: they want what the project was
+and what I was responsible for, in lines they can scan. Vague nouns ("Conception/développement des
+besoins") don't tell them; neither do long first-person sentences, which pushed the PDF to 7 pages.
+So each entry is short and concrete (`resume.test.js` checks the limits):
 
-- **`context`**: 1–2 sentences on the project itself: what the product or application does, for whom,
-  and the team size when known ("MyClauger3E est la plateforme industrielle de Clauger qui valorise les
-  données de capteurs, avec un volet DataViz. Elle est développée par une équipe de 20 personnes.").
-  Don't repeat the objectives. Leave it out rather than guess: when an entry has no known context, list
-  it in the hand-off as a question for the user.
-- **`objectives`**: 2–3 sentences, what the client or employer expected (unchanged).
-- **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): one complete sentence per
-  responsibility, ending with a period. French in the first person, passé composé or imparfait ("J'ai
-  mis en place l'intégration et le déploiement continus sous Azure DevOps.", "J'étais le référent
-  technique de la solution."); English verb-first in the past tense, without "I" ("Set up continuous
-  integration and deployment under Azure DevOps."). Say what I did and how, with the technical detail
-  that makes it concrete; vary the verbs. Lead with the responsibilities that carry weight (leading a
-  team, technical lead, architecture), then the rest.
-- **No new facts.** Rewording turns an existing fact into a sentence; it never adds a team size, a
+- **`projects`** (the _Projet_ line): the project's name and team size only ("ATLAS - 14 pers."),
+  never a description, which belongs in the `context`. An entry with no `context` may keep a short
+  description there. Several projects are separated by ";" (the label then turns plural).
+- **`context`**: one sentence on the project itself, without repeating its name (unless the entry has
+  several projects, so each is told apart): what the product does, for whom, its main
+  functional areas ("Plateforme industrielle de valorisation des données de capteurs, avec un volet
+  DataViz."). The team size is already on the _Projet_ line: don't repeat it. Leave it out rather
+  than guess: when an entry has no known context, list it in the hand-off as a question for the user.
+- **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): at most 5 lines, each on one printed
+  line (95 characters at most, which `resume.test.js` checks; a line full of capitals or acronyms
+  can still wrap below that, so check the PDF), the weightiest
+  first (leading a team, technical lead, architecture). French as an action noun ("Encadrement de 5
+  développeurs : répartition, affectation et suivi des tâches"), English verb-first in the past tense
+  ("Led 5 developers: distributing, assigning and tracking tasks"); no "J'ai" / "I", no final period.
+  One concrete detail per line (the technology, the scope); merge related facts rather than adding a
+  line, and drop generic ones ("développement des nouvelles fonctionnalités"). A mission of a month or two whose
+  only responsibility would restate the _Projet_ line has no `tasks` at all (`[]`): the _Projet_ line
+  says it.
+- **`environment`**: at most 10 tools, the ones a recruiter searches for: platform, frameworks,
+  database, CI/CD and hosting, plus what serves the positioning (security, AI) and the practices #174
+  put there (TDD, CQRS). A version only on the main platform (".Net 10", "Angular 19"). Drop IDEs,
+  OS, package managers and generic web tech (HTML5, CSS3, Git, NuGet, Windows).
+- **No new facts.** Rewording shortens or merges existing facts; it never adds a team size, a
   result, a technology or a responsibility that isn't already in the file, the site or the user's
   words. Don't inflate ("encadré" only for real line or technical leadership, "piloté" only for a part
   of the team I actually led).
-- Apply the same rules to the `experience[].description` paragraphs on page 1, which are already
-  prose.
 
 Every `fr` block needs an `en` block with the same keys and list lengths: `npm run test` fails
 otherwise (`scripts/resume-pdf/document.test.js`), and it also fails if the English PDF would render a

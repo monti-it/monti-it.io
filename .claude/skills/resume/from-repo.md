@@ -1,8 +1,10 @@
 # From a repo: turn an application repo into résumé facts
 
-Used when the request is `from <repo>`. The output is a **brief**: a short _objectives_ paragraph
-(what was expected of the work) and a list of claims about the user's work on that repo, each with its
-evidence. Once the user confirms the brief, its objectives and rows are the request for step 2 of
+Used when the request is `from <repo>`. The output is a **brief**: a _context_ paragraph (what the
+project is), a list of claims about
+the user's work on that repo, each already written as the responsibility line it would become,
+with its evidence, and the questions that challenge the user on what the repo can't show. Once the
+user answers and confirms the brief, its context and rows are the request for step 2 of
 [SKILL.md](SKILL.md), and the rest of the skill runs as usual.
 
 `<repo>` is either:
@@ -11,7 +13,7 @@ evidence. Once the user confirms the brief, its objectives and rows are the requ
   (`/resume from monti-it/io.m3i.ledgy`), read through `gh` without cloning. This is the preferred
   form: it reaches the issues, which hold what was expected.
 - **a local checkout** (`/resume from ~/repos/io.m3i.ledgy`). If its `origin` is on GitHub and `gh`
-  reaches it, read the issues and PRs from there too. Otherwise the only objectives evidence is the
+  reaches it, read the issues and PRs from there too. Otherwise the only evidence of what was expected is the
   README and docs: say so in the brief.
 
 If `gh` can't reach the repo and there's no checkout, ask the user to clone it, or to give a brief
@@ -32,17 +34,17 @@ file instead (see _Input: a brief file_).
   and PRs did. Find the user's identities with `git -C <path> shortlog -sne --all` (checkout) or
   `gh api repos/<owner>/<name>/contributors --jq '.[] | [.login, .contributions]'` (GitHub), matched
   against `git config user.name` and `gh api user --jq .login` here. If several identities could be
-  theirs, ask which. The objectives are the exception: they describe what was asked, so they may
-  draw on issues anyone wrote.
+  theirs, ask which. The context is the exception: it describes the project, so it may draw on
+  issues anyone wrote.
 - **Displayed by default, with a warning.** The user wants a private repo's work on the résumé too,
-  so a private repo is no reason to hide it: the objectives and claims may name the product and its
+  so a private repo is no reason to hide it: the context and claims may name the product and its
   repo. Check its visibility (`gh repo view <owner>/<name> --json visibility,owner`) and, when it
   isn't public, open the brief with a one-line warning that the PDF is public and that the content
   comes from a private repo. Even then, never write internal hosts, IPs, credentials, people other
   than the user, real data or anything security-sensitive (an unfixed weakness, a network layout),
   and name a client only if `resume.json` already names it. Issues are where these slip in most
-  (hostnames in bug reports, people in assignments and mentions), and the objectives follow the
-  same rule. The user can still mark a row or the objectives _confidential_: they are then written
+  (hostnames in bug reports, people in assignments and mentions), and the context follows the
+  same rule. The user can still mark a row or the context _confidential_: they are then written
   generically ("multi-tenant SaaS API on Kubernetes").
 
 ## 1. Gather
@@ -50,7 +52,8 @@ file instead (see _Input: a brief file_).
 Skim, don't audit. Read in this order and stop when you have enough to describe the work. For a
 GitHub repo, the commands are in _Reading through gh_ below.
 
-1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for and who uses it.
+1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for, who uses it, and its
+   main functional areas (for the context).
 2. Manifests, for the stack: `*.csproj`, `Directory.Packages.props`, `package.json`, `pyproject.toml`,
    `Dockerfile`, `k8s/`, `.github/workflows/`, IaC files. Use framework and platform names, not
    every package.
@@ -58,7 +61,7 @@ GitHub repo, the commands are in _Reading through gh_ below.
    (TDD, DDD, architecture tests, security scanning, CI/CD, IaC).
 4. History, limited to the user's identities: first and last commit dates, commit count, and merged
    PR count.
-5. Issues, for the objectives: list them all (open and closed) by title, labels and milestone, then read
+5. Issues, for what was expected (it feeds the context, the claims and the questions): list them all (open and closed) by title, labels and milestone, then read
    the bodies of the ones that set the goal: the earliest ones, epics or parent issues, milestones,
    and any _Context_/_Goal_/_Proposal_ section. You want what was expected and why (the problem, the
    users, the constraints), not the list of what got done: that's what the claims are for.
@@ -83,24 +86,25 @@ The period comes from the user's first and last merged PR, or from their commits
 (`gh api "repos/$R/commits?author=<login>&per_page=100" --paginate --jq '.[].commit.author.date'`).
 Read manifests and docs one file at a time with `contents`. Don't download the whole tree.
 
-## 2. Write the objectives
+## 2. Write the context
 
-From the issues and the README, write the objectives in 2 or 3 sentences, in French and English: the
-goal of the work, for whom, and the constraints that shaped it. Phrase it as what was expected
-("Fournir à un indépendant un outil unique pour suivre son temps, ses frais et ses déplacements,
-hébergé et sécurisé par ses soins"), not as a task list, and keep its evidence: the issue numbers
-and files it rests on. Numbers and wording follow the same rules as the claims.
+From the README, the docs and the module or feature layout, write the `context` in French and English,
+following _Writing rules_ in SKILL.md: one sentence on what the product does, for whom, and its main
+functional areas. Describe the project, not the user's work (that's
+the claims). A constraint that shaped it (confidentiality, compliance, self-hosting) goes here or in
+the claim that met it; there is no separate objectives field. Keep its evidence. When the entry already
+has a `context`, propose the rewrite only if the repo shows the scope has changed.
 
-Where it goes depends on the target of the work (see _Place each claim_):
+## 3. Write each claim as it will read
 
-- **An `additional.careerHistory` entry:** its `fr.objectives`/`en.objectives`. The PDF renders it as
-  an _Objectifs_ paragraph between the project's `context` and the _Responsabilités_ list (`tasks`),
-  so the claims that land in `tasks` are written as responsibility sentences (see _Writing rules_ in
-  SKILL.md).
-- **A curated `experience` role:** no new field. The objectives can rework the opening of that role's
-  `description`, but only if the user asks.
+A claim that lands in `tasks` is written in the brief as the responsibility line that will go into
+the PDF, in French and English, following _Writing rules_ in SKILL.md (a short action line, at most 5
+per entry, weightiest first). The user then confirms the final text, not a note to be reworded later.
+When the entry would go past 5 lines, say which existing line the claim replaces or merges with. A
+claim that lands elsewhere (a skill item, an `environment` entry, within its limit of 10) is written
+in that field's form.
 
-## 3. Place each claim (on the existing structure only)
+## 4. Place each claim (on the existing structure only)
 
 The site has no projects page, and this mode doesn't add one. Each claim goes into an area the SKILL.md
 step 3 table already lists:
@@ -112,10 +116,32 @@ step 3 table already lists:
   `Skills.jsx` only if the user asks for it on both sides).
 - **No role fits** (the user's own product, or a client not on the résumé): don't create an entry
   yourself. Mark the target `?` and ask whether to put it under skills only, add it to
-  `additional.careerHistory` (with the objectives), or make it one of the 3 curated `experience` roles
+  `additional.careerHistory` (with the context), or make it one of the 3 curated `experience` roles
   (which replaces one or makes the PDF longer).
 
-## 4. Show the brief
+## 5. Challenge the user
+
+The repo shows what was built, not what a recruiter wants to know: what the user was responsible
+for, what they decided, and what it changed. Before showing the brief, prepare **3 to 6 questions**
+that the user's answer would turn into a stronger or more accurate résumé, and ask them in the brief.
+Ask about gaps, not about what the repo already answers. Good questions:
+
+- **Responsibility:** what was the user's own part, where the repo can't tell (AI agents writing the
+  code under their direction, a client or a team behind the issues, who decided the architecture).
+- **Decisions:** a choice the history shows (a removed dependency, a reverted approach, an ADR) and
+  why it was made, since a decision with its reason is a stronger line than the feature.
+- **Users and outcome:** who really uses it and what it changed, when the repo states no result.
+  Never invent one: no answer means no result.
+- **Overreach:** a claim the evidence only half supports, or one the user's positioning (see the
+  memory and `profile`) doesn't need. Say which, and why it could hurt in an interview.
+- **Inconsistencies:** dates, names or facts in the repo that disagree with `resume.json`.
+
+Push back when a claim is weak or vague ("this one reads like every other CV: what made it hard?"),
+and say when a row isn't worth its line in the PDF. The user's answers count as their words under
+SKILL.md's _No new facts_ rule: they may add a fact, written as they gave it, with their answer as its
+evidence. An unanswered question changes nothing.
+
+## 6. Show the brief
 
 Print it in the session; write nothing yet.
 
@@ -126,27 +152,38 @@ Print it in the session; write nothing yet.
 
 <one sentence: what the app does, for whom, the user's role, period from git>
 
-**Objectives** (target: `careerHistory` entry | `experience.<key>.description` | `?`; evidence: #1, #12, `README.md`)
+**Context** (target: `careerHistory` entry | `?`; evidence: `README.md`, `src/Modules/*`)
 
-- fr: <2–3 sentences>
-- en: <2–3 sentences>
+- fr: <one sentence: what the project is, for whom, its main functional areas>
+- en: <same>
 
-| #   | Claim                                                             | Evidence                               | Visibility   | Target                           |
-| --- | ----------------------------------------------------------------- | -------------------------------------- | ------------ | -------------------------------- |
-| 1   | Built a .NET 9 modular API (DDD, Clean Architecture)              | `src/Modules/*`, `Architecture.Tests/` | public       | `skills.categories.architecture` |
-| 2   | Deploys to k3s with TLS-only Postgres and daily encrypted backups | `k8s/`, `.github/workflows/deploy.yml` | confidential | `?`                              |
+**Claims**
+
+1. fr: Conception d'une API .Net 9 modulaire (DDD, Clean Architecture), avec des tests d'architecture
+   en: Designed a modular .Net 9 API (DDD, Clean Architecture), with architecture tests
+   Evidence: `src/Modules/*`, `Architecture.Tests/` · Visibility: public · Target: `tasks` (replaces "…")
+2. fr: Déploiement sur Kubernetes, avec une base PostgreSQL en TLS seul et des sauvegardes chiffrées quotidiennes
+   en: Deployed on Kubernetes, with a TLS-only PostgreSQL database and daily encrypted backups
+   Evidence: `k8s/`, `.github/workflows/deploy.yml` · Visibility: confidential · Target: `?`
+
+**Questions**
+
+1. <a question from _Challenge the user_, with why the answer matters>
 
 **Left out:** <claims considered and dropped, with the reason>
 ```
 
-The user can drop, reword, re-target or change the visibility of the objectives or of any row. Apply
-only what they confirm, then go to step 2 of SKILL.md with it. In the step 6 hand-off, name the
-brief's repo, the rows applied, and whether the objectives were.
+The user can answer the questions, and drop, reword, re-target or change the visibility of the
+context or any row. Fold their answers into the brief and show the rows that changed
+before applying. Apply only what they confirm, then go to step 2 of SKILL.md with it. In the step 6
+hand-off, name the brief's repo, the rows applied, whether the context was, and the
+facts that came from the user's answers.
 
 ## Input: a brief file
 
 `/resume from <file.md>`, where the file follows the format above (written by hand, or by a session
-that could reach a repo this machine can't). Skip _Gather_ and _Write the objectives_. Check that the
-objectives and each row have evidence, a visibility and a target, ask about the ones that don't, then go
-to _Show the brief_. The rules on confidentiality still apply: a client name not already in
+that could reach a repo this machine can't). Skip _Gather_ and _Write the context_. Check
+that the context and each row have evidence, a visibility and a
+target, ask about the ones that don't, rewrite rows that aren't yet responsibility lines, add the
+questions of _Challenge the user_, then go to _Show the brief_. The rules on confidentiality still apply: a client name not already in
 `resume.json` is removed or asked about.
