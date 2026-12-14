@@ -251,13 +251,13 @@
           "projects": "Tallyway, portail d'automatisation pour les cabinets d'expertise comptable",
           "objectives": "Outiller les cabinets d'expertise comptable pour traiter plus de dossiers : fiches clients, lettres de mission générées depuis leurs modèles, puis lettrage, rapprochement bancaire et imputation assistés par IA. La confidentialité des données clients est le premier critère : aucune donnée chez Claude ou ChatGPT, lecture des pièces par Mistral (UE) seulement, toute proposition de l'IA validée par une personne, comptes sur invitation avec MFA.",
           "tasks": [
-            "API .Net 10 modulaire (DDD, 6 modules, event sourcing, outbox) et front React/TypeScript, codés par des agents IA sous ma direction",
-            "TDD, tests d'architecture (NetArchTest), tests d'intégration (Testcontainers)",
-            "Génération des lettres de mission depuis les modèles Word de chaque cabinet (OpenXml), modèles versionnés",
-            "Lecture des pièces par Mistral (API UE) : un document par appel, réponse vérifiée par le code, test d'injection de prompt",
-            "Identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire, rôles, gestion des utilisateurs depuis le portail par un compte de service au moindre privilège",
-            "Déploiement durci sur k3s (NetworkPolicies, HSTS, limitation de débit), CI/CD sur runner auto-hébergé éphémère, détection des secrets (gitleaks) dans le CI",
-            "Sauvegardes PostgreSQL chiffrées (pgBackRest, age, S3) avec test de restauration scripté"
+            "J'ai conçu l'API .Net 10 modulaire (DDD, 6 modules, event sourcing, outbox) et le front React/TypeScript, codés par des agents IA sous ma direction.",
+            "J'ai appliqué le TDD et ajouté des tests d'architecture (NetArchTest) et des tests d'intégration (Testcontainers).",
+            "J'ai développé la génération des lettres de mission à partir des modèles Word de chaque cabinet (OpenXml), avec des modèles versionnés.",
+            "J'ai intégré la lecture des pièces par Mistral (API UE) : un document par appel, une réponse vérifiée par le code et un test d'injection de prompt.",
+            "J'ai mis en place une identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire, rôles, et gestion des utilisateurs depuis le portail par un compte de service au moindre privilège.",
+            "J'ai déployé l'application sur un cluster k3s durci (NetworkPolicies, HSTS, limitation de débit), avec un CI/CD sur runner auto-hébergé éphémère et la détection des secrets (gitleaks).",
+            "J'ai mis en place des sauvegardes PostgreSQL chiffrées (pgBackRest, age, S3), avec un test de restauration scripté."
           ],
           "environment": [
             ".Net 10 (API modulaire, DDD, TDD, event sourcing, outbox)",
@@ -290,13 +290,13 @@
           "projects": "Tallyway, an automation portal for accounting firms",
           "objectives": "Equip accounting firms to handle more client files: client records, engagement agreements generated from their own templates, then AI-assisted lettering, bank reconciliation and account allocation. Client data confidentiality comes first: no data sent to Claude or ChatGPT, documents read only by Mistral (EU), every AI proposal validated by a person, invitation-only accounts with MFA.",
           "tasks": [
-            "Modular .Net 10 API (DDD, 6 modules, event sourcing, outbox) and React/TypeScript front end, coded by AI agents under my direction",
-            "TDD, architecture tests (NetArchTest), integration tests (Testcontainers)",
-            "Engagement agreement generation from each firm's Word templates (OpenXml), with versioned templates",
-            "Document reading with Mistral (EU API): one document per call, answer checked by code, prompt-injection test",
-            "Self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP, roles, user management from the portal through a least-privilege service account",
-            "Hardened k3s deployment (NetworkPolicies, HSTS, rate limiting), CI/CD on an ephemeral self-hosted runner, secret scanning (gitleaks) in CI",
-            "Encrypted PostgreSQL backups (pgBackRest, age, S3) with a scripted restore test"
+            "Designed the modular .Net 10 API (DDD, 6 modules, event sourcing, outbox) and the React/TypeScript front end, coded by AI agents under my direction.",
+            "Applied TDD and added architecture tests (NetArchTest) and integration tests (Testcontainers).",
+            "Built engagement agreement generation from each firm's Word templates (OpenXml), with versioned templates.",
+            "Integrated document reading with Mistral (EU API): one document per call, answers checked by code, and a prompt-injection test.",
+            "Set up self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP, roles, and user management from the portal through a least-privilege service account.",
+            "Deployed the application on a hardened k3s cluster (NetworkPolicies, HSTS, rate limiting), with CI/CD on an ephemeral self-hosted runner and secret scanning (gitleaks).",
+            "Set up encrypted PostgreSQL backups (pgBackRest, age, S3) with a scripted restore test."
           ],
           "environment": [
             ".Net 10 (modular API, DDD, TDD, event sourcing, outbox)",
@@ -332,14 +332,14 @@
           "projects": "Ledgy, outil de gestion pour indépendants",
           "objectives": "Fournir à un consultant indépendant au forfait jour un outil unique pour piloter son activité : jours travaillés par bon de commande, notes de frais kilométriques au barème officiel, exports Excel pour le client et tableau de bord du chiffre d'affaires. Auto-hébergé, multi-utilisateur derrière SSO, avec une exigence DevSecOps : scans dans le CI, moindre privilège et sauvegardes testées.",
           "tasks": [
-            "API .Net 10 modulaire (DDD, 7 modules) et front React/TypeScript, codés par des agents IA sous ma direction",
-            "Tests d'architecture (NetArchTest), TDD, CQRS-lite, tests d'intégration (Testcontainers)",
-            "CI/CD DevSecOps : scans des secrets, des images, des manifestes Kubernetes (kube-score) et de l'API",
-            "Déploiement durci sur k3s : NetworkPolicies, base de données durcie, journal d'audit",
-            "Sauvegardes chiffrées avec test de restauration automatisé dans le CI",
-            "Garde-fous sur les risques IA posés avant toute fonctionnalité IA",
-            "Règles de l'organisation GitHub en code (Terraform)",
-            "Observabilité avec OpenTelemetry"
+            "J'ai conçu l'API .Net 10 modulaire (DDD, 7 modules) et le front React/TypeScript, codés par des agents IA sous ma direction.",
+            "J'ai appliqué le TDD et une approche CQRS-lite, avec des tests d'architecture (NetArchTest) et des tests d'intégration (Testcontainers).",
+            "J'ai construit un CI/CD DevSecOps qui scanne les secrets, les images, les manifestes Kubernetes (kube-score) et l'API.",
+            "J'ai déployé l'application sur un cluster k3s durci : NetworkPolicies, base de données durcie et journal d'audit.",
+            "J'ai mis en place des sauvegardes chiffrées, dont la restauration est testée automatiquement dans le CI.",
+            "J'ai posé des garde-fous sur les risques IA avant d'ajouter toute fonctionnalité IA.",
+            "J'ai décrit les règles de l'organisation GitHub en code (Terraform).",
+            "J'ai instrumenté l'application avec OpenTelemetry pour l'observabilité."
           ],
           "environment": [
             ".Net 10 (API modulaire, DDD, TDD, CQRS-lite)",
@@ -370,14 +370,14 @@
           "projects": "Ledgy, a business tool for freelancers",
           "objectives": "Give a day-rate independent consultant a single tool to run their business: days worked per purchase order, mileage expense claims at the official rate, Excel exports for the client and a revenue dashboard. Self-hosted and multi-user behind SSO, with a DevSecOps bar: scans in CI, least privilege and tested backups.",
           "tasks": [
-            "Modular .Net 10 API (DDD, 7 modules) and React/TypeScript front end, coded by AI agents under my direction",
-            "Architecture tests (NetArchTest), TDD, CQRS-lite, integration tests (Testcontainers)",
-            "DevSecOps CI/CD: secret, image, Kubernetes manifest (kube-score) and API scans",
-            "Hardened k3s deployment: NetworkPolicies, database hardening, audit log",
-            "Encrypted backups with an automated restore test in CI",
-            "AI risk guardrails set before any AI feature",
-            "GitHub organization rules as code (Terraform)",
-            "Observability with OpenTelemetry"
+            "Designed the modular .Net 10 API (DDD, 7 modules) and the React/TypeScript front end, coded by AI agents under my direction.",
+            "Applied TDD and a CQRS-lite approach, with architecture tests (NetArchTest) and integration tests (Testcontainers).",
+            "Built a DevSecOps CI/CD that scans secrets, images, Kubernetes manifests (kube-score) and the API.",
+            "Deployed the application on a hardened k3s cluster: NetworkPolicies, database hardening and an audit log.",
+            "Set up encrypted backups whose restore is tested automatically in CI.",
+            "Set guardrails on AI risks before adding any AI feature.",
+            "Described the GitHub organization rules as code (Terraform).",
+            "Instrumented the application with OpenTelemetry for observability."
           ],
           "environment": [
             ".Net 10 (modular API, DDD, TDD, CQRS-lite)",
@@ -438,14 +438,15 @@
           "sector": "froid industriel",
           "role": "Indépendant - ~5 ans",
           "projects": "MyClauger3E - 20 pers.",
+          "context": "MyClauger3E est la plateforme industrielle de Clauger qui valorise les données de capteurs, avec un volet DataViz. Elle est développée par une équipe de 20 personnes.",
           "objectives": "Faire évoluer MyClauger3E et son architecture (logs, cache, IoC, OpenID Connect) tout en industrialisant sa livraison par l'intégration et le déploiement continus. Porter une démarche DevSecOps (quality gates SonarQube, OWASP, durcissement de l'authentification) et harmoniser les process d'une équipe de 20 personnes, dont une partie à piloter.",
           "tasks": [
-            "Conception/développement des besoins",
-            "Travaux de maintenance et d'évolution de l'architecture (log, cache, IOC, OpenID Connect,…)",
-            "Mise en place de l'intégration continue ainsi que du déploiement continu",
-            "Harmonisation des process",
-            "Démarche DevSecOps : quality gates SonarQube dans le CI/CD, OWASP, durcissement de l'authentification (OpenID Connect, JWT)",
-            "Pilotage d'une partie de l'équipe"
+            "J'ai conçu et développé les nouvelles fonctionnalités à partir des besoins métier.",
+            "J'ai fait évoluer l'architecture de l'application : journalisation, cache, injection de dépendances (IoC) et authentification OpenID Connect.",
+            "J'ai mis en place l'intégration et le déploiement continus sous Azure DevOps.",
+            "J'ai porté la démarche DevSecOps : quality gates SonarQube dans le CI/CD, développement sécurisé selon l'OWASP et durcissement de l'authentification (OpenID Connect, JWT).",
+            "J'ai harmonisé les process de développement de l'équipe.",
+            "J'ai encadré une partie de l'équipe."
           ]
         },
         "en": {
@@ -453,14 +454,15 @@
           "sector": "industrial refrigeration",
           "role": "Freelance - ~5 years",
           "projects": "MyClauger3E - 20 people",
+          "context": "MyClauger3E is Clauger's industrial platform that turns sensor data into value, including a DataViz component. It is built by a 20-person team.",
           "objectives": "Evolve MyClauger3E and its architecture (logging, cache, IoC, OpenID Connect) while industrializing its delivery through continuous integration and deployment. Drive a DevSecOps approach (SonarQube quality gates, OWASP, authentication hardening) and harmonize the processes of a 20-person team, part of which to lead.",
           "tasks": [
-            "Requirements design and development",
-            "Architecture maintenance and evolution (logging, cache, IoC, OpenID Connect,…)",
-            "Continuous integration and continuous deployment setup",
-            "Process harmonization",
-            "DevSecOps approach: SonarQube quality gates in the CI/CD, OWASP, authentication hardening (OpenID Connect, JWT)",
-            "Leading part of the team"
+            "Designed and developed new features from business requirements.",
+            "Evolved the application's architecture: logging, caching, dependency injection (IoC) and OpenID Connect authentication.",
+            "Set up continuous integration and deployment under Azure DevOps.",
+            "Drove the DevSecOps approach: SonarQube quality gates in the CI/CD, OWASP-driven secure coding and authentication hardening (OpenID Connect, JWT).",
+            "Harmonized the team's development processes.",
+            "Led part of the team."
           ]
         }
       },
@@ -496,15 +498,16 @@
           "sector": "solution de télémédecine",
           "role": "Ingénieur d'études ECONOCOM - 2 ans",
           "projects": "ViaPatient / Mocas - 14 pers.",
+          "context": "ViaPatient / Mocas est une solution de télémédecine des Hospices Civils de Lyon, intégrée à la suite Easily. Elle est développée par une équipe de 14 personnes.",
           "objectives": "Livrer la solution de télémédecine ViaPatient/Mocas, en AT puis en CDS, intégrée à 5 autres modules de la suite Easily, en tant que référent technique. Faire évoluer son architecture, industrialiser sa livraison (CI/CD) et y intégrer des contrôles de sécurité et de conformité HDS.",
           "tasks": [
-            "Gestion en AT puis en CDS avec intégration de 5 autres modules de la suite Easily",
-            "Référent technique",
-            "Conception/développement des besoins",
-            "Travaux de maintenance et d'évolution de l'architecture (log, cache, IOC…)",
-            "Mise en place de l'intégration continue ainsi que du déploiement continu",
-            "Démarche DevSecOps : contrôles de sécurité intégrés au CI/CD, contrôles techniques de conformité HDS",
-            "Harmonisation des process"
+            "J'étais le référent technique de la solution, d'abord en assistance technique (AT), puis en centre de services (CDS).",
+            "J'ai intégré la solution à 5 autres modules de la suite Easily.",
+            "J'ai conçu et développé les nouvelles fonctionnalités à partir des besoins métier.",
+            "J'ai fait évoluer l'architecture : journalisation, cache et injection de dépendances (IoC).",
+            "J'ai mis en place l'intégration et le déploiement continus sous Azure DevOps.",
+            "J'ai intégré des contrôles de sécurité au CI/CD et des contrôles techniques de conformité HDS.",
+            "J'ai harmonisé les process de développement de l'équipe."
           ]
         },
         "en": {
@@ -512,15 +515,16 @@
           "sector": "telemedicine solution",
           "role": "Software engineer, ECONOCOM - 2 years",
           "projects": "ViaPatient / Mocas - 14 people",
+          "context": "ViaPatient / Mocas is a telemedicine solution of the Hospices Civils de Lyon, integrated with the Easily suite. It is built by a 14-person team.",
           "objectives": "Deliver the ViaPatient/Mocas telemedicine solution, first as time-and-materials then as a service center, integrated with 5 other modules of the Easily suite, as technical lead. Evolve its architecture, industrialize its delivery (CI/CD) and build security and HDS compliance controls into it.",
           "tasks": [
-            "Time-and-materials then service-center delivery, integrating 5 other modules of the Easily suite",
-            "Technical lead",
-            "Requirements design and development",
-            "Architecture maintenance and evolution (logging, cache, IoC…)",
-            "Continuous integration and continuous deployment setup",
-            "DevSecOps approach: security gates built into CI/CD, HDS compliance technical controls",
-            "Process harmonization"
+            "Served as the solution's technical lead, first under time-and-materials, then in a service center.",
+            "Integrated the solution with 5 other modules of the Easily suite.",
+            "Designed and developed new features from business requirements.",
+            "Evolved the architecture: logging, caching and dependency injection (IoC).",
+            "Set up continuous integration and deployment under Azure DevOps.",
+            "Built security gates into the CI/CD and HDS compliance technical controls.",
+            "Harmonized the team's development processes."
           ]
         }
       },
@@ -591,14 +595,15 @@
           "sector": "solution de télémédecine",
           "role": "Ingénieur d'études - ~3 ans",
           "projects": "ITIS/MIRIO - 37 pers.",
+          "context": "ITIS / MIRIO est une solution de téléradiologie urgentiste de nuit : des applications critiques, hébergées en environnement HDS, avec de fortes contraintes de performance et de réactivité. Elle est développée par une équipe de 37 personnes.",
           "objectives": "Faire évoluer la solution de télémédecine ITIS/MIRIO pour ses différents clients et la doter d'outils transverses (DMS, audit trail, i18n). Garantir un développement sécurisé (OWASP, contrôles dans le CI/CD, conformité HDS) et faire évoluer le PMSI en structurant les données médicales pour l'outil de BI.",
           "tasks": [
-            "Conception/développement des besoins pour les différents clients",
-            "Travaux de maintenance et d'évolution de l'architecture",
-            "Collaboration avec les équipes sur les points techniques et fonctionnels",
-            "Mise en place d'outils transverses (DMS, Audit trail, i18n…)",
-            "Démarche DevSecOps : contrôles de sécurité intégrés au CI/CD, développement sécurisé selon l'OWASP, contrôles techniques de conformité HDS",
-            "Evolution du PMSI par la structuration des données médicales et leur usage dans notre outil de BI dédié"
+            "J'ai conçu et développé les évolutions demandées par les différents clients de la solution.",
+            "J'ai maintenu et fait évoluer l'architecture de l'application.",
+            "J'ai travaillé avec les équipes sur les sujets techniques et fonctionnels.",
+            "J'ai mis en place des outils transverses : gestion documentaire (DMS), audit trail et internationalisation (i18n).",
+            "J'ai porté la démarche DevSecOps : contrôles de sécurité dans le CI/CD, développement sécurisé selon l'OWASP et contrôles techniques de conformité HDS.",
+            "J'ai fait évoluer le PMSI en structurant les données médicales pour les exploiter dans notre outil de BI."
           ]
         },
         "en": {
@@ -606,14 +611,15 @@
           "sector": "telemedicine solution",
           "role": "Software engineer - ~3 years",
           "projects": "ITIS/MIRIO - 37 people",
+          "context": "ITIS / MIRIO is a night-time emergency teleradiology solution: critical applications, hosted in an HDS environment, with strong performance and responsiveness constraints. It is built by a 37-person team.",
           "objectives": "Evolve the ITIS/MIRIO telemedicine solution for its various clients and give it cross-cutting tools (DMS, audit trail, i18n). Ensure secure development (OWASP, CI/CD security gates, HDS compliance) and evolve the PMSI by structuring medical data for the BI tool.",
           "tasks": [
-            "Requirements design and development for the various clients",
-            "Architecture maintenance and evolution",
-            "Collaboration with the teams on technical and functional topics",
-            "Cross-cutting tools (DMS, audit trail, i18n…)",
-            "DevSecOps approach: security gates built into CI/CD, OWASP-driven secure coding, HDS compliance technical controls",
-            "PMSI evolution by structuring medical data and using it in our dedicated BI tool"
+            "Designed and developed the changes requested by the solution's various clients.",
+            "Maintained and evolved the application's architecture.",
+            "Worked with the teams on technical and functional topics.",
+            "Built cross-cutting tools: document management (DMS), audit trail and internationalization (i18n).",
+            "Drove the DevSecOps approach: security gates in the CI/CD, OWASP-driven secure coding and HDS compliance technical controls.",
+            "Evolved the PMSI by structuring medical data for use in our BI tool."
           ]
         }
       },
@@ -648,12 +654,13 @@
           "sector": "télébilletique en tsprt. pub.",
           "role": "Chef d'équipe / Ingénieur d'études OBJET DIRECT - ~3 ans",
           "projects": "Site web de vente à distance ATLAS - 14 pers.",
+          "context": "ATLAS est un site de vente à distance de titres de transport public (télébilletique), déployé pour plusieurs clients, dont un client belge. Il est développé par une équipe de 14 personnes.",
           "objectives": "Développer le site de vente à distance ATLAS pour un client belge et faire évoluer son architecture pour tous les clients, à la tête d'une équipe de 4 développeurs en Agile.",
           "tasks": [
-            "Gestion d'une équipe de 4 développeurs en méthode Agile",
-            "Conception/développement des besoins pour un client belge",
-            "Travaux de maintenance et d'évolution de l'architecture (tous clients)",
-            "Collaboration avec l'équipe sur les points techniques et fonctionnels"
+            "J'ai encadré une équipe de 4 développeurs en méthode Agile.",
+            "J'ai conçu et développé les fonctionnalités demandées par un client belge.",
+            "J'ai maintenu et fait évoluer l'architecture du site pour l'ensemble des clients.",
+            "J'ai travaillé avec l'équipe sur les sujets techniques et fonctionnels."
           ]
         },
         "en": {
@@ -661,12 +668,13 @@
           "sector": "public transport e-ticketing",
           "role": "Team lead / Software engineer, OBJET DIRECT - ~3 years",
           "projects": "ATLAS remote sales website - 14 people",
+          "context": "ATLAS is a remote sales website for public transport tickets (smart ticketing), deployed for several clients, including a Belgian one. It is built by a 14-person team.",
           "objectives": "Develop the ATLAS remote sales website for a Belgian client and evolve its architecture for all clients, leading a team of 4 developers using Agile methods.",
           "tasks": [
-            "Managing a team of 4 developers using Agile methods",
-            "Requirements design and development for a Belgian client",
-            "Architecture maintenance and evolution (all clients)",
-            "Collaboration with the team on technical and functional topics"
+            "Led a team of 4 developers using Agile methods.",
+            "Designed and developed the features requested by a Belgian client.",
+            "Maintained and evolved the site's architecture for all clients.",
+            "Worked with the team on technical and functional topics."
           ]
         }
       },
@@ -691,10 +699,10 @@
           "projects": "Project Customization Tool - 1 pers.",
           "objectives": "Outiller la mise en conformité des projets avec un plug-in Visual Studio portant différentes règles, livré par une intégration continue sur TFS Azure, en tant que référent technique.",
           "tasks": [
-            "Référent technique",
-            "Génération d'un plug-in Visual Studio",
-            "Développement de différentes règles de mise en conformité",
-            "Déploiement d'une intégration continue sur la plate-forme TFS Azure"
+            "J'étais le référent technique du projet.",
+            "J'ai développé un plug-in Visual Studio de mise en conformité des projets.",
+            "J'ai développé les différentes règles de mise en conformité.",
+            "J'ai déployé une intégration continue sur la plateforme TFS Azure."
           ]
         },
         "en": {
@@ -704,10 +712,10 @@
           "projects": "Project Customization Tool - 1 person",
           "objectives": "Tool up project compliance with a Visual Studio plug-in carrying various rules, delivered through continuous integration on TFS Azure, as technical lead.",
           "tasks": [
-            "Technical lead",
-            "Building a Visual Studio plug-in",
-            "Development of various compliance rules",
-            "Continuous integration rollout on the TFS Azure platform"
+            "Served as the project's technical lead.",
+            "Built a Visual Studio plug-in that brings projects into compliance.",
+            "Developed the various compliance rules.",
+            "Rolled out continuous integration on the TFS Azure platform."
           ]
         }
       },
@@ -735,11 +743,11 @@
           "projects": "MACtac Belgique - 3 pers. ; Krones JFA Allemagne (anglophone) - 2 pers. ; Système U France - 2 pers. ; Lactalis Espagne - 3 pers.",
           "objectives": "Mettre en service des projets de logistique industrielle chez des clients en Belgique, Allemagne, France et Espagne : spécifier leurs besoins, monter la plate-forme d'intégration, développer les algorithmes de stratégie (SQL) et les outils d'analyse des données (.Net), jusqu'à la mise en exploitation sur site.",
           "tasks": [
-            "Spécification des besoins client",
-            "Mise en place de la plate-forme d'intégration",
-            "Développements des algorithmes de stratégie (SQL)",
-            "Mise en exploitation de l'affaire chez le client",
-            "Développement d'outils d'analyse des données (.Net)"
+            "J'ai spécifié les besoins de chaque client.",
+            "J'ai mis en place la plateforme d'intégration.",
+            "J'ai développé les algorithmes de stratégie en SQL.",
+            "J'ai mis chaque projet en exploitation sur le site du client.",
+            "J'ai développé des outils d'analyse des données en .Net."
           ]
         },
         "en": {
@@ -749,11 +757,11 @@
           "projects": "MACtac Belgium - 3 people; Krones JFA Germany (English-speaking) - 2 people; Système U France - 2 people; Lactalis Spain - 3 people",
           "objectives": "Bring industrial logistics projects into service for clients in Belgium, Germany, France and Spain: specify their requirements, set up the integration platform, develop the strategy algorithms (SQL) and data analysis tools (.Net), through to go-live on site.",
           "tasks": [
-            "Client requirements specification",
-            "Integration platform setup",
-            "Strategy algorithm development (SQL)",
-            "Project go-live at the client site",
-            "Data analysis tool development (.Net)"
+            "Specified each client's requirements.",
+            "Set up the integration platform.",
+            "Developed the strategy algorithms in SQL.",
+            "Brought each project into operation at the client's site.",
+            "Developed data analysis tools in .Net."
           ]
         }
       },
@@ -779,9 +787,9 @@
           "projects": "PushManager - 7 pers.",
           "objectives": "Concevoir et développer les fonctionnalités du serveur PushManager, en étudiant la faisabilité technique des nouvelles, et faire évoluer la plateforme TFS vers une véritable intégration continue et un meilleur suivi des développements.",
           "tasks": [
-            "Conception et développements des fonctionnalités du serveur PushManager",
-            "Etude de faisabilité technique de nouvelles fonctionnalités de la solution PushManager",
-            "Amélioration de la plateforme TFS afin d'atteindre une véritable intégration continue et un meilleur suivi des scénarii et tâches de développement"
+            "J'ai conçu et développé les fonctionnalités du serveur PushManager.",
+            "J'ai étudié la faisabilité technique des nouvelles fonctionnalités de PushManager.",
+            "J'ai amélioré la plateforme TFS pour atteindre une véritable intégration continue et mieux suivre les scénarios et les tâches de développement."
           ]
         },
         "en": {
@@ -791,9 +799,9 @@
           "projects": "PushManager - 7 people",
           "objectives": "Design and develop PushManager server features, studying the technical feasibility of new ones, and move the TFS platform to true continuous integration and better tracking of development work.",
           "tasks": [
-            "Design and development of PushManager server features",
-            "Technical feasibility studies for new PushManager features",
-            "Improving the TFS platform to reach true continuous integration and better tracking of development scenarios and tasks"
+            "Designed and developed the PushManager server features.",
+            "Studied the technical feasibility of new PushManager features.",
+            "Improved the TFS platform to reach true continuous integration and better tracking of development scenarios and tasks."
           ]
         }
       },
@@ -819,11 +827,10 @@
           "projects": "SIERRA - 10 pers.",
           "objectives": "Encadrer une équipe de 5 développeurs, en répartissant et suivant leurs tâches, sur la maintenance et l'évolution de l'application SIERRA en architecture n-tiers (procédures stockées, services métier, IHM).",
           "tasks": [
-            "Gestion d'une équipe de 5 développeurs et répartition des tâches",
-            "Développement de PS, de services métier et d'IHM sur une architecture n-tiers",
-            "Affectation et suivi des tâches de l'équipe de développement",
-            "Travaux de maintenance et d'évolution de l'application",
-            "Collaboration avec l'équipe sur les points techniques et fonctionnels"
+            "J'ai encadré une équipe de 5 développeurs : répartition, affectation et suivi des tâches.",
+            "J'ai développé des procédures stockées, des services métier et des IHM sur une architecture n-tiers.",
+            "J'ai assuré la maintenance et l'évolution de l'application.",
+            "J'ai travaillé avec l'équipe sur les sujets techniques et fonctionnels."
           ]
         },
         "en": {
@@ -833,11 +840,10 @@
           "projects": "SIERRA - 10 people",
           "objectives": "Lead a team of 5 developers, distributing and tracking their tasks, on the maintenance and evolution of the SIERRA application on an n-tier architecture (stored procedures, business services, UIs).",
           "tasks": [
-            "Managing a team of 5 developers and distributing tasks",
-            "Development of stored procedures, business services and UIs on an n-tier architecture",
-            "Assigning and tracking the development team's tasks",
-            "Application maintenance and evolution",
-            "Collaboration with the team on technical and functional topics"
+            "Led a team of 5 developers: distributing, assigning and tracking tasks.",
+            "Developed stored procedures, business services and UIs on an n-tier architecture.",
+            "Handled the maintenance and evolution of the application.",
+            "Worked with the team on technical and functional topics."
           ]
         }
       },
@@ -866,8 +872,8 @@
           "projects": "CONCERTO - 32 pers.",
           "objectives": "Développer l'application CONCERTO sur une architecture n-tiers (procédures stockées, services métier, IHM) et concevoir l'un de ses flux d'entrée, avec transformations algorithmiques et synchronisation partielle des données.",
           "tasks": [
-            "Développement de PS, de services métier et d'IHM sur une architecture n-tiers",
-            "Conception et développement de l'un des flux d'entrée de l'application nécessitant des transformations algorithmiques ainsi que de la synchronisation partielle des données"
+            "J'ai développé des procédures stockées, des services métier et des IHM sur une architecture n-tiers.",
+            "J'ai conçu et développé l'un des flux d'entrée de l'application, avec des transformations algorithmiques et une synchronisation partielle des données."
           ]
         },
         "en": {
@@ -877,8 +883,8 @@
           "projects": "CONCERTO - 32 people",
           "objectives": "Develop the CONCERTO application on an n-tier architecture (stored procedures, business services, UIs) and design one of its input feeds, involving algorithmic transformations and partial data synchronization.",
           "tasks": [
-            "Development of stored procedures, business services and UIs on an n-tier architecture",
-            "Design and development of one of the application's input feeds, involving algorithmic transformations and partial data synchronization"
+            "Developed stored procedures, business services and UIs on an n-tier architecture.",
+            "Designed and developed one of the application's input feeds, with algorithmic transformations and partial data synchronization."
           ]
         }
       },
@@ -911,11 +917,11 @@
           "projects": "SIERRA - 30 pers.",
           "objectives": "Développer et faire évoluer l'application SIERRA sur une architecture n-tiers, dont l'un de ses flux d'entrée (transformations algorithmiques, synchronisation partielle des données) et le câblage d'un outil de calcul de trajet.",
           "tasks": [
-            "Développement de PS, de services métier et d'IHM sur une architecture n-tiers",
-            "Conception et développement de l'un des flux d'entrée de l'application nécessitant des transformations algorithmiques ainsi que de la synchronisation partielle des données",
-            "Câblage d'un outil de calcul de trajet",
-            "Travaux de maintenance et d'évolution de l'architecture logicielle",
-            "Collaboration avec l'équipe sur les points techniques et fonctionnels"
+            "J'ai développé des procédures stockées, des services métier et des IHM sur une architecture n-tiers.",
+            "J'ai conçu et développé l'un des flux d'entrée de l'application, avec des transformations algorithmiques et une synchronisation partielle des données.",
+            "J'ai câblé un outil de calcul de trajet dans l'application.",
+            "J'ai maintenu et fait évoluer l'architecture logicielle.",
+            "J'ai travaillé avec l'équipe sur les sujets techniques et fonctionnels."
           ]
         },
         "en": {
@@ -925,11 +931,11 @@
           "projects": "SIERRA - 30 people",
           "objectives": "Develop and evolve the SIERRA application on an n-tier architecture, including one of its input feeds (algorithmic transformations, partial data synchronization) and the integration of a route calculation tool.",
           "tasks": [
-            "Development of stored procedures, business services and UIs on an n-tier architecture",
-            "Design and development of one of the application's input feeds, involving algorithmic transformations and partial data synchronization",
-            "Integration of a route calculation tool",
-            "Software architecture maintenance and evolution",
-            "Collaboration with the team on technical and functional topics"
+            "Developed stored procedures, business services and UIs on an n-tier architecture.",
+            "Designed and developed one of the application's input feeds, with algorithmic transformations and partial data synchronization.",
+            "Integrated a route calculation tool into the application.",
+            "Maintained and evolved the software architecture.",
+            "Worked with the team on technical and functional topics."
           ]
         }
       },
@@ -951,7 +957,7 @@
           "projects": "Gestion commerciale et annuaire des collaborateurs - 1 pers.",
           "objectives": "Développer le site intranet de gestion commerciale et d'annuaire des collaborateurs.",
           "tasks": [
-            "Développement du site intranet de gestion des collaborateurs"
+            "J'ai développé le site intranet de gestion commerciale et d'annuaire des collaborateurs."
           ]
         },
         "en": {
@@ -960,7 +966,9 @@
           "role": "Designer / Developer - 2 months",
           "projects": "Sales management and staff directory - 1 person",
           "objectives": "Develop the sales management and staff directory intranet site.",
-          "tasks": ["Development of the staff management intranet site"]
+          "tasks": [
+            "Developed the sales management and staff directory intranet site."
+          ]
         }
       },
       {
@@ -974,7 +982,7 @@
           "projects": "TNR pour la maintenance d'Equinoxe - 3 pers.",
           "objectives": "Sécuriser la maintenance d'Equinoxe par des tests de non-régression sur le périmètre « Entrée en relation ».",
           "tasks": [
-            "Mise en œuvre des TNR sur le périmètre « Entrée en relation »"
+            "J'ai mis en œuvre les tests de non-régression sur le périmètre « Entrée en relation »."
           ]
         },
         "en": {
@@ -983,7 +991,7 @@
           "role": "Tester, SOGETI - 1 month",
           "projects": "Regression testing for Equinoxe maintenance - 3 people",
           "objectives": "Safeguard Equinoxe maintenance with regression tests on the customer onboarding scope.",
-          "tasks": ["Running regression tests on the customer onboarding scope"]
+          "tasks": ["Ran regression tests on the customer onboarding scope."]
         }
       },
       {
@@ -996,7 +1004,7 @@
           "projects": "Task Force Convergence - Gestion du Réseau de Transmission (GRT) - 16 pers.",
           "objectives": "Fiabiliser les données du SI de gestion du réseau de transmission dans le cadre de la convergence des bases de données.",
           "tasks": [
-            "Fiabilisation des données du SI dans le cadre de la convergence de BD"
+            "J'ai fiabilisé les données du SI dans le cadre de la convergence des bases de données."
           ],
           "environment": ["application interne IRONMAN"]
         },
@@ -1007,7 +1015,7 @@
           "projects": "Task Force Convergence - Transmission Network Management (GRT) - 16 people",
           "objectives": "Make the transmission network management IS data reliable as part of a database convergence.",
           "tasks": [
-            "Making IS data reliable as part of a database convergence"
+            "Made the information system's data reliable as part of the database convergence."
           ],
           "environment": ["IRONMAN internal application"]
         }

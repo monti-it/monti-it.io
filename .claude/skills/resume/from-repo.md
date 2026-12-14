@@ -94,8 +94,9 @@ and files it rests on. Numbers and wording follow the same rules as the claims.
 Where it goes depends on the target of the work (see _Place each claim_):
 
 - **An `additional.careerHistory` entry:** its `fr.objectives`/`en.objectives`. The PDF renders it as
-  an _Objectifs_ paragraph **in place of** the _Tâches accomplies_ list, so the entry's `tasks` are no
-  longer shown. Leave them in the file unless the user asks to remove them.
+  an _Objectifs_ paragraph between the project's `context` and the _Responsabilités_ list (`tasks`),
+  so the claims that land in `tasks` are written as responsibility sentences (see _Writing rules_ in
+  SKILL.md).
 - **A curated `experience` role:** no new field. The objectives can rework the opening of that role's
   `description`, but only if the user asks.
 

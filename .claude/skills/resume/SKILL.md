@@ -42,9 +42,36 @@ Structure (see the file for full examples):
   lists), `education[]` (neutral `year`/`institution`, per-language `title`) and `careerHistory[]`
   (neutral `company`/`location`/`environment`, per-language `period`, `sector`, `role`, `projects`,
   `tasks`; a language block may also carry its own `environment` when the entry's isn't just proper
-  nouns, and an optional `objectives`: a 2–3 sentence paragraph of what was expected, which the PDF
-  renders in place of the `tasks` list). Translate both languages. Nothing here has a site counterpart — never touch site files for
-  these.
+  nouns, an optional `context` and an optional `objectives`). The PDF renders each entry as: the
+  _Projet_ line, the `context` paragraph (what the project is), the _Objectifs_ paragraph (what was
+  expected), the _Responsabilités_ list (`tasks`, what I did), then the environment. Translate both
+  languages. Nothing here has a site counterpart — never touch site files for these.
+
+### Writing rules (career history)
+
+Recruiters and account managers read the career history to see what I was responsible for and what
+the project was. A list of nouns ("Conception/développement des besoins", "Harmonisation des process")
+doesn't tell them. So:
+
+- **`context`**: 1–2 sentences on the project itself: what the product or application does, for whom,
+  and the team size when known ("MyClauger3E est la plateforme industrielle de Clauger qui valorise les
+  données de capteurs, avec un volet DataViz. Elle est développée par une équipe de 20 personnes.").
+  Don't repeat the objectives. Leave it out rather than guess: when an entry has no known context, list
+  it in the hand-off as a question for the user.
+- **`objectives`**: 2–3 sentences, what the client or employer expected (unchanged).
+- **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): one complete sentence per
+  responsibility, ending with a period. French in the first person, passé composé or imparfait ("J'ai
+  mis en place l'intégration et le déploiement continus sous Azure DevOps.", "J'étais le référent
+  technique de la solution."); English verb-first in the past tense, without "I" ("Set up continuous
+  integration and deployment under Azure DevOps."). Say what I did and how, with the technical detail
+  that makes it concrete; vary the verbs. Lead with the responsibilities that carry weight (leading a
+  team, technical lead, architecture), then the rest.
+- **No new facts.** Rewording turns an existing fact into a sentence; it never adds a team size, a
+  result, a technology or a responsibility that isn't already in the file, the site or the user's
+  words. Don't inflate ("encadré" only for real line or technical leadership, "piloté" only for a part
+  of the team I actually led).
+- Apply the same rules to the `experience[].description` paragraphs on page 1, which are already
+  prose.
 
 Every `fr` block needs an `en` block with the same keys and list lengths: `npm run test` fails
 otherwise (`scripts/resume-pdf/document.test.js`), and it also fails if the English PDF would render a

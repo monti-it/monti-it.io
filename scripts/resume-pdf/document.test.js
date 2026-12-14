@@ -106,27 +106,33 @@ describe('résumé PDF career history', () => {
     }
   }
 
-  it('lists the tasks when the entry has no objectives', () => {
+  it('lists the responsibilities when the entry has no objectives', () => {
     const text = renderedText(buildResumeDocument(withEntry(entry), 'fr')).join(
       '\n'
     )
 
-    expect(text).toContain('Tâches accomplies')
+    expect(text).toContain('Responsabilités')
     expect(text).toContain('Une tâche')
   })
 
-  it('renders the objectives paragraph in place of the tasks', () => {
+  it('renders the context, the objectives and the responsibilities, in that order', () => {
+    const context = 'Acme est un outil de suivi du temps.'
     const objectives = 'Livrer une API pour suivre le temps passé.'
     const text = renderedText(
       buildResumeDocument(
-        withEntry({ ...entry, fr: { ...entry.fr, objectives } }),
+        withEntry({ ...entry, fr: { ...entry.fr, context, objectives } }),
         'fr'
       )
     ).join('\n')
 
-    expect(text).toContain(`Objectifs : ${objectives}`)
-    expect(text).not.toContain('Tâches accomplies')
-    expect(text).not.toContain('Une tâche')
+    const positions = [
+      context,
+      `Objectifs : ${objectives}`,
+      'Responsabilités',
+      'Une tâche'
+    ].map((part) => text.indexOf(part))
+    expect(positions).not.toContain(-1)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
   })
 })
 
@@ -171,7 +177,7 @@ describe('résumé PDF language', () => {
       'Résultats',
       'Environnement',
       'Projet',
-      'Tâches',
+      'Responsabilités',
       'Objectifs'
     ]
 
