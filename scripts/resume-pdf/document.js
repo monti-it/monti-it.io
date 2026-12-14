@@ -39,8 +39,8 @@ const LABELS = {
     results: 'Résultats',
     environment: 'Environnement',
     project: 'Projet',
-    objectives: 'Objectifs',
-    tasks: 'Tâches accomplies',
+    projects: 'Projets',
+    tasks: 'Responsabilités',
     colon: ' : '
   },
   en: {
@@ -55,8 +55,8 @@ const LABELS = {
     results: 'Results',
     environment: 'Environment',
     project: 'Project',
-    objectives: 'Objectives',
-    tasks: 'Tasks',
+    projects: 'Projects',
+    tasks: 'Responsibilities',
     colon: ': '
   }
 }
@@ -230,31 +230,32 @@ function CareerHistory(items, lang, labels) {
             ? e(
                 Text,
                 { style: styles.careerLine },
-                `${labels.project}${labels.colon}${item.projects}`
+                // Several projects are separated by ";".
+                `${item.projects.includes(';') ? labels.projects : labels.project}${labels.colon}${item.projects}`
               )
             : null,
-          // An `objectives` paragraph (what the client expected) takes the place of
-          // the task list.
-          item.objectives
+          // What the project is, then what I did.
+          item.context
             ? e(
                 Text,
                 {
                   style: [styles.careerLine, { marginTop: 2, marginBottom: 2 }]
                 },
-                `${labels.objectives}${labels.colon}${item.objectives}`
+                item.context
               )
-            : item.tasks && item.tasks.length > 0
-              ? e(
-                  View,
-                  { style: { marginTop: 2, marginBottom: 2 } },
-                  e(
-                    Text,
-                    { style: styles.careerLine },
-                    `${labels.tasks}${labels.colon.trimEnd()}`
-                  ),
-                  BulletList(item.tasks)
-                )
-              : null,
+            : null,
+          item.tasks && item.tasks.length > 0
+            ? e(
+                View,
+                { style: { marginTop: 2, marginBottom: 2 } },
+                e(
+                  Text,
+                  { style: styles.careerLine },
+                  `${labels.tasks}${labels.colon.trimEnd()}`
+                ),
+                BulletList(item.tasks)
+              )
+            : null,
           e(
             Text,
             { style: [styles.careerLine, styles.muted] },
