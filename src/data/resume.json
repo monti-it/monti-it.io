@@ -321,7 +321,7 @@
             "J'ai développé la génération des lettres de mission à partir des modèles Word de chaque cabinet (OpenXml), avec des modèles versionnés.",
             "J'ai intégré la lecture des pièces par Mistral (API UE) : un document par appel, une réponse vérifiée par le code et un test d'injection de prompt.",
             "J'ai mis en place une identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire, rôles, et gestion des utilisateurs depuis le portail par un compte de service au moindre privilège.",
-            "J'ai déployé l'application sur un cluster k3s durci (NetworkPolicies, HSTS, limitation de débit), avec un CI/CD sur runner auto-hébergé éphémère et la détection des secrets (gitleaks).",
+            "J'ai déployé l'application sur Kubernetes durci (NetworkPolicies, HSTS, limitation de débit), avec un CI/CD sur runner auto-hébergé éphémère et la détection des secrets dans le CI.",
             "J'ai mis en place des sauvegardes PostgreSQL chiffrées (pgBackRest, age, S3), avec un test de restauration scripté."
           ],
           "environment": [
@@ -359,7 +359,7 @@
             "Built engagement agreement generation from each firm's Word templates (OpenXml), with versioned templates.",
             "Integrated document reading with Mistral (EU API): one document per call, answers checked by code, and a prompt-injection test.",
             "Set up self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP, roles, and user management from the portal through a least-privilege service account.",
-            "Deployed the application on a hardened k3s cluster (NetworkPolicies, HSTS, rate limiting), with CI/CD on an ephemeral self-hosted runner and secret scanning (gitleaks).",
+            "Deployed the application on hardened Kubernetes (NetworkPolicies, HSTS, rate limiting), with CI/CD on an ephemeral self-hosted runner and secret scanning in CI.",
             "Set up encrypted PostgreSQL backups (pgBackRest, age, S3) with a scripted restore test."
           ],
           "environment": [
@@ -398,7 +398,7 @@
             "J'ai conçu l'API .Net 10 modulaire (DDD, 7 modules) et le front React/TypeScript, codés par des agents IA sous ma direction.",
             "J'ai appliqué le TDD et une approche CQRS-lite, avec des tests d'architecture (NetArchTest) et des tests d'intégration (Testcontainers).",
             "J'ai construit un CI/CD DevSecOps qui scanne les secrets, les images, les manifestes Kubernetes (kube-score) et l'API.",
-            "J'ai déployé l'application sur un cluster k3s durci : NetworkPolicies, base de données durcie et journal d'audit.",
+            "J'ai déployé l'application sur Kubernetes durci : NetworkPolicies, base de données durcie et journal d'audit.",
             "J'ai mis en place des sauvegardes chiffrées, dont la restauration est testée automatiquement dans le CI.",
             "J'ai posé des garde-fous sur les risques IA avant d'ajouter toute fonctionnalité IA.",
             "J'ai développé un serveur MCP local en lecture seule, branché sur les cas d'usage existants, pour interroger mes temps depuis un client IA comme Claude Code.",
@@ -420,7 +420,7 @@
             "OpenTelemetry",
             "MCP (SDK C# officiel)",
             "Docker",
-            "k3s durci (NetworkPolicies, journal d'audit)",
+            "Kubernetes",
             "CI/CD DevSecOps (GitHub Actions, kube-score)",
             "sauvegardes chiffrées avec test de restauration automatisé"
           ]
@@ -435,7 +435,7 @@
             "Designed the modular .Net 10 API (DDD, 7 modules) and the React/TypeScript front end, coded by AI agents under my direction.",
             "Applied TDD and a CQRS-lite approach, with architecture tests (NetArchTest) and integration tests (Testcontainers).",
             "Built a DevSecOps CI/CD that scans secrets, images, Kubernetes manifests (kube-score) and the API.",
-            "Deployed the application on a hardened k3s cluster: NetworkPolicies, database hardening and an audit log.",
+            "Deployed the application on hardened Kubernetes: NetworkPolicies, database hardening and an audit log.",
             "Set up encrypted backups whose restore is tested automatically in CI.",
             "Set guardrails on AI risks before adding any AI feature.",
             "Built a local, read-only MCP server over the existing use cases to query time-tracking data from an AI client such as Claude Code.",
@@ -457,7 +457,7 @@
             "OpenTelemetry",
             "MCP (official C# SDK)",
             "Docker",
-            "hardened k3s (NetworkPolicies, audit log)",
+            "Kubernetes",
             "DevSecOps CI/CD (GitHub Actions, kube-score)",
             "encrypted backups with an automated restore test"
           ]

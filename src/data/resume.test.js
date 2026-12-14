@@ -122,6 +122,10 @@ describe('resume.json career history', () => {
   it('mentions Terraform nowhere', () => {
     expect(JSON.stringify(resume)).not.toMatch(/terraform/i)
   })
+
+  it('says Kubernetes, never k3s', () => {
+    expect(JSON.stringify(resume)).not.toMatch(/\bk3s\b/i)
+  })
 })
 
 describe('résumé page PDF', () => {
