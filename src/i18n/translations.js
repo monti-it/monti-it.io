@@ -631,7 +631,7 @@ export const translations = {
       subtitle: 'Communication efficace en français et anglais technique',
       items: {
         french: { name: 'Français', level: 'Langue maternelle' },
-        english: { name: 'Anglais', level: 'Professionnel / Technique' }
+        english: { name: 'Anglais', level: 'Professionnel / Technique (B2)' }
       }
     },
     seo: {
@@ -1373,7 +1373,7 @@ export const translations = {
       subtitle: 'Effective communication in French and technical English',
       items: {
         french: { name: 'French', level: 'Native language' },
-        english: { name: 'English', level: 'Professional / Technical' }
+        english: { name: 'English', level: 'Professional / Technical (B2)' }
       }
     },
     seo: {

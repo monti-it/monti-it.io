@@ -100,6 +100,28 @@ describe('resume.json career history', () => {
       for (const variant of variants) expect(variant).toBe(spelling)
     }
   )
+
+  // FR in the first person ("J'ai ...", "J'étais ..."), EN verb-first past tense.
+  const sentence = {
+    fr: /^(J'|Je )\S.*[.]$/,
+    en: /^(?!I )[A-Z][a-z]+ \S.*[.]$/
+  }
+  const tasks = resume.additional.careerHistory.flatMap(({ company, fr, en }) =>
+    Object.entries({ fr, en }).flatMap(([lang, block]) =>
+      (block.tasks ?? []).map((task) => ({ lang, company, task }))
+    )
+  )
+
+  it.each(tasks.map((t) => [t.lang, t.company, t.task]))(
+    '%s %s: task is a complete sentence ending with a period: %s',
+    (lang, _company, task) => {
+      expect(task).toMatch(sentence[lang])
+    }
+  )
+
+  it('mentions Terraform nowhere', () => {
+    expect(JSON.stringify(resume)).not.toMatch(/terraform/i)
+  })
 })
 
 describe('résumé page PDF', () => {

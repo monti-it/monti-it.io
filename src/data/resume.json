@@ -21,7 +21,9 @@
         "ASP.NET Core",
         "Angular",
         "SQL Server",
-        "Kubernetes"
+        "Kubernetes",
+        "TDD",
+        "CQRS"
       ],
       "fr": {
         "period": "2022 – 2026",
@@ -54,7 +56,9 @@
         "SQL Server",
         "JavaScript",
         "Git",
-        "OWASP"
+        "OWASP",
+        "TDD",
+        "CQRS"
       ],
       "fr": {
         "period": "2016 – 2019",
@@ -106,11 +110,11 @@
       "key": "english",
       "fr": {
         "name": "Anglais",
-        "level": "Professionnel / Technique"
+        "level": "Professionnel / Technique (B2)"
       },
       "en": {
         "name": "English",
-        "level": "Professional / Technical"
+        "level": "Professional / Technical (B2)"
       }
     }
   ],
@@ -166,8 +170,12 @@
           "SOLID",
           "KISS",
           "Clean Code",
+          "TDD",
+          "DDD",
+          "CQRS",
           "REST",
           "Microservices",
+          "Event-Driven",
           "Event Sourcing"
         ],
         "fr": {
@@ -243,10 +251,67 @@
     ],
     "careerHistory": [
       {
-        "company": "Monti IT",
+        "company": "HUB SAFE Training",
+        "location": "Roissy (95)",
         "fr": {
-          "period": "2026",
-          "sector": "expertise comptable (SaaS)",
+          "period": "depuis 11/2026",
+          "sector": "formation professionnelle (sûreté aéroportuaire)",
+          "role": "Indépendant",
+          "projects": "Site hubsafetraining.fr : reprise, sécurisation et refonte",
+          "objectives": "Faire du site de HUB SAFE Training un catalogue que l'équipe met à jour elle-même : formations, sessions et places disponibles, demande de devis, puis panier avec paiement en ligne ou sur facture pour les clients en compte, en plusieurs langues, avec blog et recherche. Reprendre d'abord en main et sécuriser le site WordPress existant, puis le reconstruire sur une stack .Net / React / PostgreSQL, en préservant le référencement acquis, les mentions obligatoires, l'accessibilité et la protection des données personnelles des stagiaires.",
+          "tasks": [
+            "J'ai réalisé l'audit de sécurité du site à la reprise, puis la remédiation, avec un code versionné sans aucun secret.",
+            "J'ai migré la production vers Kubernetes durci : conteneur non-root en lecture seule, NetworkPolicies, HSTS et relais SMTP transactionnel.",
+            "J'ai monté une préproduction dans un namespace Kubernetes dédié, alimentée de données anonymisées vérifiées par script, sans envoi de mail.",
+            "J'ai mis en place des sauvegardes hors site chiffrées (age, S3 avec Object Lock), avec une rétention de 30 jours / 3 mois / 12 mois, une alerte en cas d'échec et une restauration scriptée et vérifiée.",
+            "J'ai cadré la refonte sur une stack .Net / React / PostgreSQL, avec un ADR comparant les options (effort, maintenance, licences, paiement).",
+            "J'ai dressé l'inventaire fonctionnel et SEO du site et défini la règle de conservation des données personnelles (RGPD).",
+            "J'ai généré le suivi du temps et le rapport mensuel au client avec un skill Claude Code."
+          ],
+          "environment": [
+            ".Net / React / PostgreSQL (refonte, DDD)",
+            "WordPress (site existant)",
+            "Docker",
+            "Kubernetes",
+            "Traefik",
+            "Let's Encrypt",
+            "Scaleway Object Storage (Object Lock)",
+            "age (chiffrement)"
+          ]
+        },
+        "en": {
+          "period": "since 11/2026",
+          "sector": "professional training (aviation security)",
+          "role": "Freelance",
+          "projects": "hubsafetraining.fr website: takeover, security and redesign",
+          "objectives": "Turn the HUB SAFE Training website into a catalogue the team updates itself: courses, sessions and available seats, quote requests, then a cart with online payment or invoicing for account customers, in several languages, with a blog and search. First take over and secure the existing WordPress site, then rebuild it on a .Net / React / PostgreSQL stack, keeping the search rankings already earned, the mandatory legal notices, accessibility and the protection of trainees' personal data.",
+          "tasks": [
+            "Audited the site's security at takeover, then remediated it, with code versioned without any secret.",
+            "Moved production to hardened Kubernetes: non-root container with a read-only filesystem, NetworkPolicies, HSTS and a transactional SMTP relay.",
+            "Set up a preproduction environment in a dedicated Kubernetes namespace, loaded with anonymised data checked by script, with outgoing mail blocked.",
+            "Set up encrypted off-site backups (age, S3 with Object Lock) with 30-day / 3-month / 12-month retention, failure alerts and a scripted, verified restore.",
+            "Scoped the redesign on a .Net / React / PostgreSQL stack, with an ADR comparing the options (effort, maintenance, licences, payment).",
+            "Drew up the functional and SEO inventory and defined the personal data retention rule (GDPR).",
+            "Generated the time tracking and the monthly client report with a Claude Code skill."
+          ],
+          "environment": [
+            ".Net / React / PostgreSQL (redesign, DDD)",
+            "WordPress (existing site)",
+            "Docker",
+            "Kubernetes",
+            "Traefik",
+            "Let's Encrypt",
+            "Scaleway Object Storage (Object Lock)",
+            "age (encryption)"
+          ]
+        }
+      },
+      {
+        "company": "Somgec",
+        "location": "Savigneux (01)",
+        "fr": {
+          "period": "depuis 10/2026",
+          "sector": "expertise comptable",
           "role": "Indépendant",
           "projects": "Tallyway, portail d'automatisation pour les cabinets d'expertise comptable",
           "objectives": "Outiller les cabinets d'expertise comptable pour traiter plus de dossiers : fiches clients, lettres de mission générées depuis leurs modèles, puis lettrage, rapprochement bancaire et imputation assistés par IA. La confidentialité des données clients est le premier critère : aucune donnée chez Claude ou ChatGPT, lecture des pièces par Mistral (UE) seulement, toute proposition de l'IA validée par une personne, comptes sur invitation avec MFA.",
@@ -260,7 +325,7 @@
             "J'ai mis en place des sauvegardes PostgreSQL chiffrées (pgBackRest, age, S3), avec un test de restauration scripté."
           ],
           "environment": [
-            ".Net 10 (API modulaire, DDD, TDD, event sourcing, outbox)",
+            ".Net 10 (API modulaire, DDD, TDD, CQRS, event-driven, event sourcing, outbox)",
             "C#",
             "ASP.Net Core",
             "Entity Framework Core",
@@ -276,16 +341,15 @@
             "Authentik (OpenID Connect, MFA TOTP)",
             "Mistral (API UE)",
             "Docker",
-            "k3s durci (NetworkPolicies, HSTS, limitation de débit)",
-            "CI/CD (GitHub Actions, runner éphémère, gitleaks)",
+            "Kubernetes",
+            "CI/CD (GitHub Actions, runner éphémère)",
             "pgBackRest",
-            "sauvegardes chiffrées avec test de restauration",
-            "agents IA (Claude Code)"
+            "sauvegardes chiffrées avec test de restauration"
           ]
         },
         "en": {
-          "period": "2026",
-          "sector": "accounting (SaaS)",
+          "period": "since 10/2026",
+          "sector": "accounting",
           "role": "Freelance",
           "projects": "Tallyway, an automation portal for accounting firms",
           "objectives": "Equip accounting firms to handle more client files: client records, engagement agreements generated from their own templates, then AI-assisted lettering, bank reconciliation and account allocation. Client data confidentiality comes first: no data sent to Claude or ChatGPT, documents read only by Mistral (EU), every AI proposal validated by a person, invitation-only accounts with MFA.",
@@ -299,7 +363,7 @@
             "Set up encrypted PostgreSQL backups (pgBackRest, age, S3) with a scripted restore test."
           ],
           "environment": [
-            ".Net 10 (modular API, DDD, TDD, event sourcing, outbox)",
+            ".Net 10 (modular API, DDD, TDD, CQRS, event-driven, event sourcing, outbox)",
             "C#",
             "ASP.Net Core",
             "Entity Framework Core",
@@ -315,18 +379,17 @@
             "Authentik (OpenID Connect, TOTP MFA)",
             "Mistral (EU API)",
             "Docker",
-            "hardened k3s (NetworkPolicies, HSTS, rate limiting)",
-            "CI/CD (GitHub Actions, ephemeral runner, gitleaks)",
+            "Kubernetes",
+            "CI/CD (GitHub Actions, ephemeral runner)",
             "pgBackRest",
-            "encrypted backups with a restore test",
-            "AI agents (Claude Code)"
+            "encrypted backups with a restore test"
           ]
         }
       },
       {
         "company": "Monti IT",
         "fr": {
-          "period": "2026",
+          "period": "depuis 06/2026",
           "sector": "édition de logiciel (SaaS)",
           "role": "Indépendant",
           "projects": "Ledgy, outil de gestion pour indépendants",
@@ -338,6 +401,7 @@
             "J'ai déployé l'application sur un cluster k3s durci : NetworkPolicies, base de données durcie et journal d'audit.",
             "J'ai mis en place des sauvegardes chiffrées, dont la restauration est testée automatiquement dans le CI.",
             "J'ai posé des garde-fous sur les risques IA avant d'ajouter toute fonctionnalité IA.",
+            "J'ai développé un serveur MCP local en lecture seule, branché sur les cas d'usage existants, pour interroger mes temps depuis un client IA comme Claude Code.",
             "J'ai instrumenté l'application avec OpenTelemetry pour l'observabilité."
           ],
           "environment": [
@@ -354,15 +418,15 @@
             "NetArchTest (tests d'architecture)",
             "Testcontainers",
             "OpenTelemetry",
+            "MCP (SDK C# officiel)",
             "Docker",
             "k3s durci (NetworkPolicies, journal d'audit)",
             "CI/CD DevSecOps (GitHub Actions, kube-score)",
-            "sauvegardes chiffrées avec test de restauration automatisé",
-            "agents IA (Claude Code)"
+            "sauvegardes chiffrées avec test de restauration automatisé"
           ]
         },
         "en": {
-          "period": "2026",
+          "period": "since 06/2026",
           "sector": "software publishing (SaaS)",
           "role": "Freelance",
           "projects": "Ledgy, a business tool for freelancers",
@@ -374,6 +438,7 @@
             "Deployed the application on a hardened k3s cluster: NetworkPolicies, database hardening and an audit log.",
             "Set up encrypted backups whose restore is tested automatically in CI.",
             "Set guardrails on AI risks before adding any AI feature.",
+            "Built a local, read-only MCP server over the existing use cases to query time-tracking data from an AI client such as Claude Code.",
             "Instrumented the application with OpenTelemetry for observability."
           ],
           "environment": [
@@ -390,11 +455,11 @@
             "NetArchTest (architecture tests)",
             "Testcontainers",
             "OpenTelemetry",
+            "MCP (official C# SDK)",
             "Docker",
             "hardened k3s (NetworkPolicies, audit log)",
             "DevSecOps CI/CD (GitHub Actions, kube-score)",
-            "encrypted backups with an automated restore test",
-            "AI agents (Claude Code)"
+            "encrypted backups with an automated restore test"
           ]
         }
       },
@@ -418,6 +483,8 @@
           "NuGet",
           "NFluent",
           "Windows 10",
+          "TDD",
+          "CQRS",
           "Scrum",
           "Yaml",
           "Kubernetes",
@@ -487,6 +554,8 @@
           "NuGet",
           "NFluent",
           "Windows 10",
+          "TDD",
+          "CQRS",
           "Scrum"
         ],
         "fr": {
@@ -545,6 +614,8 @@
           "NuGet",
           "SDK Visual Studio",
           "Windows 10",
+          "TDD",
+          "CQRS",
           "Scrum"
         ],
         "fr": {
@@ -583,6 +654,8 @@
           "SDK Visual Studio",
           "NDepend",
           "Windows 10",
+          "TDD",
+          "CQRS",
           "Scrum",
           "OWASP"
         ],
