@@ -52,8 +52,8 @@ file instead (see _Input: a brief file_).
 Skim, don't audit. Read in this order and stop when you have enough to describe the work. For a
 GitHub repo, the commands are in _Reading through gh_ below.
 
-1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for, who uses it, and its
-   main functional areas (for the context).
+1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for and who uses it (for the
+   context's draft; its scale and stakes come from the user).
 2. Manifests, for the stack: `*.csproj`, `Directory.Packages.props`, `package.json`, `pyproject.toml`,
    `Dockerfile`, `k8s/`, `.github/workflows/`, IaC files. Use framework and platform names, not
    every package.
@@ -88,9 +88,12 @@ Read manifests and docs one file at a time with `contents`. Don't download the w
 
 ## 2. Write the context
 
-From the README, the docs and the module or feature layout, write the `context` in French and English,
-following _Writing rules_ in SKILL.md: one sentence on what the product does, for whom, and its main
-functional areas. Describe the project, not the user's work (that's
+From the README, the docs and the module or feature layout, draft the `context` in French and
+English, following _Writing rules_ in SKILL.md: one sentence of up to 3 printed lines on what the
+product does, for whom, its scale and its stakes. The draft is only a proposal: the repo usually
+shows only the first two, so put the four questions (what / for whom / scale / stakes) to the user in
+the brief's questions, complete the draft with their answers, and leave out what they don't answer.
+Nothing in it is applied without the user's yes. Describe the project, not the user's work (that's
 the claims). A constraint that shaped it (confidentiality, compliance, self-hosting) goes here or in
 the claim that met it; there is no separate objectives field. Keep its evidence. When the entry already
 has a `context`, propose the rewrite only if the repo shows the scope has changed.
@@ -132,6 +135,8 @@ Ask about gaps, not about what the repo already answers. Good questions:
   why it was made, since a decision with its reason is a stronger line than the feature.
 - **Users and outcome:** who really uses it and what it changed, when the repo states no result.
   Never invent one: no answer means no result.
+- **Context:** the context's what / for whom / scale / stakes that the repo doesn't show, usually
+  the scale and the stakes (see _Write the context_). They count among the 3 to 6.
 - **Overreach:** a claim the evidence only half supports, or one the user's positioning (see the
   memory and `profile`) doesn't need. Say which, and why it could hurt in an interview.
 - **Inconsistencies:** dates, names or facts in the repo that disagree with `resume.json`.
@@ -154,7 +159,7 @@ Print it in the session; write nothing yet.
 
 **Context** (target: `careerHistory` entry | `?`; evidence: `README.md`, `src/Modules/*`)
 
-- fr: <one sentence: what the project is, for whom, its main functional areas>
+- fr: <one sentence, up to 3 printed lines: what the product does, for whom, its scale, its stakes>
 - en: <same>
 
 **Claims**

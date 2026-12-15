@@ -148,20 +148,15 @@ describe('résumé PDF career history', () => {
 
 describe('résumé PDF dossier de compétences', () => {
   it.each([
-    [
-      'fr',
-      [
-        'Dossier de compétences',
-        'Rôles de tech lead et de référent',
-        "Usage de l'IA"
-      ]
-    ],
-    ['en', ['Skills dossier', 'Tech lead and référent roles', 'AI usage']]
+    ['fr', ['Dossier de compétences', 'Rôles de Tech Lead', "Usage de l'IA"]],
+    ['en', ['Skills dossier', 'Tech Lead roles', 'AI usage']]
   ])(
     '%s: opens with the dossier, the tech lead roles, the AI usage, then the missions',
     (lang, titles) => {
       const text = renderedText(buildResumeDocument(resume, lang)).join('\n')
-      const firstMission = resume.additional.careerHistory[0].company
+      // The first mission's context, not its company name, which a dossier line
+      // may also cite.
+      const firstMission = resume.additional.careerHistory[0][lang].context
 
       const positions = [
         ...titles,
@@ -221,7 +216,7 @@ describe('résumé PDF language', () => {
       'Langues',
       'Résumé de carrière',
       'Dossier de compétences',
-      'Rôles de tech lead et de référent',
+      'Rôles de Tech Lead',
       "Usage de l'IA",
       'Résultats',
       'Environnement',

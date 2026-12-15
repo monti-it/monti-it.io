@@ -56,7 +56,7 @@ One PDF holds two documents. Page 1 is the CV (profile, skills, notable experien
 Langues) and must hold all of it: that is the only length limit. Page 2 onwards is the _Dossier de
 compétences_ / _Skills dossier_, in this order:
 
-1. _Rôles de tech lead et de référent_ / _Tech lead and référent roles_: `additional.dossier.techLead`
+1. _Rôles de Tech Lead_ / _Tech Lead roles_: `additional.dossier.techLead`
    (`fr`/`en` lists), one line per role (team lead, technical référent, part of a team led).
 2. _Usage de l'IA_ / _AI usage_: `additional.dossier.aiUsage`, one line per use (agents, LLM, MCP,
    guardrails, assistants).
@@ -76,11 +76,21 @@ So each entry is short and concrete (`resume.test.js` checks the limits):
 - **`projects`** (the _Projet_ line): the project's name and team size only ("ATLAS - 14 pers."),
   never a description, which belongs in the `context`. An entry with no `context` may keep a short
   description there. Several projects are separated by ";" (the label then turns plural).
-- **`context`**: one sentence on the project itself, without repeating its name (unless the entry has
-  several projects, so each is told apart): what the product does, for whom, its main
-  functional areas ("Plateforme industrielle de valorisation des données de capteurs, avec un volet
-  DataViz."). The team size is already on the _Projet_ line: don't repeat it. Leave it out rather
-  than guess: when an entry has no known context, list it in the hand-off as a question for the user.
+- **`context`**: one sentence on the project itself, up to 3 printed lines for every entry (320
+  characters at most, which `resume.test.js` checks; check the line count in the PDF's extracted
+  text). The one accepted exception is Deeplink's French context, at 4 lines: leave it as it is. Don't
+  repeat
+  the project's name (unless the entry has several projects, so each is told apart). Build it from
+  the user's answers to four questions, tailored to the project (with `from <repo>`, the repo gives a
+  draft that the answers complete): **what** the product does in business
+  terms, **for whom** (its users and clients), its **scale** (sites, users, volumes) and its
+  **stakes** (what made it critical or hard). Ask them, show the French and English sentence, and
+  apply it only after the user's yes. No number, user or client the user didn't give: a number they
+  aren't sure of is left out, not approximated, and a client is named only if it publishes the
+  relationship itself. The team size is already on the _Projet_ line: don't repeat it. Leave it out
+  rather than guess: when an entry has no known context, list it in the hand-off as a question for
+  the user. In French, put a non-breaking space (U+00A0) before ":" and ";" so they never start a
+  line.
 - **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): at most 5 lines, each on one printed
   line (95 characters at most, which `resume.test.js` checks; a line full of capitals or acronyms
   can still wrap below that, so check the PDF), the weightiest

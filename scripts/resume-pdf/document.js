@@ -36,7 +36,7 @@ const LABELS = {
     education: 'Formation',
     languages: 'Langues',
     careerHistory: 'Dossier de compétences',
-    techLead: 'Rôles de tech lead et de référent',
+    techLead: 'Rôles de Tech Lead',
     aiUsage: "Usage de l'IA",
     results: 'Résultats',
     environment: 'Environnement',
@@ -54,7 +54,7 @@ const LABELS = {
     education: 'Education',
     languages: 'Languages',
     careerHistory: 'Skills dossier',
-    techLead: 'Tech lead and référent roles',
+    techLead: 'Tech Lead roles',
     aiUsage: 'AI usage',
     results: 'Results',
     environment: 'Environment',
@@ -395,7 +395,7 @@ export function buildResumeDocument(data, lang) {
         SubSectionTitle(labels.aiUsage),
         e(
           View,
-          { style: { marginBottom: 10 } },
+          { style: { marginBottom: 20 } },
           BulletList(data.additional.dossier.aiUsage[lang])
         ),
         CareerHistory(data.additional.careerHistory, lang, labels)

@@ -81,7 +81,7 @@
       "fr": {
         "period": "2007 – 2011",
         "sector": "Trafic ferroviaire",
-        "description": "Développement d'applications critiques n-tiers, intégration des flux de données, coordination technique d'équipe.",
+        "description": "Conception et développement des applications SNCF qui planifient, pour toute la France, l'occupation des rails et la maintenance des trains TER et Corail (SIERRA) et TGV (CONCERTO), avec pour enjeu la meilleure optimisation possible : applications critiques n-tiers, flux d'entrée (transformations algorithmiques, synchronisation des données), intégration d'un outil de calcul de trajet, puis encadrement de 5 développeurs comme chef d'équipe et architecte.",
         "results": [
           "Amélioration de la planification de l'occupation des rails"
         ]
@@ -89,7 +89,7 @@
       "en": {
         "period": "2007 – 2011",
         "sector": "Rail traffic",
-        "description": "Development of critical n-tier applications, data flow integration, technical team coordination.",
+        "description": "Design and development of the SNCF applications that plan, nationwide, track use and maintenance for TER and Corail (SIERRA) and TGV (CONCERTO) trains, the challenge being the best possible optimisation: critical n-tier applications, input data flows (algorithmic transformations, data synchronisation), integration of a route calculation tool, then leading 5 developers as team lead and architect.",
         "results": ["Improved rail occupancy planning"]
       }
     }
@@ -271,7 +271,7 @@
           "sector": "formation professionnelle (sûreté aéroportuaire)",
           "role": "Indépendant",
           "projects": "hubsafetraining.fr",
-          "context": "Site catalogue des formations en sûreté aéroportuaire de HUB SAFE Training : formations, sessions et places disponibles, demande de devis, puis paiement en ligne.",
+          "context": "Site catalogue des formations en sûreté aéroportuaire de HUB SAFE Training : une trentaine de formations certifiantes pour le personnel aéroportuaire et navigant, sur une dizaine de sites ou en e-learning, avec prise de contact et de rendez-vous pour les sociétés.",
           "tasks": [
             "Audit de sécurité à la reprise et remédiation du site WordPress existant",
             "Préproduction alimentée de données anonymisées, vérifiées par script, sans envoi de mail",
@@ -285,7 +285,7 @@
           "sector": "professional training (aviation security)",
           "role": "Freelance",
           "projects": "hubsafetraining.fr",
-          "context": "HUB SAFE Training's aviation-security course catalogue website: courses, sessions and available seats, quote requests, then online payment.",
+          "context": "HUB SAFE Training's aviation-security course catalogue website: about thirty certification courses for airport staff and flight crew, on about ten training sites or by e-learning, with contact and appointment booking for companies.",
           "tasks": [
             "Audited and remediated the security of the existing WordPress site at takeover",
             "Preproduction loaded with anonymised data checked by script, with outgoing mail blocked",
@@ -316,7 +316,7 @@
           "sector": "expertise comptable",
           "role": "Indépendant",
           "projects": "Tallyway",
-          "context": "Portail d'automatisation pour les cabinets d'expertise comptable : fiches clients, lettres de mission, puis lettrage, rapprochement bancaire et imputation assistés par IA.",
+          "context": "Portail d'automatisation utilisé par tout le cabinet comptable Somgec, avant une possible ouverture au marché : lettres de mission et inventaire TVA en service, sur des données et un modèle normalisés, et outils IA qui allègent les contrôles, en préservant la confidentialité de ses clients.",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, event sourcing), codée par des agents IA sous ma direction",
             "Génération des lettres de mission depuis les modèles Word des cabinets (OpenXml)",
@@ -330,7 +330,7 @@
           "sector": "accounting",
           "role": "Freelance",
           "projects": "Tallyway",
-          "context": "Automation portal for accounting firms: client records, engagement agreements, then AI-assisted lettering, bank reconciliation and account allocation.",
+          "context": "Automation portal used by the whole Somgec accounting firm, ahead of a possible market launch: engagement letters and VAT inventory live, on standardised data and a standard template, and AI tools that lighten checks, while keeping its clients' data confidential.",
           "tasks": [
             "Designed the .Net 10 API (DDD, event sourcing), coded by AI agents under my direction",
             "Built engagement agreement generation from each firm's Word templates (OpenXml)",
@@ -361,7 +361,7 @@
           "sector": "édition de logiciel",
           "role": "Indépendant",
           "projects": "Ledgy",
-          "context": "Outil de gestion auto-hébergé et multi-utilisateur pour consultant au forfait jour : jours travaillés par bon de commande, notes de frais kilométriques, exports Excel et tableau de bord du chiffre d'affaires.",
+          "context": "Outil de gestion auto-hébergé de mon activité, en usage personnel avant sa publication : CRA mensuel du client, documents comptables (récapitulatif des notes de frais…) et projections financières ; vitrine d'une approche sécurisée dès la conception, interrogeable depuis Claude Code (MCP).",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, TDD, CQRS-lite), codée par des agents IA sous ma direction",
             "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit",
@@ -375,7 +375,7 @@
           "sector": "software publishing",
           "role": "Freelance",
           "projects": "Ledgy",
-          "context": "Self-hosted, multi-user business tool for a day-rate consultant: days worked per purchase order, mileage expense claims, Excel exports and a revenue dashboard.",
+          "context": "Self-hosted business tool for my consulting work, in personal use ahead of its release: the client's monthly activity report, accounting documents (monthly expense claim summary…) and financial projections; a showcase of a secure-by-design approach, queryable from Claude Code over MCP.",
           "tasks": [
             "Designed the .Net 10 API (DDD, TDD, CQRS-lite), coded by AI agents under my direction",
             "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log",
@@ -565,7 +565,7 @@
           "sector": "télébilletique (transport public)",
           "role": "Chef d'équipe / Ingénieur d'études OBJET DIRECT - ~3 ans",
           "projects": "ATLAS - 14 pers.",
-          "context": "Site de vente à distance de titres de transport public (télébilletique), déployé pour plusieurs clients, dont un client belge.",
+          "context": "Télébilletique pour des sociétés de transport et des villes jusqu'en Australie : achat ou recharge de titres à l'unité ou par abonnement, validés dans les bus et métros, entre site web, carte de l'usager, bornes et contrôleurs, avec des pics d'affluence le 1er du mois.",
           "tasks": [
             "Encadrement d'une équipe de 4 développeurs en Agile",
             "Conception et développement des fonctionnalités demandées par un client belge",
@@ -577,7 +577,7 @@
           "sector": "public transport e-ticketing",
           "role": "Team lead / Software engineer, OBJET DIRECT - ~3 years",
           "projects": "ATLAS - 14 people",
-          "context": "Remote sales website for public transport tickets (smart ticketing), deployed for several clients, including a Belgian one.",
+          "context": "Smart ticketing for transport operators and cities as far as Australia: tickets bought or reloaded, single or by subscription, and validated on buses and metros, across website, traveller's card, terminals and inspection devices, with rush peaks on the 1st of the month.",
           "tasks": [
             "Led a team of 4 developers using Agile",
             "Designed and developed the features requested by a Belgian client",
@@ -704,7 +704,7 @@
           "sector": "trafic ferroviaire",
           "role": "Chef d'équipe / Architecte / Concepteur / Développeur Sogeti - ~1 an",
           "projects": "SIERRA - 10 pers.",
-          "context": "Application de la SNCF qui sert à concevoir les roulements des trains TER.",
+          "context": "Application de la SNCF qui planifie, dans toute la France, les roulements (l'occupation des rails) et la maintenance des trains TER et Corail.",
           "tasks": [
             "Encadrement de 5 développeurs : répartition, affectation et suivi des tâches",
             "Développement n-tiers : procédures stockées, services métier, IHM",
@@ -716,7 +716,7 @@
           "sector": "rail traffic",
           "role": "Team lead / Architect / Designer / Developer, Sogeti - ~1 year",
           "projects": "SIERRA - 10 people",
-          "context": "SNCF application used to design the rolling-stock rotations of TER regional trains.",
+          "context": "SNCF application planning, across France, the rolling-stock rotations (track use) and maintenance of TER and Corail trains.",
           "tasks": [
             "Led 5 developers: distributing, assigning and tracking tasks",
             "Developed on an n-tier architecture: stored procedures, business services, UIs",
@@ -782,7 +782,7 @@
           "sector": "trafic ferroviaire",
           "role": "Concepteur / Développeur Sogeti - ~3 ans",
           "projects": "SIERRA - 30 pers.",
-          "context": "Application de la SNCF qui sert à concevoir les roulements des trains TER.",
+          "context": "Application de la SNCF qui planifie, dans toute la France, les roulements (l'occupation des rails) et la maintenance des trains TER et Corail.",
           "tasks": [
             "Développement n-tiers (procédures stockées, services métier, IHM), évolution de l'architecture",
             "Conception d'un flux d'entrée : transformations algorithmiques, synchronisation des données",
@@ -794,7 +794,7 @@
           "sector": "rail traffic",
           "role": "Designer / Developer, Sogeti - ~3 years",
           "projects": "SIERRA - 30 people",
-          "context": "SNCF application used to design the rolling-stock rotations of TER regional trains.",
+          "context": "SNCF application planning, across France, the rolling-stock rotations (track use) and maintenance of TER and Corail trains.",
           "tasks": [
             "Developed n-tier stored procedures, business services and UIs, and evolved the architecture",
             "Designed an input feed: algorithmic transformations, data synchronization",
@@ -878,12 +878,12 @@
       },
       "aiUsage": {
         "fr": [
-          "Agents IA codant sous ma direction sur Tallyway (Somgec) et Ledgy (Monti IT)",
+          "Depuis 2026, agents IA codant sous ma direction : Clauger, HUB SAFE Training, Tallyway (Somgec), Ledgy (Monti IT)",
           "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt (Tallyway)",
           "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)"
         ],
         "en": [
-          "AI agents coding under my direction on Tallyway (Somgec) and Ledgy (Monti IT)",
+          "Since 2026, AI agents coding under my direction: Clauger, HUB SAFE Training, Tallyway (Somgec), Ledgy (Monti IT)",
           "Document reading by Mistral (EU) only, tested against prompt injection (Tallyway)",
           "Local read-only MCP server to query the data from Claude Code (Ledgy)"
         ]
