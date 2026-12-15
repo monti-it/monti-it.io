@@ -316,7 +316,7 @@
           "sector": "expertise comptable",
           "role": "Indépendant",
           "projects": "Tallyway",
-          "context": "Portail d'automatisation pour les cabinets d'expertise comptable : fiches clients, lettres de mission, puis lettrage, rapprochement bancaire et imputation assistés par IA.",
+          "context": "Portail d'automatisation utilisé par tout le cabinet comptable Somgec, avant une possible ouverture au marché : lettres de mission et inventaire TVA en service, sur des données et un modèle normalisés, et outils IA qui allègent les contrôles, en préservant la confidentialité de ses clients.",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, event sourcing), codée par des agents IA sous ma direction",
             "Génération des lettres de mission depuis les modèles Word des cabinets (OpenXml)",
@@ -330,7 +330,7 @@
           "sector": "accounting",
           "role": "Freelance",
           "projects": "Tallyway",
-          "context": "Automation portal for accounting firms: client records, engagement agreements, then AI-assisted lettering, bank reconciliation and account allocation.",
+          "context": "Automation portal used by the whole Somgec accounting firm, ahead of a possible market launch: engagement letters and VAT inventory live, on standardised data and a standard template, and AI tools that lighten checks, while keeping its clients' data confidential.",
           "tasks": [
             "Designed the .Net 10 API (DDD, event sourcing), coded by AI agents under my direction",
             "Built engagement agreement generation from each firm's Word templates (OpenXml)",
