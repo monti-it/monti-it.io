@@ -614,7 +614,7 @@ export const translations = {
           sector: 'Trafic ferroviaire',
           role: "Chef d'équipe / Architecte - SOGETI",
           description:
-            "Développement et gestion d'équipe pour l'application gérant les différentes lignes ouvertes et la maintenance des trains TER et CORAIL. Évolution de développeur à chef d'équipe et architecte.",
+            "Conception, développement puis gestion d'équipe pour les applications SNCF qui planifient, dans toute la France, l'occupation des rails et la maintenance des trains TER, Corail et TGV. Évolution de développeur à chef d'équipe et architecte.",
           achievements: [
             "Gestion d'équipe de 5 développeurs",
             'Développement architecture n-tiers',
@@ -1356,7 +1356,7 @@ export const translations = {
           sector: 'Rail traffic',
           role: 'Team Lead / Architect - SOGETI',
           description:
-            'Development and team management for the application handling open lines and maintenance of TER and CORAIL trains. Progressed from developer to team lead and architect.',
+            'Design, development and then team management for the SNCF applications that plan track use and maintenance of TER, Corail and TGV trains across France. Progressed from developer to team lead and architect.',
           achievements: [
             'Led a team of 5 developers',
             'Developed an n-tier architecture',
