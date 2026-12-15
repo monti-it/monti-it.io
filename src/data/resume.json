@@ -253,6 +253,7 @@
       {
         "company": "HUB SAFE Training",
         "location": "Roissy (95)",
+        "solo": true,
         "environment": [
           ".Net",
           "React",
@@ -297,6 +298,7 @@
       {
         "company": "Somgec",
         "location": "Savigneux (01)",
+        "solo": true,
         "environment": [
           ".Net 10",
           "C#",
@@ -341,6 +343,7 @@
       {
         "company": "Monti IT",
         "location": "Ain (01)",
+        "solo": true,
         "environment": [
           ".Net 10",
           "C#",
@@ -857,6 +860,34 @@
           "environment": ["IRONMAN internal application"]
         }
       }
-    ]
+    ],
+    "dossier": {
+      "techLead": {
+        "fr": [
+          "Chef d'équipe de 5 développeurs sur SIERRA (SNCF), 2010-2011",
+          "Chef d'équipe de 4 développeurs sur ATLAS (ACS/Xerox), 2013-2016",
+          "Référent technique de ViaPatient et Mocas (Hospices Civils de Lyon), 2020-2022",
+          "Encadrement d'une partie de l'équipe de 20 personnes de MyClauger3E (Clauger), 2022-2026"
+        ],
+        "en": [
+          "Team lead of 5 developers on SIERRA (SNCF), 2010-2011",
+          "Team lead of 4 developers on ATLAS (ACS/Xerox), 2013-2016",
+          "Technical référent on ViaPatient and Mocas (Hospices Civils de Lyon), 2020-2022",
+          "Led part of the 20-person MyClauger3E team (Clauger), 2022-2026"
+        ]
+      },
+      "aiUsage": {
+        "fr": [
+          "Agents IA codant sous ma direction sur Tallyway (Somgec) et Ledgy (Monti IT)",
+          "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt (Tallyway)",
+          "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)"
+        ],
+        "en": [
+          "AI agents coding under my direction on Tallyway (Somgec) and Ledgy (Monti IT)",
+          "Document reading by Mistral (EU) only, tested against prompt injection (Tallyway)",
+          "Local read-only MCP server to query the data from Claude Code (Ledgy)"
+        ]
+      }
+    }
   }
 }

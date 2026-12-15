@@ -44,9 +44,27 @@ Structure (see the file for full examples):
   `tasks`; a language block may also carry its own `environment` when the entry's isn't just proper
   nouns, and an optional `context`). The PDF renders each entry as: the _Projet_ line, the `context`
   paragraph (what the project is), the _Responsabilités_ list (`tasks`, what I did), then the
-  environment. There is no objectives field: a constraint that shaped the project goes in the
+  environment. An entry for the user's own solo project carries `"solo": true` (language-neutral)
+  and its `projects` line shows no team size (never "1 pers."); every other entry ends its
+  `projects` line with one ("- N pers." / "- N people"), which `resume.test.js` checks. There is no objectives field: a constraint that shaped the project goes in the
   `context` or in the responsibility that met it. Translate both
   languages. Nothing here has a site counterpart — never touch site files for these.
+
+### PDF structure: CV, then dossier de compétences
+
+One PDF holds two documents. Page 1 is the CV (profile, skills, notable experience, Formation /
+Langues) and must hold all of it: that is the only length limit. Page 2 onwards is the _Dossier de
+compétences_ / _Skills dossier_, in this order:
+
+1. _Rôles de tech lead et de référent_ / _Tech lead and référent roles_: `additional.dossier.techLead`
+   (`fr`/`en` lists), one line per role (team lead, technical référent, part of a team led).
+2. _Usage de l'IA_ / _AI usage_: `additional.dossier.aiUsage`, one line per use (agents, LLM, MCP,
+   guardrails, assistants).
+3. The missions (`careerHistory`).
+
+Both lists are written by hand from facts already in the career history, never generated from it:
+a new fact about team leadership or AI use updates its career history entry **and** the matching
+line of these two sections. No new fact goes in them that the user did not confirm.
 
 ### Writing rules (career history)
 
@@ -120,8 +138,8 @@ npm run resume:pdf
 
 Regenerates both `public/resume-fr.pdf` and `public/resume-en.pdf` from the updated `resume.json`
 (always both, even for a one-language wording fix). If the edit added a non-trivial amount of text (a new
-role, a long achievement), spot-check that, in **both** PDFs, the first page still holds everything up
-to the career history and nothing overflows (English often runs longer):
+role, a long achievement), spot-check that, in **both** PDFs, the first page still holds the whole CV (it ends with
+Formation / Langues: `pdftotext -f 1 -l 1`) and nothing overflows (English often runs longer):
 
 ```bash
 pdftoppm -jpeg -r 100 public/resume-fr.pdf /tmp/resume-check-fr
