@@ -35,7 +35,9 @@ const LABELS = {
     notableExperience: 'Expériences notables',
     education: 'Formation',
     languages: 'Langues',
-    careerHistory: 'Résumé de carrière',
+    careerHistory: 'Dossier de compétences',
+    techLead: 'Rôles de tech lead et de référent',
+    aiUsage: "Usage de l'IA",
     results: 'Résultats',
     environment: 'Environnement',
     project: 'Projet',
@@ -51,7 +53,9 @@ const LABELS = {
     notableExperience: 'Notable experience',
     education: 'Education',
     languages: 'Languages',
-    careerHistory: 'Career history',
+    careerHistory: 'Skills dossier',
+    techLead: 'Tech lead and référent roles',
+    aiUsage: 'AI usage',
     results: 'Results',
     environment: 'Environment',
     project: 'Project',
@@ -116,6 +120,13 @@ const styles = StyleSheet.create({
     marginTop: 14,
     marginBottom: 7
   },
+  subSectionTitle: {
+    fontSize: 10,
+    fontFamily: 'Helvetica-Bold',
+    color: NAVY_SOFT,
+    marginTop: 4,
+    marginBottom: 4
+  },
   paragraph: { marginBottom: 4 },
   twoColumnRow: { flexDirection: 'row' },
   column: { flex: 1 },
@@ -149,6 +160,10 @@ const styles = StyleSheet.create({
 
 function SectionTitle(text) {
   return e(Text, { style: styles.sectionTitle }, text)
+}
+
+function SubSectionTitle(text) {
+  return e(Text, { style: styles.subSectionTitle }, text)
 }
 
 function BulletList(items) {
@@ -375,6 +390,10 @@ export function buildResumeDocument(data, lang) {
         View,
         { break: true },
         SectionTitle(labels.careerHistory),
+        SubSectionTitle(labels.techLead),
+        BulletList(data.additional.dossier.techLead[lang]),
+        SubSectionTitle(labels.aiUsage),
+        BulletList(data.additional.dossier.aiUsage[lang]),
         CareerHistory(data.additional.careerHistory, lang, labels)
       ),
 
