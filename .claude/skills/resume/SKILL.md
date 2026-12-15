@@ -76,11 +76,18 @@ So each entry is short and concrete (`resume.test.js` checks the limits):
 - **`projects`** (the _Projet_ line): the project's name and team size only ("ATLAS - 14 pers."),
   never a description, which belongs in the `context`. An entry with no `context` may keep a short
   description there. Several projects are separated by ";" (the label then turns plural).
-- **`context`**: one sentence on the project itself, without repeating its name (unless the entry has
-  several projects, so each is told apart): what the product does, for whom, its main
-  functional areas ("Plateforme industrielle de valorisation des données de capteurs, avec un volet
-  DataViz."). The team size is already on the _Projet_ line: don't repeat it. Leave it out rather
-  than guess: when an entry has no known context, list it in the hand-off as a question for the user.
+- **`context`**: one sentence on the project itself, up to 3 printed lines (320 characters at most,
+  which `resume.test.js` checks; check the line count in the PDF's extracted text), without repeating
+  its name (unless the entry has several projects, so each is told apart). Build it only from the
+  user's answers to four questions, tailored to the project: **what** the product does in business
+  terms, **for whom** (its users and clients), its **scale** (sites, users, volumes) and its
+  **stakes** (what made it critical or hard). Ask them, show the French and English sentence, and
+  apply it only after the user's yes. No number, user or client the user didn't give: a number they
+  aren't sure of is left out, not approximated, and a client is named only if it publishes the
+  relationship itself. The team size is already on the _Projet_ line: don't repeat it. Leave it out
+  rather than guess: when an entry has no known context, list it in the hand-off as a question for
+  the user. In French, put a non-breaking space (U+00A0) before ":" and ";" so they never start a
+  line.
 - **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): at most 5 lines, each on one printed
   line (95 characters at most, which `resume.test.js` checks; a line full of capitals or acronyms
   can still wrap below that, so check the PDF), the weightiest

@@ -104,7 +104,10 @@ describe('resume.json career history', () => {
   // Short lines a recruiter can scan: no objectives, at most 5
   // responsibilities that each fit on one printed line (about 95 characters at
   // the PDF's font size), no trailing period, no "J'ai" / "I"; at most 10
-  // tools; a one-sentence context.
+  // tools; a one-sentence context of at most 3 printed lines (CONTEXT_MAX
+  // characters; the longest, Deeplink's French, is 310 and the one accepted
+  // 4-line exception).
+  const CONTEXT_MAX = 320
   const entries = resume.additional.careerHistory.flatMap((entry) =>
     ['fr', 'en'].map((lang) => ({
       lang,
@@ -137,9 +140,10 @@ describe('resume.json career history', () => {
   )
 
   it.each(cases)(
-    '%s %s: the context is one sentence',
+    '%s %s: the context is one sentence of at most 320 characters',
     (_lang, _company, { block }) => {
       if (!block.context) return
+      expect(block.context.length).toBeLessThanOrEqual(CONTEXT_MAX)
       expect(block.context).toMatch(/[.]$/)
       expect(block.context.slice(0, -1)).not.toMatch(/[.!?] /)
     }
