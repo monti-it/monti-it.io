@@ -880,14 +880,12 @@
         "fr": [
           "Agents IA codant sous ma direction sur Tallyway (Somgec) et Ledgy (Monti IT)",
           "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt (Tallyway)",
-          "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)",
-          "Microsoft Copilot chez Clauger"
+          "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)"
         ],
         "en": [
           "AI agents coding under my direction on Tallyway (Somgec) and Ledgy (Monti IT)",
           "Document reading by Mistral (EU) only, tested against prompt injection (Tallyway)",
-          "Local read-only MCP server to query the data from Claude Code (Ledgy)",
-          "Microsoft Copilot at Clauger"
+          "Local read-only MCP server to query the data from Claude Code (Ledgy)"
         ]
       }
     }
