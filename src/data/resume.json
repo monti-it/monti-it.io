@@ -878,12 +878,12 @@
       },
       "aiUsage": {
         "fr": [
-          "Depuis 2026, agents IA codant sous ma direction : Clauger, HUB SAFE, Tallyway (Somgec), Ledgy (Monti IT)",
+          "Depuis 2026, agents IA codant sous ma direction : Clauger, HUB SAFE Training, Tallyway (Somgec), Ledgy (Monti IT)",
           "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt (Tallyway)",
           "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)"
         ],
         "en": [
-          "Since 2026, AI agents coding under my direction: Clauger, HUB SAFE, Tallyway (Somgec), Ledgy (Monti IT)",
+          "Since 2026, AI agents coding under my direction: Clauger, HUB SAFE Training, Tallyway (Somgec), Ledgy (Monti IT)",
           "Document reading by Mistral (EU) only, tested against prompt injection (Tallyway)",
           "Local read-only MCP server to query the data from Claude Code (Ledgy)"
         ]
