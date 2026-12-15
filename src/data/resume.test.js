@@ -145,6 +145,27 @@ describe('resume.json career history', () => {
     }
   )
 
+  // Team size: every entry shows it on its `projects` line ("- N pers." /
+  // "- N people"), unless it is marked `solo`, which never carries one.
+  const TEAM_SIZE = /- \d+ (pers\.|people|person)$/
+  const teamSizeCases = resume.additional.careerHistory.flatMap((entry) =>
+    ['fr', 'en'].map((lang) => [lang, entry.company, entry, entry[lang]])
+  )
+
+  it.each(teamSizeCases)(
+    '%s %s: shows a team size unless solo, and a solo entry shows none',
+    (_lang, _company, entry, block) => {
+      // Several projects share the size at the end ("ViaPatient ; Mocas - 14 pers.").
+      const lastProject = block.projects?.split(';').pop().trim() ?? ''
+      if (entry.solo) {
+        expect(entry.solo).toBe(true)
+        expect(block.projects ?? '').not.toMatch(/- \d+ (pers\.|people|person)/)
+      } else {
+        expect(lastProject).toMatch(TEAM_SIZE)
+      }
+    }
+  )
+
   it('mentions Terraform nowhere', () => {
     expect(JSON.stringify(resume)).not.toMatch(/terraform/i)
   })

@@ -146,6 +146,42 @@ describe('résumé PDF career history', () => {
   })
 })
 
+describe('résumé PDF dossier de compétences', () => {
+  it.each([
+    [
+      'fr',
+      [
+        'Dossier de compétences',
+        'Rôles de tech lead et de référent',
+        "Usage de l'IA"
+      ]
+    ],
+    ['en', ['Skills dossier', 'Tech lead and référent roles', 'AI usage']]
+  ])(
+    '%s: opens with the dossier, the tech lead roles, the AI usage, then the missions',
+    (lang, titles) => {
+      const text = renderedText(buildResumeDocument(resume, lang)).join('\n')
+      const firstMission = resume.additional.careerHistory[0].company
+
+      const positions = [
+        ...titles,
+        resume.additional.dossier.techLead[lang][0],
+        resume.additional.dossier.aiUsage[lang][0]
+      ].map((part) => text.indexOf(part))
+      expect(positions).not.toContain(-1)
+      expect(positions.slice(0, 3)).toEqual(
+        [...positions.slice(0, 3)].sort((a, b) => a - b)
+      )
+      const lastAiLine = resume.additional.dossier.aiUsage[lang].at(-1)
+      expect(text.indexOf(firstMission)).toBeGreaterThan(
+        text.indexOf(lastAiLine)
+      )
+      expect(text).not.toContain('Résumé de carrière')
+      expect(text).not.toContain('Career history')
+    }
+  )
+})
+
 describe('resume.json translations', () => {
   it('has English content for the additional block', () => {
     expect(frBlockOwners(resume.additional, 'additional')).not.toEqual([])
@@ -184,6 +220,9 @@ describe('résumé PDF language', () => {
       'Formation',
       'Langues',
       'Résumé de carrière',
+      'Dossier de compétences',
+      'Rôles de tech lead et de référent',
+      "Usage de l'IA",
       'Résultats',
       'Environnement',
       'Projet',

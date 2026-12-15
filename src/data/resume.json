@@ -253,6 +253,7 @@
       {
         "company": "HUB SAFE Training",
         "location": "Roissy (95)",
+        "solo": true,
         "environment": [
           ".Net",
           "React",
@@ -297,6 +298,7 @@
       {
         "company": "Somgec",
         "location": "Savigneux (01)",
+        "solo": true,
         "environment": [
           ".Net 10",
           "C#",
@@ -341,6 +343,7 @@
       {
         "company": "Monti IT",
         "location": "Ain (01)",
+        "solo": true,
         "environment": [
           ".Net 10",
           "C#",
@@ -402,7 +405,7 @@
           "sector": "froid industriel",
           "role": "Indépendant - ~5 ans",
           "projects": "MyClauger3E - 20 pers.",
-          "context": "Plateforme industrielle de valorisation des données de capteurs, avec un volet DataViz.",
+          "context": "Plateforme où clients, techniciens et équipes internes suivent environ 1 million de capteurs (pression, température, vitesse moteur, kWh) sur 50 000 équipements de 7 000 sites industriels, soit plusieurs Go par jour, pour prévenir les fuites de fluide frigorigène et les pannes et planifier la maintenance.",
           "tasks": [
             "Encadrement d'une partie de l'équipe et harmonisation des process de développement",
             "Évolution de l'architecture : journalisation, cache, IoC, authentification OpenID Connect",
@@ -416,7 +419,7 @@
           "sector": "industrial refrigeration",
           "role": "Freelance - ~5 years",
           "projects": "MyClauger3E - 20 people",
-          "context": "Industrial platform that turns sensor data into value, with a DataViz component.",
+          "context": "Platform where customers, technicians and internal teams monitor about 1 million sensors (pressure, temperature, motor speed, kWh) on 50,000 pieces of equipment across 7,000 industrial sites, several GB a day, to prevent refrigerant leaks and breakdowns and plan maintenance.",
           "tasks": [
             "Led part of the team and harmonized development processes",
             "Evolved the architecture: logging, caching, IoC, OpenID Connect authentication",
@@ -446,7 +449,7 @@
           "sector": "solution de télémédecine",
           "role": "Ingénieur d'études Econocom - 2 ans",
           "projects": "ViaPatient ; Mocas - 14 pers.",
-          "context": "Solution de télémédecine des Hospices Civils de Lyon, intégrée à la suite Easily.",
+          "context": "Solution de télémédecine qui met les patients en relation avec les Hospices Civils de Lyon pour un suivi médical plus rapide, intégrée au dossier patient informatisé Easily, utilisée par les patients et le personnel médical pour désengorger les services.",
           "tasks": [
             "Référent technique de la solution, en assistance technique puis en centre de services",
             "Intégration à 5 autres modules de la suite Easily",
@@ -460,7 +463,7 @@
           "sector": "telemedicine solution",
           "role": "Software engineer, Econocom - 2 years",
           "projects": "ViaPatient; Mocas - 14 people",
-          "context": "Telemedicine solution of the Hospices Civils de Lyon, integrated with the Easily suite.",
+          "context": "Telemedicine solution connecting patients with the Hospices Civils de Lyon for faster medical follow-up, integrated with the Easily electronic patient record and used by patients and medical staff to relieve hospital departments.",
           "tasks": [
             "Served as the solution's technical lead, under time-and-materials then in a service center",
             "Integrated with 5 other modules of the Easily suite",
@@ -520,7 +523,7 @@
           "sector": "solution de télémédecine",
           "role": "Ingénieur d'études - ~3 ans",
           "projects": "ITIS ; MIRIO - 37 pers.",
-          "context": "ITIS, solution de téléradiologie urgentiste de nuit, et MIRIO, solution d'oncologie : applications critiques hébergées en environnement HDS, à fortes contraintes de performance et de réactivité.",
+          "context": "ITIS, téléradiologie d'urgence de nuit où une centaine de radiologues interprètent à distance les examens d'une dizaine d'hôpitaux et cliniques sans radiologue de garde (200 dossiers par nuit, 20 min au plus pour un AVC), et MIRIO, études de cohortes en oncologie pour améliorer les thérapies, hébergés en HDS.",
           "tasks": [
             "Conception des évolutions demandées par les clients, maintenance de l'architecture",
             "Outils transverses : gestion documentaire (DMS), audit trail, internationalisation (i18n)",
@@ -533,7 +536,7 @@
           "sector": "telemedicine solution",
           "role": "Software engineer - ~3 years",
           "projects": "ITIS; MIRIO - 37 people",
-          "context": "ITIS, a night-time emergency teleradiology solution, and MIRIO, an oncology solution: critical applications hosted in an HDS environment, with strong performance and responsiveness constraints.",
+          "context": "ITIS, night-time emergency teleradiology where about a hundred radiologists remotely read the scans of about ten hospitals and clinics with no radiologist on call (200 cases a night, 20 min at most for a stroke), and MIRIO, oncology cohort studies to improve therapies, both HDS-hosted.",
           "tasks": [
             "Designed client-requested changes and maintained the architecture",
             "Built cross-cutting tools: document management (DMS), audit trail, internationalization (i18n)",
@@ -857,6 +860,34 @@
           "environment": ["IRONMAN internal application"]
         }
       }
-    ]
+    ],
+    "dossier": {
+      "techLead": {
+        "fr": [
+          "Chef d'équipe de 5 développeurs sur SIERRA (SNCF), 2010-2011",
+          "Chef d'équipe de 4 développeurs sur ATLAS (ACS/Xerox), 2013-2016",
+          "Référent technique de ViaPatient et Mocas (Hospices Civils de Lyon), 2020-2022",
+          "Encadrement d'une partie de l'équipe de 20 personnes de MyClauger3E (Clauger), 2022-2026"
+        ],
+        "en": [
+          "Team lead of 5 developers on SIERRA (SNCF), 2010-2011",
+          "Team lead of 4 developers on ATLAS (ACS/Xerox), 2013-2016",
+          "Technical référent on ViaPatient and Mocas (Hospices Civils de Lyon), 2020-2022",
+          "Led part of the 20-person MyClauger3E team (Clauger), 2022-2026"
+        ]
+      },
+      "aiUsage": {
+        "fr": [
+          "Agents IA codant sous ma direction sur Tallyway (Somgec) et Ledgy (Monti IT)",
+          "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt (Tallyway)",
+          "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code (Ledgy)"
+        ],
+        "en": [
+          "AI agents coding under my direction on Tallyway (Somgec) and Ledgy (Monti IT)",
+          "Document reading by Mistral (EU) only, tested against prompt injection (Tallyway)",
+          "Local read-only MCP server to query the data from Claude Code (Ledgy)"
+        ]
+      }
+    }
   }
 }
