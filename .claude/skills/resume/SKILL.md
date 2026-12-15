@@ -76,10 +76,13 @@ So each entry is short and concrete (`resume.test.js` checks the limits):
 - **`projects`** (the _Projet_ line): the project's name and team size only ("ATLAS - 14 pers."),
   never a description, which belongs in the `context`. An entry with no `context` may keep a short
   description there. Several projects are separated by ";" (the label then turns plural).
-- **`context`**: one sentence on the project itself, up to 3 printed lines (320 characters at most,
-  which `resume.test.js` checks; check the line count in the PDF's extracted text), without repeating
-  its name (unless the entry has several projects, so each is told apart). Build it only from the
-  user's answers to four questions, tailored to the project: **what** the product does in business
+- **`context`**: one sentence on the project itself, up to 3 printed lines for every entry (320
+  characters at most, which `resume.test.js` checks; check the line count in the PDF's extracted
+  text). The one accepted exception is Deeplink's French context, at 4 lines: leave it as it is. Don't
+  repeat
+  the project's name (unless the entry has several projects, so each is told apart). Build it from
+  the user's answers to four questions, tailored to the project (with `from <repo>`, the repo gives a
+  draft that the answers complete): **what** the product does in business
   terms, **for whom** (its users and clients), its **scale** (sites, users, volumes) and its
   **stakes** (what made it critical or hard). Ask them, show the French and English sentence, and
   apply it only after the user's yes. No number, user or client the user didn't give: a number they

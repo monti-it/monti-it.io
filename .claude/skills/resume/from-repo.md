@@ -52,8 +52,8 @@ file instead (see _Input: a brief file_).
 Skim, don't audit. Read in this order and stop when you have enough to describe the work. For a
 GitHub repo, the commands are in _Reading through gh_ below.
 
-1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for, who uses it, and its
-   main functional areas (for the context).
+1. `README*`, `CLAUDE.md`, `AGENTS.md`, `docs/` index: what the app is for and who uses it (for the
+   context's draft; its scale and stakes come from the user).
 2. Manifests, for the stack: `*.csproj`, `Directory.Packages.props`, `package.json`, `pyproject.toml`,
    `Dockerfile`, `k8s/`, `.github/workflows/`, IaC files. Use framework and platform names, not
    every package.
@@ -88,11 +88,12 @@ Read manifests and docs one file at a time with `contents`. Don't download the w
 
 ## 2. Write the context
 
-From the README, the docs and the module or feature layout, write the `context` in French and English,
-following _Writing rules_ in SKILL.md: one sentence of up to 3 printed lines on what the product
-does, for whom, its scale and its stakes. The repo usually shows only the first: put the four
-questions (what / for whom / scale / stakes) to the user in the brief's questions, and leave out what
-they don't answer. Describe the project, not the user's work (that's
+From the README, the docs and the module or feature layout, draft the `context` in French and
+English, following _Writing rules_ in SKILL.md: one sentence of up to 3 printed lines on what the
+product does, for whom, its scale and its stakes. The draft is only a proposal: the repo usually
+shows only the first two, so put the four questions (what / for whom / scale / stakes) to the user in
+the brief's questions, complete the draft with their answers, and leave out what they don't answer.
+Nothing in it is applied without the user's yes. Describe the project, not the user's work (that's
 the claims). A constraint that shaped it (confidentiality, compliance, self-hosting) goes here or in
 the claim that met it; there is no separate objectives field. Keep its evidence. When the entry already
 has a `context`, propose the rewrite only if the repo shows the scope has changed.
