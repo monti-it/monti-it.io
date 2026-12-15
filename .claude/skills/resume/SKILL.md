@@ -56,7 +56,7 @@ One PDF holds two documents. Page 1 is the CV (profile, skills, notable experien
 Langues) and must hold all of it: that is the only length limit. Page 2 onwards is the _Dossier de
 compétences_ / _Skills dossier_, in this order:
 
-1. _Rôles de tech lead et de référent_ / _Tech lead and référent roles_: `additional.dossier.techLead`
+1. _Rôles de Tech Lead_ / _Tech Lead roles_: `additional.dossier.techLead`
    (`fr`/`en` lists), one line per role (team lead, technical référent, part of a team led).
 2. _Usage de l'IA_ / _AI usage_: `additional.dossier.aiUsage`, one line per use (agents, LLM, MCP,
    guardrails, assistants).
