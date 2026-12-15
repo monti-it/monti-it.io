@@ -81,7 +81,7 @@
       "fr": {
         "period": "2007 – 2011",
         "sector": "Trafic ferroviaire",
-        "description": "Développement d'applications critiques n-tiers, intégration des flux de données, coordination technique d'équipe.",
+        "description": "Conception et développement des applications SNCF qui planifient, pour toute la France, l'occupation des rails par les trains TER (SIERRA) et TGV (CONCERTO), avec pour enjeu la meilleure optimisation possible : applications critiques n-tiers, flux d'entrée (transformations algorithmiques, synchronisation des données), intégration d'un outil de calcul de trajet, puis encadrement de 5 développeurs comme chef d'équipe et architecte.",
         "results": [
           "Amélioration de la planification de l'occupation des rails"
         ]
@@ -89,7 +89,7 @@
       "en": {
         "period": "2007 – 2011",
         "sector": "Rail traffic",
-        "description": "Development of critical n-tier applications, data flow integration, technical team coordination.",
+        "description": "Design and development of the SNCF applications that plan, nationwide, how TER (SIERRA) and TGV (CONCERTO) trains use the tracks, the challenge being the best possible optimisation: critical n-tier applications, input data flows (algorithmic transformations, data synchronisation), integration of a route calculation tool, then leading 5 developers as team lead and architect.",
         "results": ["Improved rail occupancy planning"]
       }
     }
