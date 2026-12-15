@@ -393,7 +393,11 @@ export function buildResumeDocument(data, lang) {
         SubSectionTitle(labels.techLead),
         BulletList(data.additional.dossier.techLead[lang]),
         SubSectionTitle(labels.aiUsage),
-        BulletList(data.additional.dossier.aiUsage[lang]),
+        e(
+          View,
+          { style: { marginBottom: 10 } },
+          BulletList(data.additional.dossier.aiUsage[lang])
+        ),
         CareerHistory(data.additional.careerHistory, lang, labels)
       ),
 
