@@ -271,7 +271,7 @@
           "sector": "formation professionnelle (sûreté aéroportuaire)",
           "role": "Indépendant",
           "projects": "hubsafetraining.fr",
-          "context": "Site catalogue des formations en sûreté aéroportuaire de HUB SAFE Training : formations, sessions et places disponibles, demande de devis, puis paiement en ligne.",
+          "context": "Site catalogue des formations en sûreté aéroportuaire de HUB SAFE Training : une trentaine de formations certifiantes pour le personnel aéroportuaire et navigant, sur une dizaine de sites ou en e-learning, avec prise de contact et de rendez-vous pour les sociétés.",
           "tasks": [
             "Audit de sécurité à la reprise et remédiation du site WordPress existant",
             "Préproduction alimentée de données anonymisées, vérifiées par script, sans envoi de mail",
@@ -285,7 +285,7 @@
           "sector": "professional training (aviation security)",
           "role": "Freelance",
           "projects": "hubsafetraining.fr",
-          "context": "HUB SAFE Training's aviation-security course catalogue website: courses, sessions and available seats, quote requests, then online payment.",
+          "context": "HUB SAFE Training's aviation-security course catalogue website: about thirty certification courses for airport staff and flight crew, on about ten training sites or by e-learning, with contact and appointment booking for companies.",
           "tasks": [
             "Audited and remediated the security of the existing WordPress site at takeover",
             "Preproduction loaded with anonymised data checked by script, with outgoing mail blocked",
