@@ -78,9 +78,9 @@ So each entry is short and concrete (`resume.test.js` checks the limits):
   description there. Several projects are separated by ";" (the label then turns plural).
 - **`context`**: one sentence on the project itself, up to 3 printed lines for every entry (320
   characters at most, which `resume.test.js` checks; check the line count in the PDF's extracted
-  text). The one accepted exception is Deeplink's French context, at 4 lines: leave it as it is. Don't
-  repeat
-  the project's name (unless the entry has several projects, so each is told apart). Build it from
+  text). The one accepted exception is Deeplink's French context, at 4 lines: leave it as it is. These
+  counts assume words wrap whole: `scripts/resume-pdf/document.js` turns automatic hyphenation off,
+  so turning it back on means counting every context's lines again. Don't repeat the project's name (unless the entry has several projects, so each is told apart). Build it from
   the user's answers to four questions, tailored to the project (with `from <repo>`, the repo gives a
   draft that the answers complete): **what** the product does in business
   terms, **for whom** (its users and clients), its **scale** (sites, users, volumes) and its
