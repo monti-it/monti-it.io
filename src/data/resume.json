@@ -361,7 +361,7 @@
           "sector": "édition de logiciel",
           "role": "Indépendant",
           "projects": "Ledgy",
-          "context": "Outil de gestion auto-hébergé de mon activité, en usage personnel avant sa publication : CRA mensuel du client, documents comptables (récapitulatif des notes de frais…) et projections financières ; vitrine d'une approche sécurisée dès la conception, interrogeable depuis Claude Code (MCP).",
+          "context": "Outil de gestion auto-hébergé de mon activité, en usage personnel avant sa publication : CRA mensuel du client, documents comptables et projections financières ; vitrine d'une approche sécurisée dès la conception, interrogeable depuis Claude Code (MCP).",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, TDD, CQRS-lite), codée par des agents IA sous ma direction",
             "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit",
