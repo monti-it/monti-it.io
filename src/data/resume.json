@@ -375,7 +375,7 @@
           "sector": "software publishing",
           "role": "Freelance",
           "projects": "Ledgy",
-          "context": "Self-hosted business tool for my consulting work, in personal use ahead of its release: the client's monthly activity report, accounting documents (monthly expense claim summary…) and financial projections; a showcase of a secure-by-design approach, queryable from Claude Code over MCP.",
+          "context": "Self-hosted business tool for my consulting work, in personal use ahead of its release: the client's monthly activity report, accounting documents and financial projections; a showcase of a secure-by-design approach, queryable from Claude Code over MCP.",
           "tasks": [
             "Designed the .Net 10 API (DDD, TDD, CQRS-lite), coded by AI agents under my direction",
             "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log",
