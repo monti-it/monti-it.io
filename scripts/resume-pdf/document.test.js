@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
-import { renderToBuffer } from '@react-pdf/renderer'
+import { Font, renderToBuffer } from '@react-pdf/renderer'
 import { buildResumeDocument } from './document.js'
 
 const resume = JSON.parse(
@@ -240,5 +240,14 @@ describe('résumé PDF language', () => {
 
   it('rejects an unknown language', () => {
     expect(() => buildResumeDocument(resume, 'de')).toThrow(/de/)
+  })
+})
+
+describe('résumé PDF hyphenation', () => {
+  it('does not hyphenate words: each is a single part', () => {
+    const hyphenate = Font.getHyphenationCallback()
+    expect(hyphenate).toBeTypeOf('function')
+    expect(hyphenate('stabilisation')).toEqual(['stabilisation'])
+    expect(hyphenate('teleradiology')).toEqual(['teleradiology'])
   })
 })

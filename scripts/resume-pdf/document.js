@@ -5,10 +5,15 @@ import {
   Text,
   View,
   Link,
-  StyleSheet
+  StyleSheet,
+  Font
 } from '@react-pdf/renderer'
 
 const e = React.createElement
+
+// No automatic hyphenation: the default (English rules) splits words at odd
+// places in both languages ("stabilisa-tion", "Kuber-netes")
+Font.registerHyphenationCallback((word) => [word])
 
 // Palette derived from the site tokens in src/index.scss. The site is dark, but
 // this is print: navy is used for the header band and headings, body text stays
