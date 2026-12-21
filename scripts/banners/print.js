@@ -70,8 +70,12 @@ const paragraph = (measure, x, y, s, size, fill, maxWidth, opts = {}) => {
   return { svg, bottom: y + (lines.length - 1) * size * leading }
 }
 
+// Lighter tile with a gold outline: the plain NAVY tile disappears on the
+// card's navy background, and print flattens close dark shades further.
+const PRINT_TILE = '#2e3d80'
+
 const lockup = (x, y, markSize, px) =>
-  `${mark(x, y, markSize)}
+  `${mark(x, y, markSize, { tile: PRINT_TILE, stroke: GOLD })}
 ${pixelText('MONTI IT', x + markSize * 1.25, y + (markSize - 7 * px) / 2, px, GOLD)}`
 
 const lockupWidth = (markSize, px) =>
@@ -147,7 +151,7 @@ export const businessCardFront = ({ title }, measure) => {
   return page(
     CARD_W,
     CARD_H,
-    `${peaks(48, 22, 0.42, 0.07)}
+    `${peaks(48, 22, 0.42, 0.18)}
 ${lockup(x, y, markSize, px)}
 <rect x="${x}" y="${y + markSize + 4}" width="${ruleW}" height="0.35" fill="${GOLD}" opacity="0.6"/>
 <g transform="translate(0 ${y + markSize + 10})">${lines}</g>`

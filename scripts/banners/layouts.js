@@ -37,9 +37,11 @@ export const pixelText = (text, x, y, px, fill) => {
 export const escapeXml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-export const mark = (x, y, size) =>
+// `tile`/`stroke` override the tile's look where it sits on a navy background
+// (print), where the plain NAVY tile would vanish.
+export const mark = (x, y, size, { tile = NAVY, stroke } = {}) =>
   `<g transform="translate(${x} ${y}) scale(${size / 64})">` +
-  `<rect x="2" y="2" width="60" height="60" rx="14" fill="${NAVY}"/>` +
+  `<rect x="2" y="2" width="60" height="60" rx="14" fill="${tile}"${stroke ? ` stroke="${stroke}" stroke-width="1.5"` : ''}/>` +
   `<path d="M14 47 L23 20 L32 35 L41 20 L50 47 Z" fill="${GOLD}"/></g>`
 
 const peaks = (x, y, scale, opacity) =>
