@@ -22,29 +22,33 @@ describe('role title', () => {
     [
       'fr',
       'header.eyebrow',
-      'Développeur .Net senior · Software Craftsmanship · IA · AppSec'
+      'Ingénieur logiciel .Net senior · Software Craftsmanship · IA · AppSec'
     ],
     [
       'en',
       'header.eyebrow',
-      'Senior .Net developer · Software Craftsmanship · AI · AppSec'
+      'Senior .Net software engineer · Software Craftsmanship · AI · AppSec'
     ],
     [
       'fr',
       'seo.home.title',
-      'Développeur .Net senior freelance · Software Craftsmanship, IA & AppSec'
+      'Ingénieur logiciel .Net senior freelance · Software Craftsmanship, IA & AppSec'
     ],
     [
       'en',
       'seo.home.title',
-      'Senior .Net freelance developer · Software Craftsmanship, AI & AppSec'
+      'Senior .Net freelance software engineer · Software Craftsmanship, AI & AppSec'
     ],
     [
       'fr',
       'legalNotice.bannerAlt',
-      'Monti IT, développeur .Net senior freelance'
+      'Monti IT, ingénieur logiciel .Net senior freelance'
     ],
-    ['en', 'legalNotice.bannerAlt', 'Monti IT, senior freelance .Net developer']
+    [
+      'en',
+      'legalNotice.bannerAlt',
+      'Monti IT, senior freelance .Net software engineer'
+    ]
   ])('%s %s reads the role title', (lang, key, expected) => {
     const value = key
       .split('.')
@@ -53,8 +57,8 @@ describe('role title', () => {
   })
 
   it.each([
-    ['fr', 'Christophe Monti, développeur .Net senior : '],
-    ['en', 'Christophe Monti, senior .Net developer: ']
+    ['fr', 'Christophe Monti, ingénieur logiciel .Net senior : '],
+    ['en', 'Christophe Monti, senior .Net software engineer: ']
   ])('%s seo.resume.description starts with the role title', (lang, start) => {
     expect(translations[lang].seo.resume.description.startsWith(start)).toBe(
       true
@@ -63,7 +67,7 @@ describe('role title', () => {
 
   it('résumé title reads the role title', () => {
     expect(resume.title).toBe(
-      'Senior .Net Developer · Software Craftsmanship · AI · AppSec | Freelance'
+      'Senior .Net Software Engineer · Software Craftsmanship · AI · AppSec | Freelance'
     )
   })
 
@@ -73,7 +77,7 @@ describe('role title', () => {
       'utf8'
     )
     const expected =
-      'Développeur .Net senior freelance · Software Craftsmanship, IA &amp; AppSec | Monti IT'
+      'Ingénieur logiciel .Net senior freelance · Software Craftsmanship, IA &amp; AppSec | Monti IT'
     expect(
       html.match(/<title>\s*([^<]*?)\s*<\/title>/)[1].replace(/\s+/g, ' ')
     ).toBe(expected)
@@ -102,5 +106,21 @@ describe('".Net" spelling', () => {
       standaloneDotNet.test(text)
     )
     expect(offenders).toEqual([])
+  })
+})
+
+describe('"développeur .Net" search keyword', () => {
+  it.each([
+    ['fr', 'Développeur .Net'],
+    ['en', '.Net developer']
+  ])('%s seo.home.description keeps %s', (lang, keyword) => {
+    expect(translations[lang].seo.home.description).toContain(keyword)
+  })
+
+  it.each([
+    ['fr', 'Développeur .Net FullStack senior'],
+    ['en', 'Senior .Net FullStack developer']
+  ])('%s résumé profile keeps %s', (lang, keyword) => {
+    expect(resume.profile[lang]).toContain(keyword)
   })
 })

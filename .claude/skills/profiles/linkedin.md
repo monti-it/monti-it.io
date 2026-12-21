@@ -4,7 +4,8 @@ The LinkedIn profile, linked from the footer.
 
 - **Audience**: recruiters and ESNs searching LinkedIn for a senior .Net profile, then clients who read
   the profile after a referral. Search keywords and a readable career story both matter.
-- **Emphasize**: "Développeur .Net senior" up front for search, the AI-agents way of working and the
+- **Emphasize**: "Ingénieur logiciel .Net senior" in the Headline, "Développeur .Net" early in the
+  About for search, the AI-agents way of working and the
   application-security direction in the About, and the career story through the Experience entries.
 - **Language**: French by default (LinkedIn's primary profile). English when asked (LinkedIn's
   secondary-language profile). Both when asked for both: print all French sections, then all English
