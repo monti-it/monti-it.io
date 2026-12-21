@@ -24,7 +24,8 @@ export const translations = {
       rights: 'Tous droits réservés.'
     },
     header: {
-      eyebrow: 'Développeur .Net senior · Software Craftsmanship · IA · AppSec',
+      eyebrow:
+        'Ingénieur logiciel .Net senior · Software Craftsmanship · IA · AppSec',
       title: 'Du logiciel .Net solide et sûr, fait pour durer',
       lead: 'Votre application .Net modernisée, sans rien céder sur la qualité : architecture robuste, code testé, failles fermées avant la prod. Des agents IA écrivent le code sous ma direction, et 21 ans de .Net me permettent de le juger avec un œil de sécurité.',
       ctaMore: 'En savoir plus',
@@ -483,7 +484,7 @@ export const translations = {
       eyebrow: 'Informations légales',
       title: 'Mentions légales',
       bindingNote: '',
-      bannerAlt: 'Monti IT, développeur .Net senior freelance',
+      bannerAlt: 'Monti IT, ingénieur logiciel .Net senior freelance',
       sections: {
         publisher: {
           title: 'Éditeur du site',
@@ -637,9 +638,9 @@ export const translations = {
     seo: {
       home: {
         title:
-          'Développeur .Net senior freelance · Software Craftsmanship, IA & AppSec',
+          'Ingénieur logiciel .Net senior freelance · Software Craftsmanship, IA & AppSec',
         description:
-          '21 ans de .Net : des agents IA écrivent le code sous ma direction, je le relis avec un œil de sécurité. Missions ou forfait.'
+          'Développeur .Net depuis 21 ans : des agents IA écrivent le code sous ma direction, je le relis avec un œil de sécurité. Missions ou forfait.'
       },
       expertise: {
         title: 'Expertise & Leadership technique',
@@ -683,7 +684,7 @@ export const translations = {
       resume: {
         title: 'Résumé de carrière',
         description:
-          "Christophe Monti, développeur .Net senior : modernisation d'applications .Net critiques avec l'IA, sans céder sur la qualité ni la sécurité applicative. Parcours et expériences."
+          "Christophe Monti, ingénieur logiciel .Net senior : modernisation d'applications .Net critiques avec l'IA, sans céder sur la qualité ni la sécurité applicative. Parcours et expériences."
       },
       notFound: {
         title: 'Page introuvable',
@@ -770,7 +771,8 @@ export const translations = {
       rights: 'All rights reserved.'
     },
     header: {
-      eyebrow: 'Senior .Net developer · Software Craftsmanship · AI · AppSec',
+      eyebrow:
+        'Senior .Net software engineer · Software Craftsmanship · AI · AppSec',
       title: 'Solid, secure .Net software, built to last',
       lead: 'Your .Net application modernized with no compromise on quality: robust architecture, tested code, vulnerabilities closed before production. AI agents write the code under my direction, and 21 years of .Net let me judge it with a security mindset.',
       ctaMore: 'Learn more',
@@ -1223,7 +1225,7 @@ export const translations = {
       title: 'Legal notice',
       bindingNote:
         'This English version is provided for convenience. The French version (mentions légales) is the legally binding one.',
-      bannerAlt: 'Monti IT, senior freelance .Net developer',
+      bannerAlt: 'Monti IT, senior freelance .Net software engineer',
       sections: {
         publisher: {
           title: 'Publisher',
@@ -1379,9 +1381,9 @@ export const translations = {
     seo: {
       home: {
         title:
-          'Senior .Net freelance developer · Software Craftsmanship, AI & AppSec',
+          'Senior .Net freelance software engineer · Software Craftsmanship, AI & AppSec',
         description:
-          '21 years of .Net: AI agents write the code under my direction, and I review it with a security mindset. Engagements or fixed-price.'
+          'A .Net developer for 21 years: AI agents write the code under my direction, and I review it with a security mindset. Engagements or fixed-price.'
       },
       expertise: {
         title: 'Expertise & Technical Leadership',
@@ -1425,7 +1427,7 @@ export const translations = {
       resume: {
         title: 'Career résumé',
         description:
-          'Christophe Monti, senior .Net developer: modernizing critical .Net applications with AI, with no compromise on quality or application security. Background and experience.'
+          'Christophe Monti, senior .Net software engineer: modernizing critical .Net applications with AI, with no compromise on quality or application security. Background and experience.'
       },
       notFound: {
         title: 'Page not found',

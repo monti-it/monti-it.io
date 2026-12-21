@@ -88,6 +88,8 @@ rewrite the rest from the sources, and list what you dropped or changed as outda
 
 - a years count other than the current year minus 2005;
 - ".NET" in capitals outside "ASP.NET";
+- "Développeur" / "developer" as the title in the headline field (now "Ingénieur logiciel .Net
+  senior" / "Senior .Net software engineer");
 - "FullStack" anywhere but once in the long-form field;
 - no mention of AI agents or of application security;
 - anything breaking a wording rule below, or a fact no source file backs.
@@ -96,8 +98,13 @@ The pasted text is input only: this still prints, never writes.
 
 ### Wording rules (positioning, decided in #70), for every platform
 
-- Keep **"Développeur .Net senior"** (EN: "Senior .Net developer") visible, in the headline field and
-  early in the long-form field, so recruiter and client searches on .Net find the profile.
+- Title the headline field **"Ingénieur logiciel .Net senior"** (EN: "Senior .Net software engineer"),
+  as `header.eyebrow` does (#208): the work is engineering (AI agents write the code, Christophe
+  frames, reviews and owns it), not development.
+- Keep **"Développeur .Net"** (EN: ".Net developer") as a search keyword, early in the long-form field
+  only ("Développeur .Net FullStack senior" / "Senior .Net FullStack developer", from `resume.json`
+  `profile`), so recruiter and ESN searches on "développeur .Net" still find the profile. Never in the
+  headline field.
 - Follow it with **"Software Craftsmanship"** in the headline field, as `header.eyebrow` does, in
   English in both languages (it's the term French clients search for too).
 - Say **"FullStack"** once in the long-form field, as a search keyword ("Développeur .Net FullStack

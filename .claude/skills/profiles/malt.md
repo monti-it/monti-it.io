@@ -34,7 +34,7 @@ it here.
 
 ## Content
 
-- **Profile title**: "Développeur .Net senior" (EN: "Senior .Net developer") plus what a client hires
+- **Profile title**: "Ingénieur logiciel .Net senior" (EN: "Senior .Net software engineer") plus what a client hires
   the user for, from `header.eyebrow` and `header.title` ("AppSec" as the short label). Keep it short
   enough to read in a search result list.
 - **Description**: plain text unless the form shows formatting, short paragraphs and `•` bullets, in

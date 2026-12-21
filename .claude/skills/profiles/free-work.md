@@ -27,7 +27,7 @@ it here.
 
 ## Content
 
-- **Title**: "Développeur .Net senior" (EN: "Senior .Net developer") and the rest of `header.eyebrow`
+- **Title**: "Ingénieur logiciel .Net senior" (EN: "Senior .Net software engineer") and the rest of `header.eyebrow`
   ("AppSec" as the short label). A job title a recruiter would search, not a slogan.
 - **Skills**: a keyword list, one per line, most searched first: .Net, C#, ASP.NET Core and the other
   back-end names, then AppSec / application security, DevSecOps, CI/CD, the cloud and front-end

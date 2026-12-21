@@ -7,7 +7,7 @@ with the client and the user invoices Le Hibou.
   companies and public bodies. Mostly CV-driven: they read the title and skills, then the uploaded CV.
 - **Emphasize**: application security. Large, regulated clients care about secure development, so
   put the AppSec angle (secure development, DevSecOps, OWASP practices, as far as the sources back
-  them) right after "Développeur .Net senior", plus the critical sectors from
+  them) right after "Ingénieur logiciel .Net senior", plus the critical sectors from
   `experience.items.<key>.sector`. Security stays an approach, not a title (see the wording rules).
 - **Language**: French by default. English when asked.
 - **Sections**: Title, Summary and Skills by default, then the CV reminder. Only the named section(s)
@@ -29,7 +29,7 @@ it here.
 
 ## Content
 
-- **Title**: "Développeur .Net senior" (EN: "Senior .Net developer") and the rest of `header.eyebrow`,
+- **Title**: "Ingénieur logiciel .Net senior" (EN: "Senior .Net software engineer") and the rest of `header.eyebrow`,
   with "AppSec" as the short label.
 - **Skills**: a keyword list, one per line: .Net, C#, ASP.NET Core and the other back-end names, then
   the security names (AppSec / application security, DevSecOps, OWASP Top 10 where the sources have
