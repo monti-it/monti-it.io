@@ -17,7 +17,7 @@ function AgenticCaseStudy() {
     <section className="section">
       <div className="section-header">
         <p className="eyebrow">{t('agenticCaseStudy.eyebrow')}</p>
-        <h1>{t('agenticCaseStudy.title')}</h1>
+        <h2>{t('agenticCaseStudy.title')}</h2>
         <p className="muted">{t('agenticCaseStudy.subtitle')}</p>
       </div>
       <p className="lead">{t('agenticCaseStudy.intro')}</p>

@@ -1,6 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { translations } from './translations'
 
+const NOT_RAG = {
+  fr: /(non|pas de) (un )?RAG/,
+  en: /(not a|no) RAG/
+}
+
+const WHY = {
+  fr: /similarit/,
+  en: /similarity/
+}
+
 const KEYS = [
   'contexte',
   'decision',
@@ -26,7 +36,9 @@ describe.each(['fr', 'en'])('agenticCaseStudy (%s)', (lang) => {
     expect(study.title).not.toMatch(/\b(IA|AI)\b/i)
   })
 
-  it('names RAG in the decision card and says it was not used', () => {
-    expect(study.items.decision.description).toMatch(/RAG/)
+  it('names RAG in the decision card and says it was not used, and why', () => {
+    const { description } = study.items.decision
+    expect(description).toMatch(NOT_RAG[lang])
+    expect(description).toMatch(WHY[lang])
   })
 })

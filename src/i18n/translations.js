@@ -480,7 +480,7 @@ export const translations = {
       title:
         'Un assistant qui lit mes comptes de consultant, sans pouvoir y écrire',
       subtitle:
-        'Un exemple concret tiré de io.m3i.ledgy, mon application de suivi du temps, des notes de frais et des revenus : un serveur MCP en lecture seule, avec des garde-fous posés avant la fonctionnalité.',
+        'Un exemple concret tiré de io.m3i.ledgy, mon application de suivi du temps, des notes de frais et des revenus : un serveur MCP en lecture seule, encadré par des garde-fous écrits avant toute fonctionnalité d’IA, puis resserrés après un audit.',
       intro:
         'Donner à un assistant l’accès à des données financières ne se décide pas au feeling. Voici comment j’ai cadré celui de mon propre outil, avec les mêmes exigences que sur une mission cliente.',
       items: {
@@ -516,8 +516,8 @@ export const translations = {
         enseignement: {
           title: 'L’enseignement',
           description:
-            'Écrire les garde-fous avant la fonctionnalité qu’ils protègent, puis laisser le modèle lire des chiffres que le domaine a calculés, sans jamais les calculer lui-même : c’est la méthode que j’applique pour cadrer des agents dans votre code.',
-          highlights: ['Garde-fous d’abord', 'Le domaine calcule']
+            'Écrire les garde-fous avant la première fonctionnalité d’IA, puis auditer ce qui est livré : c’est l’audit qui a montré qu’un réglage de connexion ne suffisait pas, et qui a imposé un rôle en lecture seule. Et faire renvoyer par les outils des chiffres que le domaine a déjà calculés, plutôt que de les laisser calculer par le modèle : c’est la méthode que j’applique pour cadrer des agents dans votre code.',
+          highlights: ['Garde-fous d’abord', 'Audit', 'Le domaine calcule']
         }
       }
     },
@@ -1266,7 +1266,7 @@ export const translations = {
       title:
         'An assistant that reads my consultant books, with no way to write to them',
       subtitle:
-        'A concrete example from io.m3i.ledgy, my app for time, expenses and income: a read-only MCP server, with guardrails written before the feature.',
+        'A concrete example from io.m3i.ledgy, my app for time, expenses and income: a read-only MCP server, framed by guardrails written before any AI feature, then tightened after an audit.',
       intro:
         'Giving an assistant access to financial data is not a gut-feeling call. Here is how I framed it for my own tool, with the same standards as on a client engagement.',
       items: {
@@ -1302,8 +1302,8 @@ export const translations = {
         enseignement: {
           title: 'The takeaway',
           description:
-            'Write the guardrails before the feature they protect, then let the model read numbers the domain computed and never compute them itself: it is the method I apply to frame agents in your code.',
-          highlights: ['Guardrails first', 'The domain computes']
+            'Write the guardrails before the first AI feature, then audit what ships: the audit showed a connection setting wasn’t enough and led to a read-only role. And have the tools return numbers the domain already computed, rather than letting the model compute them: it is the method I apply to frame agents in your code.',
+          highlights: ['Guardrails first', 'Audit', 'The domain computes']
         }
       }
     },
