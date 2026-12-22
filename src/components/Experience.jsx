@@ -42,7 +42,7 @@ const experienceMeta = [
       '.Net 4.7',
       'ASP.Net MVC',
       'SQL Server',
-      'Git',
+      'Azure DevOps',
       'OWASP',
       'TDD',
       'CQRS'
