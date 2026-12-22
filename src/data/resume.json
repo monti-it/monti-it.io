@@ -55,7 +55,7 @@
         "ASP.NET MVC",
         "SQL Server",
         "JavaScript",
-        "Git",
+        "Azure DevOps",
         "OWASP",
         "TDD",
         "CQRS"
@@ -276,7 +276,7 @@
           "tasks": [
             "Audit de sécurité à la reprise et remédiation du site WordPress existant",
             "Préproduction alimentée de données anonymisées, vérifiées par script, sans envoi de mail",
-            "Sauvegardes hors site chiffrées (S3 avec Object Lock), restauration scriptée et vérifiée",
+            "Mise en production et MCO : sauvegardes chiffrées hors site (S3 Object Lock) vérifiées",
             "Cadrage de la refonte .Net / React / PostgreSQL par un ADR, en préservant SEO et RGPD",
             "Suivi du temps et rapport mensuel au client générés par un skill Claude Code"
           ],
@@ -288,7 +288,8 @@
             "Code versionné sans aucun secret",
             "Sauvegardes : rétention 30 jours / 3 mois / 12 mois, alerte en cas d'échec",
             "ADR de la refonte comparant les options : effort, maintenance, licences, paiement",
-            "Inventaire fonctionnel et SEO, règle de conservation des données personnelles (RGPD)"
+            "Inventaire fonctionnel et SEO, règle de conservation des données personnelles (RGPD)",
+            "Restauration des sauvegardes scriptée"
           ]
         },
         "en": {
@@ -300,7 +301,7 @@
           "tasks": [
             "Audited and remediated the security of the existing WordPress site at takeover",
             "Preproduction loaded with anonymised data checked by script, with outgoing mail blocked",
-            "Set up encrypted off-site backups (S3 with Object Lock) with a scripted, verified restore",
+            "Ran production with encrypted off-site backups (S3 Object Lock) and a verified restore",
             "Scoped the .Net / React / PostgreSQL redesign in an ADR, preserving SEO and GDPR",
             "Generated time tracking and the monthly client report with a Claude Code skill"
           ],
@@ -312,7 +313,8 @@
             "Code versioned without any secret",
             "Backups: 30-day / 3-month / 12-month retention, failure alerts",
             "Redesign ADR comparing the options: effort, maintenance, licences, payment",
-            "Functional and SEO inventory, personal data retention rule (GDPR)"
+            "Functional and SEO inventory, personal data retention rule (GDPR)",
+            "Scripted backup restore"
           ]
         }
       },
@@ -363,7 +365,7 @@
             "Génération des lettres de mission depuis les modèles Word des cabinets (OpenXml)",
             "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt",
             "Identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire",
-            "Déploiement sur Kubernetes durci et sauvegardes PostgreSQL chiffrées avec test de restauration"
+            "Mise en production et MCO sur Kubernetes durci, sauvegardes PostgreSQL chiffrées et testées"
           ],
           "notes": [
             "Suite prévue : lettrage, rapprochement bancaire et imputation assistés par IA",
@@ -388,7 +390,7 @@
             "Built engagement agreement generation from each firm's Word templates (OpenXml)",
             "Limited document reading to Mistral (EU), tested against prompt injection",
             "Set up self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP",
-            "Deployed on hardened Kubernetes with encrypted PostgreSQL backups and a restore test"
+            "Ran production on hardened Kubernetes with encrypted, restore-tested PostgreSQL backups"
           ],
           "notes": [
             "Planned next: AI-assisted lettering, bank reconciliation and account allocation",
@@ -411,13 +413,13 @@
           ".Net 10",
           "C#",
           "ASP.Net Core",
-          "Entity Framework Core",
           "PostgreSQL",
           "React",
           "TypeScript",
           "Kubernetes",
           "GitHub Actions",
-          "Claude Code"
+          "Claude Code",
+          "OpenTelemetry"
         ],
         "secondarySkills": [
           "Vite",
@@ -425,14 +427,14 @@
           "xUnit",
           "NetArchTest",
           "Testcontainers",
-          "OpenTelemetry",
           "Docker",
           "kube-score",
           "NetworkPolicies",
           "DDD",
           "TDD",
           "CQRS-lite",
-          "MCP"
+          "MCP",
+          "Entity Framework Core"
         ],
         "fr": {
           "period": "depuis 06/2026",
@@ -442,7 +444,7 @@
           "context": "Outil de gestion auto-hébergé de mon activité, en usage personnel avant sa publication : CRA mensuel du client, documents comptables et projections financières ; vitrine d'une approche sécurisée dès la conception, interrogeable depuis Claude Code (MCP).",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, TDD, CQRS-lite), codée par des agents IA sous ma direction",
-            "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit",
+            "Mise en production et MCO sur Kubernetes durci derrière SSO, observabilité OpenTelemetry",
             "CI/CD DevSecOps : scans des secrets, des images, des manifestes Kubernetes et de l'API",
             "Sauvegardes chiffrées dont la restauration est testée automatiquement dans le CI",
             "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code"
@@ -455,7 +457,7 @@
             "Base de données durcie",
             "CI/CD : scans des manifestes Kubernetes par kube-score",
             "Garde-fous sur les risques IA posés avant toute fonctionnalité IA",
-            "Observabilité avec OpenTelemetry"
+            "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit"
           ]
         },
         "en": {
@@ -466,7 +468,7 @@
           "context": "Self-hosted business tool for my consulting work, in personal use ahead of its release: the client's monthly activity report, accounting documents and financial projections; a showcase of a secure-by-design approach, queryable from Claude Code over MCP.",
           "tasks": [
             "Designed the .Net 10 API (DDD, TDD, CQRS-lite), coded by AI agents under my direction",
-            "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log",
+            "Ran production on hardened Kubernetes behind SSO, with OpenTelemetry observability",
             "Built a DevSecOps CI/CD scanning secrets, images, Kubernetes manifests and the API",
             "Set up encrypted backups whose restore is tested automatically in CI",
             "Built a local read-only MCP server to query the data from Claude Code"
@@ -479,7 +481,7 @@
             "Database hardening",
             "CI/CD: Kubernetes manifest scans with kube-score",
             "AI risk guardrails set before any AI feature",
-            "Observability with OpenTelemetry"
+            "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log"
           ]
         }
       },
@@ -517,35 +519,38 @@
           "Scrum",
           "SQL Server 2017",
           "Visual Studio 2019",
-          "Windows 10"
+          "Windows 10",
+          "Services Windows"
         ],
         "fr": {
           "period": "03/2022 – 12/2026",
           "sector": "froid industriel",
-          "role": "Indépendant - ~5 ans",
+          "role": "Ingénieur logiciel .Net senior - Indépendant - ~5 ans",
           "projects": "MyClauger3E - 20 pers.",
           "context": "Plateforme où clients, techniciens et équipes internes suivent environ 1 million de capteurs (pression, température, vitesse moteur, kWh) sur 50 000 équipements de 7 000 sites industriels, soit plusieurs Go par jour, pour prévenir les fuites de fluide frigorigène et les pannes et planifier la maintenance.",
           "tasks": [
-            "Encadrement d'une partie de l'équipe et harmonisation des process de développement",
-            "Évolution de l'architecture : journalisation, cache, IoC, authentification OpenID Connect",
-            "Modules transverses : gestion documentaire (DMS), internationalisation (i18n), audit trail",
-            "Extension du volet DataViz de la plateforme",
-            "CI/CD Azure DevOps et DevSecOps : quality gates SonarQube, OWASP, durcissement JWT"
-          ]
+            "Encadrement d'une partie de l'équipe, harmonisation des process, chiffrage, choix techniques",
+            "Service Windows de traitement et d'import des données remontées par les capteurs des sites",
+            "Architecture : journalisation, cache maison, IoC, OIDC ; modules DMS, i18n, audit trail",
+            "CI/CD Azure DevOps et DevSecOps : quality gates SonarQube, OWASP, durcissement JWT",
+            "Mises en production et MCO sur Kubernetes on premise"
+          ],
+          "notes": ["Extension du volet DataViz de la plateforme"]
         },
         "en": {
           "period": "03/2022 – 12/2026",
           "sector": "industrial refrigeration",
-          "role": "Freelance - ~5 years",
+          "role": "Senior .Net Software Engineer - Freelance - ~5 years",
           "projects": "MyClauger3E - 20 people",
           "context": "Platform where customers, technicians and internal teams monitor about 1 million sensors (pressure, temperature, motor speed, kWh) on 50,000 pieces of equipment across 7,000 industrial sites, several GB a day, to prevent refrigerant leaks and breakdowns and plan maintenance.",
           "tasks": [
-            "Led part of the team and harmonized development processes",
-            "Evolved the architecture: logging, caching, IoC, OpenID Connect authentication",
-            "Built cross-cutting modules: document management (DMS), i18n, audit trail",
-            "Expanded the platform's DataViz capabilities",
-            "Drove DevSecOps on Azure DevOps CI/CD: SonarQube quality gates, OWASP, JWT hardening"
-          ]
+            "Led part of the team, harmonized processes, took part in estimates and technical decisions",
+            "Developed and maintained the Windows service processing and importing client-site sensor data",
+            "Evolved the architecture (logging, in-house cache, IoC, OIDC); built DMS, i18n, audit trail",
+            "Drove DevSecOps on Azure DevOps CI/CD: SonarQube quality gates, OWASP, JWT hardening",
+            "Ran production releases and operations on on-premise Kubernetes"
+          ],
+          "notes": ["Expanded the platform's DataViz capabilities"]
         }
       },
       {
@@ -587,9 +592,9 @@
           "projects": "ViaPatient ; Mocas - 14 pers.",
           "context": "Solution de télémédecine qui met les patients en relation avec les Hospices Civils de Lyon pour un suivi médical plus rapide, intégrée au dossier patient informatisé Easily, utilisée par les patients et le personnel médical pour désengorger les services.",
           "tasks": [
-            "Référent technique de la solution, en assistance technique puis en centre de services",
+            "Référent technique (conception, chiffrage), en assistance technique puis en centre de services",
             "Intégration à 5 autres modules de la suite Easily",
-            "Évolution de l'architecture : journalisation, cache, IoC",
+            "Évolution de l'architecture : journalisation, cache développé en interne, IoC",
             "CI/CD Azure DevOps avec contrôles de sécurité et de conformité HDS",
             "Harmonisation des process de développement de l'équipe"
           ]
@@ -601,9 +606,9 @@
           "projects": "ViaPatient; Mocas - 14 people",
           "context": "Telemedicine solution connecting patients with the Hospices Civils de Lyon for faster medical follow-up, integrated with the Easily electronic patient record and used by patients and medical staff to relieve hospital departments.",
           "tasks": [
-            "Served as the solution's technical lead, under time-and-materials then in a service center",
+            "Served as technical lead (design, estimates), under time-and-materials then in a service center",
             "Integrated with 5 other modules of the Easily suite",
-            "Evolved the architecture: logging, caching, IoC",
+            "Evolved the architecture: logging, in-house caching, IoC",
             "Set up Azure DevOps CI/CD with security and HDS compliance controls",
             "Harmonized the team's development processes"
           ]
@@ -661,13 +666,14 @@
           "ASP.Net MVC",
           "jQuery",
           "SQL Server",
-          "Git",
+          "Azure DevOps",
           "NDepend",
           "TDD",
           "CQRS",
           "OWASP"
         ],
         "secondarySkills": [
+          "Git",
           "Bootstrap",
           "HTML5",
           "CSS3",
@@ -688,10 +694,11 @@
           "projects": "ITIS ; MIRIO - 37 pers.",
           "context": "ITIS, téléradiologie d'urgence de nuit où une centaine de radiologues interprètent à distance les examens d'une dizaine d'hôpitaux et cliniques sans radiologue de garde (200 dossiers par nuit, 20 min au plus pour un AVC), et MIRIO, études de cohortes en oncologie pour améliorer les thérapies, hébergés en HDS.",
           "tasks": [
-            "Conception des évolutions demandées par les clients, maintenance de l'architecture",
+            "Conception et chiffrage des évolutions demandées par les clients, maintenance de l'architecture",
             "Outils transverses : gestion documentaire (DMS), audit trail, internationalisation (i18n)",
             "Structuration des données médicales du PMSI pour l'outil de BI",
-            "Démarche DevSecOps : contrôles de sécurité dans le CI/CD, OWASP, conformité HDS"
+            "DevSecOps : contrôles de sécurité dans le CI/CD Azure DevOps, OWASP, conformité HDS",
+            "Mises en production et maintien en condition opérationnelle des applications"
           ]
         },
         "en": {
@@ -701,10 +708,11 @@
           "projects": "ITIS; MIRIO - 37 people",
           "context": "ITIS, night-time emergency teleradiology where about a hundred radiologists remotely read the scans of about ten hospitals and clinics with no radiologist on call (200 cases a night, 20 min at most for a stroke), and MIRIO, oncology cohort studies to improve therapies, both HDS-hosted.",
           "tasks": [
-            "Designed client-requested changes and maintained the architecture",
+            "Designed and estimated client-requested changes and maintained the architecture",
             "Built cross-cutting tools: document management (DMS), audit trail, internationalization (i18n)",
             "Structured PMSI medical data for the BI tool",
-            "Drove DevSecOps: CI/CD security gates, OWASP, HDS compliance"
+            "Drove DevSecOps: Azure DevOps CI/CD security gates, OWASP, HDS compliance",
+            "Handled production releases and kept the applications in operational condition"
           ]
         }
       },
@@ -743,6 +751,7 @@
           "context": "Télébilletique pour des sociétés de transport et des villes jusqu'en Australie : achat ou recharge de titres à l'unité ou par abonnement, validés dans les bus et métros, entre site web, carte de l'usager, bornes et contrôleurs, avec des pics d'affluence le 1er du mois.",
           "tasks": [
             "Encadrement d'une équipe de 4 développeurs en Agile",
+            "Participation aux réunions de conception et de chiffrage",
             "Conception et développement des fonctionnalités demandées par un client belge",
             "Évolution de l'architecture du site pour l'ensemble des clients"
           ]
@@ -755,6 +764,7 @@
           "context": "Smart ticketing for transport operators and cities as far as Australia: tickets bought or reloaded, single or by subscription, and validated on buses and metros, across website, traveller's card, terminals and inspection devices, with rush peaks on the 1st of the month.",
           "tasks": [
             "Led a team of 4 developers using Agile",
+            "Took part in design and estimation meetings",
             "Designed and developed the features requested by a Belgian client",
             "Evolved the site's architecture for all clients"
           ]
@@ -903,7 +913,8 @@
           "Visual Studio Team System 2005",
           "Visual Studio Team System 2008",
           "Windows Server 2003",
-          "Windows XP"
+          "Windows XP",
+          "Services Windows"
         ],
         "fr": {
           "period": "10/2010 – 08/2011",
@@ -913,6 +924,7 @@
           "context": "Application de la SNCF qui planifie, dans toute la France, les roulements (l'occupation des rails) et la maintenance des trains TER et Corail.",
           "tasks": [
             "Encadrement de 5 développeurs : répartition, affectation et suivi des tâches",
+            "Participation aux réunions de conception, de chiffrage et de décisions techniques",
             "Développement n-tiers : procédures stockées, services métier, IHM",
             "Maintenance évolutive de l'application"
           ]
@@ -925,6 +937,7 @@
           "context": "SNCF application planning, across France, the rolling-stock rotations (track use) and maintenance of TER and Corail trains.",
           "tasks": [
             "Led 5 developers: distributing, assigning and tracking tasks",
+            "Took part in design, estimation and technical decision meetings",
             "Developed on an n-tier architecture: stored procedures, business services, UIs",
             "Maintained and evolved the application"
           ]
@@ -952,7 +965,8 @@
           "Visual Studio Team System 2005",
           "Visual Studio Team System 2008",
           "Windows Server 2003",
-          "Windows XP"
+          "Windows XP",
+          "Services Windows"
         ],
         "fr": {
           "period": "04/2010 – 09/2010",
@@ -961,6 +975,7 @@
           "projects": "CONCERTO - 32 pers.",
           "context": "Application de la SNCF qui sert à concevoir les roulements des TGV.",
           "tasks": [
+            "Participation aux réunions de conception, de chiffrage et de décisions techniques",
             "Développement n-tiers : procédures stockées, services métier, IHM",
             "Conception d'un flux d'entrée : transformations algorithmiques, synchronisation des données"
           ]
@@ -972,6 +987,7 @@
           "projects": "CONCERTO - 32 people",
           "context": "SNCF application used to design the rolling-stock rotations of TGV high-speed trains.",
           "tasks": [
+            "Took part in design, estimation and technical decision meetings",
             "Developed on an n-tier architecture: stored procedures, business services, UIs",
             "Designed an input feed: algorithmic transformations, data synchronization"
           ]
@@ -999,7 +1015,8 @@
           "Visual Studio Team System 2005",
           "Visual Studio Team System 2008",
           "Windows Server 2003",
-          "Windows XP"
+          "Windows XP",
+          "Services Windows"
         ],
         "fr": {
           "period": "01/2007 – 03/2010",
@@ -1010,7 +1027,8 @@
           "tasks": [
             "Développement n-tiers (procédures stockées, services métier, IHM), évolution de l'architecture",
             "Conception d'un flux d'entrée : transformations algorithmiques, synchronisation des données",
-            "Intégration d'un outil de calcul de trajet"
+            "Intégration d'un outil de calcul de trajet",
+            "Participation aux réunions de conception, de chiffrage et de décisions techniques"
           ]
         },
         "en": {
@@ -1022,7 +1040,8 @@
           "tasks": [
             "Developed n-tier stored procedures, business services and UIs, and evolved the architecture",
             "Designed an input feed: algorithmic transformations, data synchronization",
-            "Integrated a route calculation tool"
+            "Integrated a route calculation tool",
+            "Took part in design, estimation and technical decision meetings"
           ]
         }
       },

@@ -562,7 +562,7 @@ export const translations = {
         clauger: {
           period: '2022 - 2026',
           sector: 'Froid industriel',
-          role: "Ingénieur d'études - Indépendant",
+          role: 'Ingénieur logiciel .Net senior - Indépendant',
           description:
             "Modernisation d'une plateforme industrielle de valorisation de données capteurs, mise en place CI/CD sous Azure DevOps, amélioration de la qualité logicielle et de la sécurité.",
           achievements: [
@@ -1305,7 +1305,7 @@ export const translations = {
         clauger: {
           period: '2022 - 2026',
           sector: 'Industrial refrigeration',
-          role: 'Software Engineer - Freelance',
+          role: 'Senior .Net Software Engineer - Freelance',
           description:
             'Modernization of an industrial platform that turns sensor data into value, CI/CD setup on Azure DevOps, improving software quality and security.',
           achievements: [
