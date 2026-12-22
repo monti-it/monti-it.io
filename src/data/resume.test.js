@@ -189,6 +189,14 @@ describe('resume.json career history', () => {
     expect(new Set(secondary).size).toBe(secondary.length)
     for (const tool of secondary) expect(entry.environment).not.toContain(tool)
   })
+
+  // `notes` keeps facts trimmed from the printed lines (old objectives and
+  // responsibilities): never printed, written in both languages.
+  it.each(
+    resume.additional.careerHistory.map((entry) => [entry.company, entry])
+  )('%s: notes have as many lines in French as in English', (_c, entry) => {
+    expect(entry.fr.notes?.length ?? 0).toBe(entry.en.notes?.length ?? 0)
+  })
 })
 
 describe('résumé page PDF', () => {

@@ -279,6 +279,16 @@
             "Sauvegardes hors site chiffrées (S3 avec Object Lock), restauration scriptée et vérifiée",
             "Cadrage de la refonte .Net / React / PostgreSQL par un ADR, en préservant SEO et RGPD",
             "Suivi du temps et rapport mensuel au client générés par un skill Claude Code"
+          ],
+          "notes": [
+            "Cible de la refonte : catalogue mis à jour par l'équipe elle-même (formations, sessions et places disponibles), demande de devis, puis panier avec paiement en ligne ou sur facture pour les clients en compte",
+            "Site en plusieurs langues, avec blog et recherche ; refonte qui préserve le référencement acquis, les mentions obligatoires, l'accessibilité et les données personnelles des stagiaires",
+            "Production migrée vers Kubernetes durci : conteneur non-root en lecture seule, NetworkPolicies, HSTS, relais SMTP transactionnel",
+            "Préproduction dans un namespace Kubernetes dédié",
+            "Code versionné sans aucun secret",
+            "Sauvegardes : rétention 30 jours / 3 mois / 12 mois, alerte en cas d'échec",
+            "ADR de la refonte comparant les options : effort, maintenance, licences, paiement",
+            "Inventaire fonctionnel et SEO, règle de conservation des données personnelles (RGPD)"
           ]
         },
         "en": {
@@ -293,6 +303,16 @@
             "Set up encrypted off-site backups (S3 with Object Lock) with a scripted, verified restore",
             "Scoped the .Net / React / PostgreSQL redesign in an ADR, preserving SEO and GDPR",
             "Generated time tracking and the monthly client report with a Claude Code skill"
+          ],
+          "notes": [
+            "Redesign target: a catalogue the team updates itself (courses, sessions and available seats), quote requests, then a cart with online payment or invoicing for account customers",
+            "Site in several languages, with a blog and search; redesign keeping the search rankings already earned, the mandatory legal notices, accessibility and trainees' personal data",
+            "Production moved to hardened Kubernetes: non-root container with a read-only filesystem, NetworkPolicies, HSTS, transactional SMTP relay",
+            "Preproduction in a dedicated Kubernetes namespace",
+            "Code versioned without any secret",
+            "Backups: 30-day / 3-month / 12-month retention, failure alerts",
+            "Redesign ADR comparing the options: effort, maintenance, licences, payment",
+            "Functional and SEO inventory, personal data retention rule (GDPR)"
           ]
         }
       },
@@ -344,6 +364,17 @@
             "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt",
             "Identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire",
             "Déploiement sur Kubernetes durci et sauvegardes PostgreSQL chiffrées avec test de restauration"
+          ],
+          "notes": [
+            "Suite prévue : lettrage, rapprochement bancaire et imputation assistés par IA",
+            "Confidentialité d'abord : aucune donnée chez Claude ou ChatGPT, toute proposition de l'IA validée par une personne",
+            "Lecture par Mistral : un document par appel, réponse vérifiée par le code",
+            "API modulaire en 6 modules, avec outbox",
+            "Modèles de lettres de mission versionnés",
+            "Identité : rôles, gestion des utilisateurs depuis le portail par un compte de service au moindre privilège",
+            "Déploiement : HSTS, limitation de débit ; CI/CD sur runner auto-hébergé éphémère, détection des secrets dans le CI",
+            "Tests : TDD, tests d'architecture (NetArchTest), tests d'intégration (Testcontainers)",
+            "Sauvegardes PostgreSQL par pgBackRest, chiffrées avec age vers S3, test de restauration scripté"
           ]
         },
         "en": {
@@ -358,6 +389,17 @@
             "Limited document reading to Mistral (EU), tested against prompt injection",
             "Set up self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP",
             "Deployed on hardened Kubernetes with encrypted PostgreSQL backups and a restore test"
+          ],
+          "notes": [
+            "Planned next: AI-assisted lettering, bank reconciliation and account allocation",
+            "Confidentiality first: no data sent to Claude or ChatGPT, every AI proposal validated by a person",
+            "Reading by Mistral: one document per call, answer checked by code",
+            "Modular API in 6 modules, with an outbox",
+            "Versioned engagement agreement templates",
+            "Identity: roles, user management from the portal through a least-privilege service account",
+            "Deployment: HSTS, rate limiting; CI/CD on an ephemeral self-hosted runner, secret scanning in CI",
+            "Tests: TDD, architecture tests (NetArchTest), integration tests (Testcontainers)",
+            "PostgreSQL backups with pgBackRest, encrypted with age to S3, scripted restore test"
           ]
         }
       },
@@ -404,6 +446,16 @@
             "CI/CD DevSecOps : scans des secrets, des images, des manifestes Kubernetes et de l'API",
             "Sauvegardes chiffrées dont la restauration est testée automatiquement dans le CI",
             "Serveur MCP local en lecture seule pour interroger les données depuis Claude Code"
+          ],
+          "notes": [
+            "Fonctions : jours travaillés par bon de commande, notes de frais kilométriques au barème officiel, exports Excel pour le client, tableau de bord du chiffre d'affaires",
+            "Multi-utilisateur derrière SSO, moindre privilège",
+            "API modulaire en 7 modules ; front React/TypeScript",
+            "Tests : tests d'architecture (NetArchTest), TDD, tests d'intégration (Testcontainers)",
+            "Base de données durcie",
+            "CI/CD : scans des manifestes Kubernetes par kube-score",
+            "Garde-fous sur les risques IA posés avant toute fonctionnalité IA",
+            "Observabilité avec OpenTelemetry"
           ]
         },
         "en": {
@@ -418,6 +470,16 @@
             "Built a DevSecOps CI/CD scanning secrets, images, Kubernetes manifests and the API",
             "Set up encrypted backups whose restore is tested automatically in CI",
             "Built a local read-only MCP server to query the data from Claude Code"
+          ],
+          "notes": [
+            "Features: days worked per purchase order, mileage expense claims at the official rate, Excel exports for the client, revenue dashboard",
+            "Multi-user behind SSO, least privilege",
+            "Modular API in 7 modules; React/TypeScript front end",
+            "Tests: architecture tests (NetArchTest), TDD, integration tests (Testcontainers)",
+            "Database hardening",
+            "CI/CD: Kubernetes manifest scans with kube-score",
+            "AI risk guardrails set before any AI feature",
+            "Observability with OpenTelemetry"
           ]
         }
       },
@@ -717,7 +779,11 @@
           "role": "Ingénieur d'études - 1 mois",
           "projects": "Project Customization Tool - 1 pers.",
           "context": "Plug-in Visual Studio qui met les projets en conformité à l'aide de différentes règles.",
-          "tasks": []
+          "tasks": [],
+          "notes": [
+            "Référent technique",
+            "Plug-in livré par une intégration continue déployée sur TFS Azure"
+          ]
         },
         "en": {
           "period": "09/2013 – 09/2013",
@@ -725,7 +791,11 @@
           "role": "Software engineer - 1 month",
           "projects": "Project Customization Tool - 1 person",
           "context": "Visual Studio plug-in that brings projects into compliance through a set of rules.",
-          "tasks": []
+          "tasks": [],
+          "notes": [
+            "Technical lead",
+            "Plug-in delivered through continuous integration rolled out on TFS Azure"
+          ]
         }
       },
       {
