@@ -44,7 +44,15 @@ Structure (see the file for full examples):
   `tasks`; a language block may also carry its own `environment` when the entry's isn't just proper
   nouns, and an optional `context`). The PDF renders each entry as: the _Projet_ line, the `context`
   paragraph (what the project is), the _Responsabilités_ list (`tasks`, what I did), then the
-  environment. An entry for the user's own solo project carries `"solo": true` (language-neutral)
+  environment. An optional language-neutral `secondarySkills` array holds the tools the 10-tool
+  `environment` leaves out (IDEs, OS, generic web tech, test and build tools): the PDF never prints
+  it, it's the memory of what the role really used, to draw on when rewording `context`/`tasks` or
+  for the site; a tool never sits in both lists. When a tool leaves `environment`, move it there
+  rather than deleting it (except a tool the user says they never used). Likewise an optional per-language
+  `notes` array keeps facts the short printed lines leave out (features, constraints, figures, old
+  objectives): never printed, same number of lines in `fr` and `en`; when a fact leaves `context` or
+  `tasks`, move it there rather than deleting it. Draw on both when rewording, still under _No new
+  facts_. An entry for the user's own solo project carries `"solo": true` (language-neutral)
   and its `projects` line shows no team size (never "1 pers."); every other entry ends its
   `projects` line with one ("- N pers." / "- N people"), which `resume.test.js` checks. There is no objectives field: a constraint that shaped the project goes in the
   `context` or in the responsibility that met it. Translate both

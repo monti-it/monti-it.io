@@ -177,6 +177,26 @@ describe('resume.json career history', () => {
   it('says Kubernetes, never k3s', () => {
     expect(JSON.stringify(resume)).not.toMatch(/\bk3s\b/i)
   })
+
+  // secondarySkills keeps the tools trimmed from `environment` (IDEs, OS,
+  // generic web tech, test and build tools): never printed, kept to reword the
+  // context and responsibilities and maybe for the site. A tool sits in one
+  // list or the other, not both.
+  it.each(
+    resume.additional.careerHistory.map((entry) => [entry.company, entry])
+  )('%s: secondarySkills never repeat the environment', (_company, entry) => {
+    const secondary = entry.secondarySkills ?? []
+    expect(new Set(secondary).size).toBe(secondary.length)
+    for (const tool of secondary) expect(entry.environment).not.toContain(tool)
+  })
+
+  // `notes` keeps facts trimmed from the printed lines (old objectives and
+  // responsibilities): never printed, written in both languages.
+  it.each(
+    resume.additional.careerHistory.map((entry) => [entry.company, entry])
+  )('%s: notes have as many lines in French as in English', (_c, entry) => {
+    expect(entry.fr.notes?.length ?? 0).toBe(entry.en.notes?.length ?? 0)
+  })
 })
 
 describe('résumé page PDF', () => {
