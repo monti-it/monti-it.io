@@ -475,6 +475,52 @@ export const translations = {
         }
       }
     },
+    agenticCaseStudy: {
+      eyebrow: 'Étude de cas',
+      title:
+        'Un assistant qui lit mes comptes de consultant, sans pouvoir y écrire',
+      subtitle:
+        'Un exemple concret tiré de io.m3i.ledgy, mon application de suivi du temps, des notes de frais et des revenus : un serveur MCP en lecture seule, avec des garde-fous posés avant la fonctionnalité.',
+      intro:
+        'Donner à un assistant l’accès à des données financières ne se décide pas au feeling. Voici comment j’ai cadré celui de mon propre outil, avec les mêmes exigences que sur une mission cliente.',
+      items: {
+        contexte: {
+          title: 'Contexte',
+          description:
+            'Ledgy contient le temps, les dépenses et les revenus d’un consultant indépendant. L’objectif : pouvoir poser des questions à un assistant sur ces données, sans lui confier les clés de l’application.'
+        },
+        decision: {
+          title: 'La décision',
+          description:
+            'J’ai exposé les cas d’usage de lecture déjà présents dans l’application comme outils appelables par le modèle, et non un RAG : les données sont structurées et les réponses attendues sont des sommes exactes, pas des passages retrouvés par similarité.',
+          highlights: ['Appel d’outils', 'Pas de RAG', 'Réponses exactes']
+        },
+        frontiere: {
+          title: 'La frontière',
+          description:
+            'La lecture seule tient à deux niveaux : un test d’architecture interdit au serveur d’appeler un cas d’usage d’écriture, et la connexion à la base se fait avec un rôle PostgreSQL qui n’a que le droit de lire les tables concernées.',
+          highlights: ['Test d’architecture', 'Rôle SELECT seul']
+        },
+        identite: {
+          title: 'L’identité',
+          description:
+            'Le serveur sert un seul locataire, déduit de l’utilisateur avec le même mapping que l’application web, et refuse de démarrer sans lui. Les paramètres choisis par le modèle sont traités comme non fiables : ils sont validés comme une requête HTTP.',
+          highlights: ['Un locataire', 'Entrées validées']
+        },
+        risque: {
+          title: 'Le risque',
+          description:
+            'Les données partent vers le fournisseur du modèle choisi par l’utilisateur : c’est assumé pour un usage personnel, en lecture seule, et écrit noir sur blanc dans la documentation. Contre l’injection de prompt, les résultats des outils sont renvoyés comme des données, jamais évalués, et un assainisseur de texte est prêt pour toute future fonctionnalité qui en aurait besoin.',
+          highlights: ['Fuite de données', 'Injection de prompt']
+        },
+        enseignement: {
+          title: 'L’enseignement',
+          description:
+            'Écrire les garde-fous avant la fonctionnalité qu’ils protègent, puis laisser le modèle lire des chiffres que le domaine a calculés, sans jamais les calculer lui-même : c’est la méthode que j’applique pour cadrer des agents dans votre code.',
+          highlights: ['Garde-fous d’abord', 'Le domaine calcule']
+        }
+      }
+    },
     cgs: {
       eyebrow: 'Informations légales',
       title: 'Conditions Générales de Services',
@@ -1212,6 +1258,52 @@ export const translations = {
           description:
             'Scoping RBAC permissions well isn’t enough if their storage isn’t verified too — that habit of systematic verification is the same one I apply on client infrastructure.',
           highlights: ['RBAC', 'Kubernetes hardening', 'Least privilege']
+        }
+      }
+    },
+    agenticCaseStudy: {
+      eyebrow: 'Case study',
+      title:
+        'An assistant that reads my consultant books, with no way to write to them',
+      subtitle:
+        'A concrete example from io.m3i.ledgy, my app for time, expenses and income: a read-only MCP server, with guardrails written before the feature.',
+      intro:
+        'Giving an assistant access to financial data is not a gut-feeling call. Here is how I framed it for my own tool, with the same standards as on a client engagement.',
+      items: {
+        contexte: {
+          title: 'Context',
+          description:
+            'Ledgy holds a freelance consultant’s time, expenses and income. The goal: ask an assistant questions about that data without handing it the keys to the application.'
+        },
+        decision: {
+          title: 'The decision',
+          description:
+            'I exposed the application’s existing read use cases as tools the model can call, not a RAG: the data is structured and the answers expected are exact sums, not passages retrieved by similarity.',
+          highlights: ['Tool calling', 'No RAG', 'Exact answers']
+        },
+        frontiere: {
+          title: 'The boundary',
+          description:
+            'Read-only holds at two levels: an architecture test forbids the server from calling a write use case, and the database connection uses a PostgreSQL role that can only read the tables involved.',
+          highlights: ['Architecture test', 'SELECT-only role']
+        },
+        identite: {
+          title: 'Identity',
+          description:
+            'The server serves a single tenant, derived from the user with the same mapping as the web app, and refuses to start without it. Inputs chosen by the model are treated as untrusted: they are validated like an HTTP request.',
+          highlights: ['One tenant', 'Validated inputs']
+        },
+        risque: {
+          title: 'The risk',
+          description:
+            'Data goes to the model provider the user picks: that is accepted for personal, read-only use, and written down in the documentation. Against prompt injection, tool results are returned as data, never evaluated, and a text sanitizer is ready for any future feature that needs one.',
+          highlights: ['Data leaving', 'Prompt injection']
+        },
+        enseignement: {
+          title: 'The takeaway',
+          description:
+            'Write the guardrails before the feature they protect, then let the model read numbers the domain computed and never compute them itself: it is the method I apply to frame agents in your code.',
+          highlights: ['Guardrails first', 'The domain computes']
         }
       }
     },
