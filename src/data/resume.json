@@ -537,7 +537,21 @@
           "SQL Server 2017",
           "Visual Studio 2019",
           "Windows 10",
-          "Services Windows"
+          "Services Windows",
+          "Hangfire",
+          "RabbitMQ",
+          "Dapr",
+          "Serilog",
+          "Polly",
+          "Entity Framework Core",
+          "PdfSharpCore",
+          "GitVersion",
+          "Trivy",
+          "Postman",
+          "Playwright",
+          "NgRx",
+          "ECharts",
+          "Native Federation"
         ],
         "fr": {
           "period": "03/2022 – 12/2026",
@@ -547,12 +561,26 @@
           "context": "Plateforme où clients, techniciens et équipes internes suivent environ 1 million de capteurs (pression, température, vitesse moteur, kWh) sur 50 000 équipements de 7 000 sites industriels, soit plusieurs Go par jour, pour prévenir les fuites de fluide frigorigène et les pannes et planifier la maintenance.",
           "tasks": [
             "Encadrement d'une partie de l'équipe, harmonisation des process, chiffrage, choix techniques",
+            "Découpage du monolithe en microservices (identité, GED, CERFA), migrés de .Net 6 à .Net 10",
+            "Socle .Net partagé (NuGet) : démarrage, sécurité JWT/OIDC, health checks, versioning d'API",
             "Service Windows de traitement et d'import des données remontées par les capteurs des sites",
-            "Architecture : journalisation, cache maison, IoC, OIDC ; modules DMS, i18n, audit trail",
-            "CI/CD Azure DevOps et DevSecOps : quality gates SonarQube, OWASP, durcissement JWT",
-            "Mises en production et MCO sur Kubernetes on premise"
+            "Module CERFA 15497 des fluides frigorigènes : signatures, numérotation, génération des PDF",
+            "Suivi des bouteilles de fluide de l'API .Net au front Angular ; participation à la Dataviz",
+            "GED créée de zéro : documents versionnés sur partages SMB sécurisés, recherche, export ZIP",
+            "Templates CI/CD Azure DevOps (SonarQube, OWASP), MEP et MCO sur Kubernetes on premise"
           ],
-          "notes": ["Extension du volet DataViz de la plateforme"]
+          "notes": [
+            "Architecture (ancienne ligne) : journalisation, cache maison, IoC, OIDC ; modules DMS, i18n, audit trail",
+            "DevSecOps (ancienne ligne) : quality gates SonarQube, OWASP, durcissement JWT",
+            "Service d'identité : JWT signés RSA, authentification des applications par certificat, endpoint OpenID",
+            "Bus de messages RabbitMQ/Dapr, avec publication des entités modifiées",
+            "Services transverses : planificateur Hangfire (validation des expressions cron, suivi des tâches), envoi de mails et SMS, traductions synchronisées avec un SaaS, avec garde contre les ReDoS",
+            "Suivi des bouteilles : micro-frontend Angular (Native Federation), historique depuis l'audit trail, pesées, modifications par lot, import et export CSV",
+            "Dataviz : sections sur une plage de dates, images collées dans un éditeur de texte stockées dans la GED, rapports PDF planifiés",
+            "CD : versioning NuGet lié aux tags git, déploiement multi-environnements limité aux branches dev et release, tests Postman et Playwright, déploiement DACPAC et Data API Builder",
+            "CD de Gotenberg (génération de PDF) proposée et mise en place alors qu'il était déployé à la main : versions suivies, tests et déploiements plus sûrs",
+            "Artefact réduit de 5 Mo en sortant NPOI dans son propre projet"
+          ]
         },
         "en": {
           "period": "03/2022 – 12/2026",
@@ -562,12 +590,26 @@
           "context": "Platform where customers, technicians and internal teams monitor about 1 million sensors (pressure, temperature, motor speed, kWh) on 50,000 pieces of equipment across 7,000 industrial sites, several GB a day, to prevent refrigerant leaks and breakdowns and plan maintenance.",
           "tasks": [
             "Led part of the team, harmonized processes, took part in estimates and technical decisions",
+            "Split the monolith into microservices (identity, DMS, CERFA), migrated from .Net 6 to .Net 10",
+            "Built the shared .Net framework (NuGet): bootstrap, JWT/OIDC, health checks, API versioning",
             "Developed and maintained the Windows service processing and importing client-site sensor data",
-            "Evolved the architecture (logging, in-house cache, IoC, OIDC); built DMS, i18n, audit trail",
-            "Drove DevSecOps on Azure DevOps CI/CD: SonarQube quality gates, OWASP, JWT hardening",
-            "Ran production releases and operations on on-premise Kubernetes"
+            "Built the CERFA 15497 refrigerant module: signatures, numbering, PDF generation",
+            "Built cylinder tracking from the .Net API to the Angular front end; contributed to Dataviz",
+            "Built the document management API from scratch: versioned files on secured SMB shares",
+            "Built shared Azure DevOps CI/CD (SonarQube, OWASP), ran releases on on-premise Kubernetes"
           ],
-          "notes": ["Expanded the platform's DataViz capabilities"]
+          "notes": [
+            "Architecture (former line): logging, in-house cache, IoC, OIDC; DMS, i18n and audit trail modules",
+            "DevSecOps (former line): SonarQube quality gates, OWASP, JWT hardening",
+            "Identity service: RSA-signed JWTs, certificate-based application authentication, OpenID endpoint",
+            "RabbitMQ/Dapr message bus, publishing changed entities",
+            "Cross-cutting services: Hangfire scheduler (cron expression validation, job tracking), mail and SMS sending, translations synced with a SaaS, with a ReDoS guard",
+            "Cylinder tracking: Angular micro-frontend (Native Federation), history from the audit trail, weighings, batch edits, CSV import and export",
+            "Dataviz: date-range sections, images pasted in text editors stored in the DMS, scheduled PDF reports",
+            "CD: NuGet versioning tied to git tags, multi-stage deployment limited to dev and release branches, Postman and Playwright tests, DACPAC and Data API Builder deployment",
+            "Proposed and built the CD of Gotenberg (PDF generation), until then deployed by hand: tracked versions, safer tests and deployments",
+            "Artifact 5 MB smaller by moving NPOI into its own project"
+          ]
         }
       },
       {
