@@ -101,9 +101,9 @@ has a `context`, propose the rewrite only if the repo shows the scope has change
 ## 3. Write each claim as it will read
 
 A claim that lands in `tasks` is written in the brief as the responsibility line that will go into
-the PDF, in French and English, following _Writing rules_ in SKILL.md (a short action line, at most 5
+the PDF, in French and English, following _Writing rules_ in SKILL.md (a short action line, at most 8
 per entry, weightiest first). The user then confirms the final text, not a note to be reworded later.
-When the entry would go past 5 lines, say which existing line the claim replaces or merges with. A
+When the entry would go past 8 lines, say which existing line the claim replaces or merges with. A
 claim that lands elsewhere (a skill item, an `environment` entry, within its limit of 10) is written
 in that field's form.
 

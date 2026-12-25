@@ -101,7 +101,7 @@ describe('resume.json career history', () => {
     }
   )
 
-  // Short lines a recruiter can scan: no objectives, at most 5
+  // Short lines a recruiter can scan: no objectives, at most 8
   // responsibilities that each fit on one printed line (about 95 characters at
   // the PDF's font size), no trailing period, no "J'ai" / "I"; at most 10
   // tools; a one-sentence context of at most 3 printed lines (CONTEXT_MAX
@@ -119,11 +119,11 @@ describe('resume.json career history', () => {
   const cases = entries.map((e) => [e.lang, e.company, e])
 
   it.each(cases)(
-    '%s %s: no objectives, at most 5 short responsibility lines',
+    '%s %s: no objectives, at most 8 short responsibility lines',
     (_lang, _company, { block }) => {
       expect(block).not.toHaveProperty('objectives')
       const lines = block.tasks ?? []
-      expect(lines.length).toBeLessThanOrEqual(5)
+      expect(lines.length).toBeLessThanOrEqual(8)
       for (const line of lines) {
         expect(line.length).toBeLessThanOrEqual(95)
         expect(line).not.toMatch(/[.]$/)
