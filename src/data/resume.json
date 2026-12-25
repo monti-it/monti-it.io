@@ -352,7 +352,9 @@
           "NetworkPolicies",
           "HSTS",
           "gitleaks",
-          "Claude Code"
+          "Claude Code",
+          "React Router",
+          "Testing Library"
         ],
         "fr": {
           "period": "depuis 10/2026",
@@ -362,13 +364,15 @@
           "context": "Portail d'automatisation utilisé par tout le cabinet comptable Somgec, avant une possible ouverture au marché : lettres de mission et inventaire TVA en service, sur des données et un modèle normalisés, et outils IA qui allègent les contrôles, en préservant la confidentialité de ses clients.",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, event sourcing), codée par des agents IA sous ma direction",
+            "Conception du front React/TypeScript, codé par des agents IA sous ma direction",
+            "Écrans : fiches clients, lettres de mission, inventaire TVA, gestion des utilisateurs",
             "Génération des lettres de mission depuis les modèles Word des cabinets (OpenXml)",
             "Lecture des pièces par Mistral (UE) seulement, testée contre l'injection de prompt",
             "Identité OIDC auto-hébergée (Authentik) : comptes sur invitation, TOTP obligatoire",
             "Mise en production et MCO sur Kubernetes durci, sauvegardes PostgreSQL chiffrées et testées"
           ],
           "notes": [
-            "Suite prévue : lettrage, rapprochement bancaire et imputation assistés par IA",
+            "En test : lettrage, rapprochement bancaire et imputation assistés par IA",
             "Confidentialité d'abord : aucune donnée chez Claude ou ChatGPT, toute proposition de l'IA validée par une personne",
             "Lecture par Mistral : un document par appel, réponse vérifiée par le code",
             "API modulaire en 6 modules, avec outbox",
@@ -376,7 +380,8 @@
             "Identité : rôles, gestion des utilisateurs depuis le portail par un compte de service au moindre privilège",
             "Déploiement : HSTS, limitation de débit ; CI/CD sur runner auto-hébergé éphémère, détection des secrets dans le CI",
             "Tests : TDD, tests d'architecture (NetArchTest), tests d'intégration (Testcontainers)",
-            "Sauvegardes PostgreSQL par pgBackRest, chiffrées avec age vers S3, test de restauration scripté"
+            "Sauvegardes PostgreSQL par pgBackRest, chiffrées avec age vers S3, test de restauration scripté",
+            "Erreurs de validation de l'API affichées par champ, formulaires accessibles testés (ARIA)"
           ]
         },
         "en": {
@@ -387,13 +392,15 @@
           "context": "Automation portal used by the whole Somgec accounting firm, ahead of a possible market launch: engagement letters and VAT inventory live, on standardised data and a standard template, and AI tools that lighten checks, while keeping its clients' data confidential.",
           "tasks": [
             "Designed the .Net 10 API (DDD, event sourcing), coded by AI agents under my direction",
+            "Designed the React/TypeScript front end, coded by AI agents under my direction",
+            "Built screens: client records, engagement letters, VAT inventory, user management",
             "Built engagement agreement generation from each firm's Word templates (OpenXml)",
             "Limited document reading to Mistral (EU), tested against prompt injection",
             "Set up self-hosted OIDC identity (Authentik): invitation-only accounts, mandatory TOTP",
             "Ran production on hardened Kubernetes with encrypted, restore-tested PostgreSQL backups"
           ],
           "notes": [
-            "Planned next: AI-assisted lettering, bank reconciliation and account allocation",
+            "In testing: AI-assisted lettering, bank reconciliation and account allocation",
             "Confidentiality first: no data sent to Claude or ChatGPT, every AI proposal validated by a person",
             "Reading by Mistral: one document per call, answer checked by code",
             "Modular API in 6 modules, with an outbox",
@@ -401,7 +408,8 @@
             "Identity: roles, user management from the portal through a least-privilege service account",
             "Deployment: HSTS, rate limiting; CI/CD on an ephemeral self-hosted runner, secret scanning in CI",
             "Tests: TDD, architecture tests (NetArchTest), integration tests (Testcontainers)",
-            "PostgreSQL backups with pgBackRest, encrypted with age to S3, scripted restore test"
+            "PostgreSQL backups with pgBackRest, encrypted with age to S3, scripted restore test",
+            "API validation errors shown per field, in accessible, tested forms (ARIA)"
           ]
         }
       },
@@ -434,7 +442,10 @@
           "TDD",
           "CQRS-lite",
           "MCP",
-          "Entity Framework Core"
+          "Entity Framework Core",
+          "Recharts",
+          "React Router",
+          "Testing Library"
         ],
         "fr": {
           "period": "depuis 06/2026",
@@ -444,6 +455,8 @@
           "context": "Outil de gestion auto-hébergé de mon activité, en usage personnel avant sa publication : CRA mensuel du client, documents comptables et projections financières ; vitrine d'une approche sécurisée dès la conception, interrogeable depuis Claude Code (MCP).",
           "tasks": [
             "Conception de l'API .Net 10 (DDD, TDD, CQRS-lite), codée par des agents IA sous ma direction",
+            "Conception du front React/TypeScript, codé par des agents IA sous ma direction",
+            "Écrans (TanStack Query) : saisie du CRA par bon de commande, notes de frais, tableau de bord",
             "Mise en production et MCO sur Kubernetes durci derrière SSO, observabilité OpenTelemetry",
             "CI/CD DevSecOps : scans des secrets, des images, des manifestes Kubernetes et de l'API",
             "Sauvegardes chiffrées dont la restauration est testée automatiquement dans le CI",
@@ -457,7 +470,8 @@
             "Base de données durcie",
             "CI/CD : scans des manifestes Kubernetes par kube-score",
             "Garde-fous sur les risques IA posés avant toute fonctionnalité IA",
-            "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit"
+            "Déploiement sur Kubernetes durci derrière SSO : NetworkPolicies, journal d'audit",
+            "Erreurs de validation de l'API affichées par champ, formulaires accessibles testés (ARIA)"
           ]
         },
         "en": {
@@ -468,6 +482,8 @@
           "context": "Self-hosted business tool for my consulting work, in personal use ahead of its release: the client's monthly activity report, accounting documents and financial projections; a showcase of a secure-by-design approach, queryable from Claude Code over MCP.",
           "tasks": [
             "Designed the .Net 10 API (DDD, TDD, CQRS-lite), coded by AI agents under my direction",
+            "Designed the React/TypeScript front end, coded by AI agents under my direction",
+            "Built React screens (TanStack Query): timesheets per purchase order, expense claims, dashboard",
             "Ran production on hardened Kubernetes behind SSO, with OpenTelemetry observability",
             "Built a DevSecOps CI/CD scanning secrets, images, Kubernetes manifests and the API",
             "Set up encrypted backups whose restore is tested automatically in CI",
@@ -481,7 +497,8 @@
             "Database hardening",
             "CI/CD: Kubernetes manifest scans with kube-score",
             "AI risk guardrails set before any AI feature",
-            "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log"
+            "Deployed on hardened Kubernetes behind SSO: NetworkPolicies, audit log",
+            "API validation errors shown per field, in accessible, tested forms (ARIA)"
           ]
         }
       },

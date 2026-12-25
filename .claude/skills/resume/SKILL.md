@@ -99,7 +99,8 @@ So each entry is short and concrete (`resume.test.js` checks the limits):
   rather than guess: when an entry has no known context, list it in the hand-off as a question for
   the user. In French, put a non-breaking space (U+00A0) before ":" and ";" so they never start a
   line.
-- **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): at most 5 lines, each on one printed
+- **`tasks`** (rendered as _Responsabilités_ / _Responsibilities_): at most 8 lines (the dossier is where
+  recruiters read a mission in detail; page 1 doesn't use them), each on one printed
   line (95 characters at most, which `resume.test.js` checks; a line full of capitals or acronyms
   can still wrap below that, so check the PDF), the weightiest
   first (leading a team, technical lead, architecture). French as an action noun ("Encadrement de 5
